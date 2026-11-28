@@ -131,3 +131,20 @@
 - latest Release = v17.2.1（设备 17.1.2 可 OTA 直达）。
 - 待办：设备 OTA 报 ESP_FAIL 的根因仍未定位（需复现时抓 CDC 日志；
   17.1.2 的回退 URL 是 tag 路径，可能受 jsDelivr tag 缓存影响）。
+
+## v17.3.0 时钟页 DS-DIGIT 七段字体（2026-11-28）
+
+- 时钟页数字改用 DS-DIGIT 风格七段段码绘制（ui.c `draw_7seg_digit/draw_7seg_pair`，
+  a–g 位表，段厚 h/7，宽 0.55h，高 124px）；未同步显示 `--`（仅 g 段）。
+- 布局：时上行 y=12，右边距≈73px（≥25%×240=60）；分下行 x=LCD_W*30%=72，y=148；
+  行间距 12px（>10px）。
+- 版本：minor++ → 17.3.0（构建 0）；已 build+commit+push+Release。
+- latest Release = v17.3.0（资产：ota.bin / full_flash.zip / ota-v17.3.0 四件 /
+  RELEASE_NOTES；bin SHA256 A542E73E...36A1E4）。设备 17.1.2 可 OTA 直达。
+- 本次发布踩坑（PS 5.1 + git credential fill + GitHub API）：
+  1) credential 输出行尾带 `\r`，token 必须 Trim()（否则 401 "Requires authentication"）；
+  2) API 头须用 hashtable 内联 `Authorization = "Bearer $token"`（拼接成字符串再传可 401）；
+  3) PS 5.1 `Get-Content -Raw` 返回带 PSPath 等元属性的字符串，ConvertTo-Json 会把
+     body 变成 {"value":...,"PSPath":...} 导致 422，须 `[string]` 强转；
+  4) 中文发布说明须 `Get-Content -Encoding UTF8`（默认 ANSI 乱码）。
+  临时上传脚本用完即删（延续既有约定）。
