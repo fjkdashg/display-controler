@@ -9,6 +9,7 @@
 #include "board.h"
 #include "ota_update.h"
 #include "wifi_manager.h"
+#include "esp_log.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -190,6 +191,12 @@ static bool hit_box(uint16_t x, uint16_t y, int bx, int by, int w, int h)
     return x >= bx && x < bx + w && y >= by && y < by + h;
 }
 
+/* 带 8px 外扩命中区：修复触摸在屏幕下部与显示轻微不对齐时 BACK 点不中 */
+static bool hit_box_margin(uint16_t x, uint16_t y, int bx, int by, int w, int h, int m)
+{
+    return hit_box(x, y, bx - m, by - m, w + 2 * m, h + 2 * m);
+}
+
 static void draw_settings_top(const char *title)
 {
     uint16_t *fb = lcd_fb();
@@ -212,11 +219,43 @@ static void draw_settings_menu(void)
 
 static void draw_network_info(void)
 {
-    char status[160];
-    wifi_manager_get_status(status, sizeof(status));
+    wifi_netinfo_t net;
+    wifi_manager_get_netinfo(&net);
     draw_settings_top("NETWORK");
-    draw_wrapped(10, 64, status, 36, 14, C_WHITE);
+
+    /* 逐字段分行：标签暗色 + 值亮色，行距 18 */
+    const int x_label = 10;
+    const int x_value = 78;
+    int y = 64;
+    const char *fields_ok = net.connected ? "OK" : "OFF";
+
+    draw_text(x_label, y, "STATE", 1, C_DIM);
+    draw_text(x_value, y, fields_ok, 1, net.connected ? C_OK : C_WARN);
+    y += 18;
+    draw_text(x_label, y, "SSID", 1, C_DIM);
+    draw_text(x_value, y, net.ssid, 1, C_WHITE);
+    y += 18;
+    draw_text(x_label, y, "IP", 1, C_DIM);
+    draw_text(x_value, y, net.ip, 1, C_WHITE);
+    y += 18;
+    draw_text(x_label, y, "MASK", 1, C_DIM);
+    draw_text(x_value, y, net.netmask, 1, C_WHITE);
+    y += 18;
+    draw_text(x_label, y, "GW", 1, C_DIM);
+    draw_text(x_value, y, net.gw, 1, C_WHITE);
+    y += 18;
+    draw_text(x_label, y, "DNS", 1, C_DIM);
+    draw_text(x_value, y, net.dns, 1, C_WHITE);
+    y += 18;
+    if (net.connected) {
+        char rssi_buf[16];
+        snprintf(rssi_buf, sizeof(rssi_buf), "%d dBm", net.rssi);
+        draw_text(x_label, y, "RSSI", 1, C_DIM);
+        draw_text(x_value, y, rssi_buf, 1, net.rssi >= -60 ? C_OK : C_WARN);
+    }
+
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+    draw_text(10, LCD_H - 14, "SWIPE RIGHT -> HOME", 1, C_GRID);
 }
 
 static void draw_update_view(void)
@@ -381,6 +420,8 @@ void ui_on_tap(uint16_t x, uint16_t y)
     if (s_page != -1) {
         return;
     }
+    /* 诊断：CDC 日志可见实际点按坐标（touch 与显示是否对齐） */
+    ESP_LOGI("ui", "tap (%u,%u) view=%d", x, y, (int)s_view);
 
     switch (s_view) {
         case SETTINGS_MENU:
@@ -389,13 +430,13 @@ void ui_on_tap(uint16_t x, uint16_t y)
             } else if (hit_box(x, y, BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H)) {
                 s_view = SETTINGS_UPDATE;
                 ota_update_query_latest();
-            } else if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+            } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_page = 0;
             }
             break;
 
         case SETTINGS_NETWORK:
-            if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+            if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_view = SETTINGS_MENU;
             }
             break;
@@ -408,7 +449,7 @@ void ui_on_tap(uint16_t x, uint16_t y)
             } else if (state == OTA_STATE_DOWNLOADED &&
                        hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
                 ota_update_reboot();
-            } else if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+            } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_view = SETTINGS_MENU;
             }
             break;

@@ -19,4 +19,18 @@ bool wifi_manager_is_connected(void);
 bool wifi_manager_wait_connected(uint32_t timeout_ms);
 void wifi_manager_get_status(char *buf, size_t len);
 
+/* NETWORK INFO 页用的逐字段网络信息 */
+typedef struct {
+    bool connected;
+    bool has_credentials;
+    char ssid[33];        /* 无凭据时 "(none)"，未连接时保留最后 SSID */
+    char ip[16];          /* 无连接时 "0.0.0.0" */
+    char netmask[16];
+    char gw[16];
+    char dns[16];
+    int  rssi;            /* dBm，未连接时 0 */
+} wifi_netinfo_t;
+
+void wifi_manager_get_netinfo(wifi_netinfo_t *out);
+
 #endif /* WIFI_MANAGER_H */

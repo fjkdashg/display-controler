@@ -285,3 +285,43 @@ void wifi_manager_get_status(char *buf, size_t len)
              s_has_credentials ? s_ssid : "(none)",
              IP2STR(&ip_info.ip));
 }
+
+static void ip4_to_str(char *dst, size_t len, esp_ip4_addr_t addr)
+{
+    snprintf(dst, len, IPSTR, IP2STR(&addr));
+}
+
+void wifi_manager_get_netinfo(wifi_netinfo_t *out)
+{
+    memset(out, 0, sizeof(*out));
+    out->has_credentials = s_has_credentials;
+    strncpy(out->ssid, s_has_credentials ? s_ssid : "(none)",
+            sizeof(out->ssid) - 1);
+
+    esp_netif_ip_info_t ip_info;
+    memset(&ip_info, 0, sizeof(ip_info));
+    if (s_sta_netif) {
+        esp_netif_get_ip_info(s_sta_netif, &ip_info);
+    }
+    ip4_to_str(out->ip, sizeof(out->ip), ip_info.ip);
+    ip4_to_str(out->netmask, sizeof(out->netmask), ip_info.netmask);
+    ip4_to_str(out->gw, sizeof(out->gw), ip_info.gw);
+
+    /* DNS：主 DNS；DHCP 分配后由 netif 填充 */
+    esp_netif_dns_info_t dns;
+    memset(&dns, 0, sizeof(dns));
+    if (s_sta_netif &&
+        esp_netif_get_dns_info(s_sta_netif, ESP_NETIF_DNS_MAIN, &dns) == ESP_OK) {
+        ip4_to_str(out->dns, sizeof(out->dns), dns.ip.u_addr.ip4);
+    } else {
+        snprintf(out->dns, sizeof(out->dns), "0.0.0.0");
+    }
+
+    if (wifi_manager_is_connected()) {
+        wifi_ap_record_t ap;
+        if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+            out->rssi = ap.rssi;
+            out->connected = true;
+        }
+    }
+}
