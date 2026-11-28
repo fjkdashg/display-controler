@@ -550,21 +550,6 @@ done:
     vTaskDelete(NULL);
 }
 
-static void ota_auto_task(void *arg)
-{
-    (void)arg;
-
-    if (wifi_manager_wait_connected(60000)) {
-        ESP_LOGI(TAG, "Wi-Fi ready, querying latest release");
-        ota_update_query_latest();
-    } else {
-        ESP_LOGW(TAG, "Wi-Fi not ready within 60s, skip release query");
-        s_state = OTA_STATE_FAILED;
-        set_status("Wi-Fi not connected");
-    }
-    vTaskDelete(NULL);
-}
-
 /* ---------------- 公共接口 ---------------- */
 static void start_query_task(void)
 {
@@ -605,8 +590,12 @@ static void start_download_task(bool auto_reboot)
 
 esp_err_t ota_update_init(void)
 {
-    BaseType_t ok = xTaskCreate(ota_auto_task, "ota_boot", 4096, NULL, 5, NULL);
-    return ok == pdPASS ? ESP_OK : ESP_FAIL;
+    /* 【规则】OTA 仅允许用户主动手动触发：开机不自动查询/下载/安装。
+     * 可用的手动入口：
+     *   - 屏幕 -1 页 UPDATE 菜单（查询 -> UPDATE 按钮 -> REBOOT 按钮）
+     *   - CDC 命令 OTA / 'u'（用户或 PC 端显式发送）
+     *   - PC 端「更新固件」（Releases 查询 -> 用户确认 -> CDC 写入） */
+    return ESP_OK;
 }
 
 void ota_update_trigger_check(void)
