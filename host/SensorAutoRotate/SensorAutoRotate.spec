@@ -5,13 +5,14 @@ hiddenimports = []
 hiddenimports += collect_submodules('winrt')
 hiddenimports += collect_submodules('pystray')
 hiddenimports += collect_submodules('serial')
+hiddenimports += ['hid_keepalive']
 
 
 a = Analysis(
     ['sensor_auto_rotate.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('旋转屏幕.ico', '.')],
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
@@ -29,6 +30,7 @@ exe = EXE(
     a.datas,
     [],
     name='SensorAutoRotate',
+    icon='旋转屏幕.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

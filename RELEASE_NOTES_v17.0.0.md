@@ -7,17 +7,17 @@
   若 `tag_name` 版本高于当前固件版本，下载名为 `hid_sensor_183.bin` 的资产并写入备用 app 分区，成功后重启。
 - 分区表由单 app 切换为 `TWO_OTA_LARGE`，支持安全回滚（失败的 OTA 不会覆盖正在运行的 app）。
 - 新增 CDC 命令：`WIFI <ssid> <password>`、`OTA`、`u`、`STATUS`、`VER`、`HELP`。
-- **公开 Release 固件不包含 Wi-Fi 密码**；请用 `tools/provision_wifi.py` 配网。
+- **公开 Release 固件不包含 Wi-Fi 密码**；当前请通过 `SensorAutoRotate.exe` 托盘菜单 **WiFi同步** 配网。
 
 ## Windows 端
 
 - 保留 `SensorAutoRotate.exe` 自动旋转代理。
-- 新增 `tools/provision_wifi.py`：自动读取当前 Windows Wi-Fi 配置，通过 CDC 口写入设备 NVS，可顺带触发 OTA 检查。
+- 配网能力后续由托盘菜单 **WiFi同步** 提供，已移除独立命令行配网脚本。
 
 ## 首次升级（从 v16 或更早版本）
 
 1. 通过 USB 全量烧录 `hid_sensor_183_v17.0.0_full_flash.zip` 中的 bootloader / partition-table / ota_data_initial / app。
-2. 打开设备 CDC 串口，运行 `python tools/provision_wifi.py --port COMx`。
+2. 运行 `SensorAutoRotate.exe`，托盘菜单选择 **WiFi同步**，输入 SSID/密码后下发。
 3. 之后固件更新无需 USB：设备联网后自动检查 Releases，也可在 CDC 口发送 `OTA` 立即检查。
 
 ## 校验

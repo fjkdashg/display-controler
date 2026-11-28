@@ -21,14 +21,14 @@ AXP2101 0x34；PCF85063 0x51；BOOT=0 PWR=41；8MB PSRAM+16MB Flash。
 - 分区表改为 `CONFIG_PARTITION_TABLE_TWO_OTA_LARGE`；从 v16 升级必须先 USB 全量烧录
   `firmware/hid_sensor_183_v17.0.0_full_flash.zip` 一次，之后可 OTA。
 - Wi-Fi 凭据策略（用户确认）：公开仓库/Release 固件不写入密码；CDC 口
-  `WIFI <ssid> <password>` 写入 NVS（`sensorota`），Windows 工具
-  `tools/provision_wifi.py` 自动读取当前网络配置下发。
+  `WIFI <ssid> <password>` 写入 NVS（`sensorota`），Windows 端通过
+  `SensorAutoRotate.exe` 托盘菜单 **WiFi同步** 选择 SSID 并手动输入密码下发。
 - OTA 检查 GitHub `fjkdashg/display-controler` 最新 Release，资产名固定
   `hid_sensor_183.bin`，按 `tag_name` 比较版本；TLS 使用证书 bundle 正常校验。
 - CDC 新增 `OTA`/`u`、`STATUS`、`VER`、`HELP`；保留 `0..7`/`v`。
 - 构建通过（IDF v6.1.0）：`hid_sensor_183.bin` SHA256
   `D4544347D1B3A8924329C33BAE98241B3AFB0B194C9E354585B15AF6DD1B81C1`。
-- 发布资产：Windows 端 `SensorAutoRotate.exe` + `tools/provision_wifi.py`；
+- 发布资产：Windows 端 `SensorAutoRotate.exe`；
   固件端 `hid_sensor_183.bin`、`hid_sensor_183_v17.0.0_ota.bin`、
   `hid_sensor_183_v17.0.0_full_flash.zip`。
 
@@ -40,6 +40,20 @@ AXP2101 0x34；PCF85063 0x51；BOOT=0 PWR=41；8MB PSRAM+16MB Flash。
 - OTA 改为“开机只查询版本”，CDC `OTA`/`u` 仍自动下载+重启；新增进度回调与手动重启接口。
 - PC 托盘新增 `WiFi同步`，直接把当前 Wi-Fi 配置写入设备 NVS；exe 已重打包并恢复运行。
 - v17.1.0 固件 SHA256：`D1E95B797CA4993CBCCF7E67B1D4E1F3F1260A5B7F855E27E84A499AE0899377`。
+- **2026-11-28 已实机烧录**：COM3 ROM 口全量烧录 bootloader/partition-table/ota_data/app，
+  watchdog-reset 后 PID_1014 复合设备正常，4 路传感器全部 Status=OK，CDC=COM4。
+- **PC 端重连修复**：固件重烧/设备重插后，WinRT 缓存的旧 `Accelerometer` 对象会持续报
+  `OSError(22, 设备未就绪)`。`read_g()` 现会在异常时清空缓存并重建对象，且只接受
+  `VID_303A&PID_1014` 传感器；启动时未找到也不再退出后台重试。重建 exe 后日志已恢复
+  `常驻启动: accel=(0.91,0.07,-0.41)`。
+- **WiFi 下发 Write timeout 根因**：TinyUSB CDC OUT 端点在 USB 枚举后若无持续
+  `hid_get_feature_report` 轮询会停止，导致普通串口 `write()` 超时。
+  `host/SensorAutoRotate/hid_keepalive.py` 用 ctypes 直接调 Windows HID API，
+  在本进程内每 100ms 发一次 `HidD_GetFeature` 保活，再执行 COM4 写入；不再另起外部进程。
+  下发等待缩短到 0.8s，未收到回显也直接反馈“已发送，请在 NETWORK INFO 确认”。
+  首版保活误用 report ID 0/65B 缓冲仍 Write timeout；已改为读取 `HIDP_CAPS.FeatureReportByteLength`，
+  以 report ID=1、正确长度轮询。PC 端所有提示弹窗（状态、校验、结果、已有实例接管）统一改为
+  Tk 只读 Text + “复制全部”按钮，状态行也可选中复制。
 
 ## 历史状态（v16 固件已烧录，2026-11-17）
 

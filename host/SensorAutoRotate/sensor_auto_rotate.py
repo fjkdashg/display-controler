@@ -27,7 +27,7 @@ SensorAutoRotate — 传感器转屏代理（开机自启动，打包为单文�
   --remove-autorun   移除开机自启动注册表项
 
 托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / WiFi同步 / 打开日志 / 退出」。
-「WiFi同步」读取当前 Windows Wi-Fi 凭据，经 CDC 口写入 ESP32 的 NVS 配置。
+「WiFi同步」扫描可用 Wi-Fi，用户选择 SSID 并手动输入密码，经 CDC 口写入 ESP32 的 NVS 配置。
 单实例：检测到已有进程时弹窗询问，确认后结束旧进程并由本实例接管。
 
 配置：%LOCALAPPDATA%\SensorAutoRotate\config.json
@@ -79,11 +79,61 @@ def log(msg):
     except OSError:
         pass
 
+def copyable_dialog(title, message, parent=None, buttons=None):
+    """文本可选中复制的弹窗；buttons=[(标签, 返回值)]，返回所点按钮的值"""
+    import tkinter as tk
+    from tkinter import ttk
+
+    result = {"value": None}
+    root = tk.Toplevel(parent) if parent is not None else tk.Tk()
+    root.title(title)
+    root.resizable(True, True)
+    try:
+        root.iconbitmap(_resource_path("旋转屏幕.ico"))
+    except Exception:
+        pass
+
+    frame = ttk.Frame(root, padding=10)
+    frame.pack(fill="both", expand=True)
+
+    text_widget = tk.Text(frame, wrap="word", height=8, width=62)
+    text_widget.insert("1.0", message)
+    text_widget.configure(state="disabled")
+    text_widget.pack(side="left", fill="both", expand=True)
+
+    scroll = ttk.Scrollbar(frame, orient="vertical", command=text_widget.yview)
+    scroll.pack(side="right", fill="y")
+    text_widget.configure(yscrollcommand=scroll.set)
+
+    def copy_all():
+        root.clipboard_clear()
+        root.clipboard_append(message)
+
+    btn_frame = ttk.Frame(root, padding=(10, 0, 10, 10))
+    btn_frame.pack(fill="x")
+    ttk.Button(btn_frame, text="复制全部", command=copy_all).pack(side="left")
+
+    def make_command(value):
+        def _cmd():
+            result["value"] = value
+            root.destroy()
+        return _cmd
+
+    for label, value in (buttons or [("关闭", None)]):
+        ttk.Button(btn_frame, text=label, command=make_command(value)).pack(side="right", padx=(6, 0))
+
+    if parent is not None:
+        root.transient(parent)
+        root.grab_set()
+        root.wait_window()
+    else:
+        root.mainloop()
+    return result["value"]
+
 def info_box(text, title="SensorAutoRotate"):
-    """独立线程弹窗：避免阻塞托盘消息循环；TOPMOST 确保可见可点"""
+    """独立线程弹窗：文本可选中复制，避免阻塞托盘消息循环"""
     def _box():
-        ctypes.windll.user32.MessageBoxW(
-            None, text, title, 0x40 | 0x10000 | 0x40000)  # INFO|SETFOREGROUND|TOPMOST
+        copyable_dialog(title, text)
     threading.Thread(target=_box, daemon=True).start()
 
 def show(msg):
@@ -108,32 +158,71 @@ def save_config(cfg):
         json.dump(cfg, f, ensure_ascii=False, indent=2)
 
 # ---------------------------------------------------------------------------
-# WiFi 同步：读取当前 PC 的 Wi-Fi 凭据，经 CDC 口写入设备 NVS 配置
+# WiFi 同步：扫描可用 Wi-Fi，用户选择 SSID 并手动输入密码，经 CDC 写入 NVS
 # ---------------------------------------------------------------------------
 def _netsh(args):
     try:
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
         r = subprocess.run(["netsh"] + args, capture_output=True, text=True,
-                           encoding="gbk", errors="ignore", timeout=15,
+                           encoding="utf-8", errors="ignore", timeout=15,
                            creationflags=flags)
         return r.stdout or ""
     except Exception as e:
         log("netsh %s 失败: %r" % (" ".join(args), e))
         return ""
 
-def current_wifi_profile():
-    """返回 (ssid, password)；读取失败时对应项为空字符串"""
-    out = _netsh(["wlan", "show", "interfaces"])
-    m = re.search(r"^\s*SSID\s*:\s*(.+)$", out, re.MULTILINE)
-    if not m:
-        return "", ""
-    ssid = m.group(1).strip()
-    if not ssid:
-        return "", ""
-    detail = _netsh(["wlan", "show", "profile", "name=%s" % ssid, "key=clear"])
-    km = re.search(r"^\s*Key Content\s*:\s*(.+)$", detail, re.MULTILINE)
-    password = km.group(1).strip() if km else ""
-    return ssid, password
+def _powershell(command):
+    try:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
+            capture_output=True, text=True, encoding="utf-8", errors="ignore",
+            timeout=15, creationflags=flags)
+        return r.stdout or ""
+    except Exception as e:
+        log("powershell 查询失败: %r" % e)
+        return ""
+
+def _profile_names(output):
+    names = []
+    for line in output.splitlines():
+        if ":" not in line:
+            continue
+        value = line.split(":", 1)[1].strip()
+        if value and not value.startswith("<") and not set(value) <= {"-"}:
+            names.append(value)
+    return names
+
+def scan_wifi_networks():
+    """返回可用 SSID 列表；扫描失败时退回已保存配置文件和当前连接名"""
+    ssids = []
+    profiles = _profile_names(_netsh(["wlan", "show", "profiles"]))
+    out = _netsh(["wlan", "show", "networks"])
+    for line in out.splitlines():
+        m = re.match(r"^\s*SSID\s*\d+\s*:\s*(.+?)\s*$", line)
+        if m:
+            name = m.group(1).strip()
+            for profile in profiles:
+                if name == profile or name.startswith(profile + " ") or profile in name:
+                    name = profile
+                    break
+            if name and name not in ssids:
+                ssids.append(name)
+    if ssids:
+        return ssids
+
+    current = _powershell(
+        r"(Get-NetConnectionProfile | "
+        r"Where-Object {$_.InterfaceAlias -match 'Wi-?Fi|WLAN'} | "
+        r"Select-Object -First 1).Name").strip()
+    if current:
+        for profile in profiles:
+            if current == profile or current.startswith(profile + " ") or profile in current:
+                current = profile
+                break
+        if current not in profiles:
+            profiles.insert(0, current)
+    return profiles
 
 def find_firmware_cdc_port():
     """按 VID_303A + PID_1014 找 ESP32 HID 复合设备里的 CDC 串口"""
@@ -147,11 +236,14 @@ def find_firmware_cdc_port():
             return p.device
     return None
 
-def sync_wifi_to_firmware():
-    """下发当前 Wi-Fi 配置。返回 (ok, 用户可见消息)，不回显密码。"""
-    ssid, password = current_wifi_profile()
-    if not ssid or not password:
-        return False, "读取当前 Wi-Fi 配置失败，请确认已连接 Wi-Fi 且可读取网络密码。"
+def send_wifi_to_firmware(ssid, password):
+    """把用户选择的 SSID/密码下发到设备。返回 (ok, 用户可见消息)，不回显密码。"""
+    ssid = (ssid or "").strip()
+    password = password or ""
+    if not ssid or " " in ssid:
+        return False, "SSID 不能为空，也不能包含空格。"
+    if not password:
+        return False, "请输入 Wi-Fi 密码。"
 
     port = find_firmware_cdc_port()
     if not port:
@@ -162,32 +254,150 @@ def sync_wifi_to_firmware():
     except ImportError:
         return False, "缺少 pyserial，请重装程序或运行 python -m pip install pyserial。"
 
+    # CDC OUT 端点需要 HID Feature 保活；保活在本进程内完成，不另起外部进程
+    stop_keepalive = None
     try:
-        with serial.Serial(port, 115200, timeout=0.2) as ser:
-            ser.dtr = True
-            time.sleep(0.5)
-            ser.reset_input_buffer()
-            ser.write(("WIFI %s %s\n" % (ssid, password)).encode("utf-8"))
-            ser.flush()
+        from hid_keepalive import start as start_hid_keepalive
+        stop_keepalive = start_hid_keepalive(log)
+    except Exception as e:
+        log("HID保活启动失败: %r" % e)
+    log("HID Feature 保活: %s" % ("已启动" if stop_keepalive else "未启动"))
+    if stop_keepalive is None:
+        stop_keepalive = lambda: None
 
-            deadline = time.monotonic() + 4.0
-            saved = False
-            while time.monotonic() < deadline:
-                line = ser.readline()
-                if not line:
-                    continue
-                text = line.decode("utf-8", errors="replace")
-                log("wifi sync: " + text.rstrip())
-                if "credentials saved" in text.lower():
-                    saved = True
-                    break
+    ser = None
+    last_error = None
+    try:
+        for attempt in range(3):
+            try:
+                ser = serial.Serial(port, 115200, timeout=0.1, write_timeout=1.0)
+                break
+            except Exception as e:
+                last_error = e
+                log("打开 %s 失败(第%d次): %r" % (port, attempt + 1, e))
+                if attempt < 2:
+                    time.sleep(0.8)
+
+        if ser is None:
+            detail = repr(last_error) if last_error else "未知错误"
+            if "PermissionError" in detail or "拒绝访问" in detail:
+                return False, ("无法打开 %s：端口正被其他程序占用。"
+                               "请关闭 CDC 日志窗口/其他串口工具后重试。" % port)
+            return False, "无法打开 %s：%s" % (port, detail)
+
+        confirmed = False
+        ser.dtr = True
+        time.sleep(0.3)
+        ser.reset_input_buffer()
+        ser.write(("WIFI %s %s\n" % (ssid, password)).encode("utf-8"))
+        ser.flush()
+
+        # 等待设备确认（NVS 写入 + WiFi 启动日志可能需要数秒）
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline:
+            line = ser.readline()
+            if not line:
+                continue
+            text = line.decode("utf-8", errors="replace")
+            log("wifi sync: " + text.rstrip())
+            if "credentials saved" in text.lower():
+                confirmed = True
+                break
+
+        if confirmed:
+            return True, ("WiFi 已同步到设备（SSID=%s，端口=%s）。\n"
+                          "密码已写入设备 NVS，未在日志中显示。" % (ssid, port))
+        return True, ("已向设备发送 WiFi 配置（SSID=%s，端口=%s）。\n"
+                      "请在设备 -1 页 NETWORK INFO 确认连接状态。" % (ssid, port))
     except Exception as e:
         log("WiFi同步失败: %r" % e)
         return False, "下发失败：%r" % e
+    finally:
+        stop_keepalive()
+        if ser is not None:
+            try:
+                ser.close()
+            except Exception:
+                pass
 
-    if saved:
-        return True, "WiFi 已同步到设备（SSID=%s，端口=%s）。\n密码已写入设备 NVS，未在日志中显示。" % (ssid, port)
-    return False, "已发送配置到 %s，但 4 秒内未收到设备确认。请查看 CDC 日志。" % port
+def show_wifi_sync_dialog():
+    """弹出 SSID 选择 + 密码输入窗口，点“下发”后写入设备"""
+    import tkinter as tk
+    from tkinter import ttk
+
+    networks = scan_wifi_networks()
+    root = tk.Tk()
+    root.title("WiFi同步")
+    root.resizable(False, False)
+    try:
+        root.iconbitmap(_resource_path("旋转屏幕.ico"))
+    except Exception:
+        pass
+
+    ssid_var = tk.StringVar(value=networks[0] if networks else "")
+    pwd_var = tk.StringVar()
+    show_var = tk.BooleanVar(value=False)
+
+    ttk.Label(root, text="选择 Wi-Fi（SSID）：").grid(row=0, column=0, sticky="w", padx=12, pady=(12, 4))
+    combo = ttk.Combobox(root, textvariable=ssid_var, values=networks, width=30)
+    combo.grid(row=0, column=1, sticky="ew", padx=(4, 4), pady=(12, 4))
+    ttk.Button(root, text="刷新", command=lambda: refresh_networks()).grid(
+        row=0, column=2, padx=(4, 12), pady=(12, 4))
+
+    ttk.Label(root, text="密码：").grid(row=1, column=0, sticky="w", padx=12, pady=4)
+    pwd_entry = ttk.Entry(root, textvariable=pwd_var, show="*", width=30)
+    pwd_entry.grid(row=1, column=1, columnspan=2, sticky="ew", padx=(4, 12), pady=4)
+    ttk.Checkbutton(root, text="显示密码", variable=show_var,
+                    command=lambda: pwd_entry.configure(show="" if show_var.get() else "*")).grid(
+        row=2, column=1, sticky="w", padx=4, pady=(0, 6))
+
+    status_text = tk.Text(root, wrap="word", height=2, width=52)
+    status_text.grid(row=3, column=0, columnspan=3, sticky="w", padx=12, pady=(0, 8))
+    status_text.insert("1.0", "选择 SSID 并输入密码后点击“下发”。")
+    status_text.configure(state="disabled")
+
+    def set_status(msg):
+        status_text.configure(state="normal")
+        status_text.delete("1.0", "end")
+        status_text.insert("1.0", msg)
+        status_text.configure(state="disabled")
+
+    def refresh_networks():
+        nets = scan_wifi_networks()
+        combo["values"] = nets
+        if nets and ssid_var.get() not in nets:
+            ssid_var.set(nets[0])
+        set_status("已扫描到 %d 个网络。" % len(nets) if nets else "未扫描到网络，可直接输入 SSID。")
+
+    def submit():
+        ssid = ssid_var.get().strip()
+        password = pwd_var.get()
+        if not ssid or not password:
+            copyable_dialog("WiFi同步", "请选择/输入 SSID 并填写密码。", parent=root)
+            return
+        if " " in ssid:
+            copyable_dialog("WiFi同步", "SSID 不能包含空格。", parent=root)
+            return
+        set_status("正在下发到设备，请稍候…")
+        root.update_idletasks()
+
+        def finish(ok, msg):
+            set_status(msg)
+            copyable_dialog("WiFi同步" if ok else "WiFi同步失败", msg, parent=root)
+
+        def work():
+            ok, msg = send_wifi_to_firmware(ssid, password)
+            log("WiFi同步(手动): %s" % msg)
+            root.after(0, lambda: finish(ok, msg))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    btn_frame = ttk.Frame(root)
+    btn_frame.grid(row=4, column=0, columnspan=3, sticky="e", padx=12, pady=(0, 12))
+    ttk.Button(btn_frame, text="取消", command=root.destroy).pack(side="right", padx=(6, 0))
+    ttk.Button(btn_frame, text="下发", command=submit).pack(side="right")
+
+    root.mainloop()
 
 # ---------------------------------------------------------------------------
 # 加速度计访问（WinRT）
@@ -196,11 +406,20 @@ from winrt.windows.devices.sensors import Accelerometer
 
 _accel = None
 
-def get_accel():
+def get_accel(force=False):
     global _accel
+    if force:
+        _accel = None
     if _accel is None:
         _accel = Accelerometer.get_default()
         if _accel is None:
+            return None
+        # 设备重插/重烧后 Windows 会保留旧 devnode，GetDefault() 可能拿到旧对象；
+        # 只接受当前固件 PID_1014 的传感器。
+        dev_id = (getattr(_accel, "device_id", "") or "").upper()
+        if dev_id and "VID_303A&PID_1014" not in dev_id:
+            log("忽略非当前固件传感器: %s" % dev_id[:100])
+            _accel = None
             return None
         try:
             _accel.report_interval = max(_accel.min_report_interval, 100)
@@ -209,23 +428,29 @@ def get_accel():
     return _accel
 
 def read_g():
-    """读取归一化重力向量 (x,y,z)，单位 g；失败返回 None"""
-    s = get_accel()
-    if s is None:
-        return None
-    try:
-        r = s.get_current_reading()
-    except Exception as e:
-        log("read_g 异常: %r" % e)
-        time.sleep(2)
-        return None
-    if r is None:
-        return None
-    g = (r.acceleration_x, r.acceleration_y, r.acceleration_z)
-    mag = math.sqrt(sum(c * c for c in g))
-    if mag < 1e-6 or not (G_MIN <= mag <= G_MAX):
-        return None
-    return tuple(c / mag for c in g)
+    """读取归一化重力向量 (x,y,z)，单位 g；失败时自动重建 WinRT 对象重试"""
+    global _accel
+    for attempt in range(3):
+        s = get_accel(force=(attempt > 0))
+        if s is None:
+            return None
+        try:
+            r = s.get_current_reading()
+        except Exception as e:
+            log("read_g 异常(第%d次): %r" % (attempt + 1, e))
+            _accel = None
+            time.sleep(0.5)
+            continue
+        if r is None:
+            _accel = None
+            time.sleep(0.5)
+            continue
+        g = (r.acceleration_x, r.acceleration_y, r.acceleration_z)
+        mag = math.sqrt(sum(c * c for c in g))
+        if mag < 1e-6 or not (G_MIN <= mag <= G_MAX):
+            return None
+        return tuple(c / mag for c in g)
+    return None
 
 # ---------------------------------------------------------------------------
 # 姿态判定
@@ -515,13 +740,12 @@ def single_instance_gate():
     log("检测到已有实例在运行")
     auto = os.environ.get("SENSORAUTOROTATE_AUTO_TAKEOVER") == "1"
     if not auto:
-        r = ctypes.windll.user32.MessageBoxW(
-            None,
+        r = copyable_dialog(
+            "SensorAutoRotate 已在运行",
             "检测到 SensorAutoRotate 已在运行。\n\n"
             "是否结束原有进程，并由本次启动接管？",
-            "SensorAutoRotate 已在运行",
-            0x44)  # MB_YESNO | MB_ICONWARNING
-        if r != 6:  # IDNO
+            buttons=[("否", False), ("是", True)])
+        if r is not True:
             log("用户选择不接管，退出")
             return False
     killed, failed = kill_existing()
@@ -556,14 +780,28 @@ def single_instance_gate():
 # ---------------------------------------------------------------------------
 # 托盘图标（pystray）
 # ---------------------------------------------------------------------------
+def _resource_path(name):
+    """ PyInstaller 单文件模式下资源在 _MEIPASS，源码模式在脚本目录 """
+    if getattr(sys, "frozen", False):
+        base = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+    else:
+        base = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base, name)
+
 def _tray_image():
     from PIL import Image, ImageDraw
-    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([4, 4, 60, 60], radius=12, fill=(30, 110, 220, 255))
-    d.polygon([(32, 12), (50, 34), (14, 34)], fill=(255, 255, 255, 255))
-    d.rectangle([28, 34, 36, 50], fill=(255, 255, 255, 255))
-    return img
+    try:
+        img = Image.open(_resource_path("旋转屏幕.ico")).convert("RGBA")
+        resample = getattr(Image, "Resampling", Image).LANCZOS
+        return img.resize((64, 64), resample)
+    except Exception as e:
+        log("加载托盘图标失败，使用内置图标: %r" % e)
+        img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([4, 4, 60, 60], radius=12, fill=(30, 110, 220, 255))
+        d.polygon([(32, 12), (50, 34), (14, 34)], fill=(255, 255, 255, 255))
+        d.rectangle([28, 34, 36, 50], fill=(255, 255, 255, 255))
+        return img
 
 def run_tray():
     """托盘图标 + 后台轮询线程；菜单「退出」结束全部"""
@@ -605,11 +843,10 @@ def run_tray():
     def on_wifi_sync(icon, item):
         def _work():
             try:
-                ok, msg = sync_wifi_to_firmware()
-                log("托盘菜单 WiFi同步: %s" % msg)
-                info_box(msg, "WiFi同步" if ok else "WiFi同步失败")
+                log("托盘菜单: WiFi同步窗口")
+                show_wifi_sync_dialog()
             except Exception as e:
-                log("WiFi同步菜单异常: %r" % e)
+                log("WiFi同步窗口异常: %r" % e)
                 info_box("WiFi同步异常: %r" % e, "WiFi同步失败")
         threading.Thread(target=_work, daemon=True).start()
 
@@ -636,8 +873,7 @@ def daemon_loop(stop):
     accel = get_accel()
     t1 = time.time()
     if accel is None:
-        log("启动失败: 加速度计未找到 (耗时 %.1fs)" % (t1 - t0))
-        return
+        log("启动时未找到加速度计 (耗时 %.1fs)，进入后台重试" % (t1 - t0))
     applied = get_display_orientation()
     g = read_g()
     t2 = time.time()

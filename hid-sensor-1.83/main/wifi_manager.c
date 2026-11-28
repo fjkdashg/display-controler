@@ -173,7 +173,10 @@ esp_err_t wifi_manager_init(void)
         memset(&wc, 0, sizeof(wc));
         strncpy((char *)wc.sta.ssid, s_ssid, sizeof(wc.sta.ssid) - 1);
         strncpy((char *)wc.sta.password, s_password, sizeof(wc.sta.password) - 1);
-        wc.sta.threshold.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+        /* 阈值取 WPA/WPA2 混合(4)：接受 ≥4 的所有模式（WPA2、WPA3、
+         * WPA2/WPA3 混合）；原 WPA2_WPA3(7) 会拒绝只广播
+         * WPA/WPA2 的路由器（authmode threshold failure）。 */
+        wc.sta.threshold.authmode = WIFI_AUTH_WPA_WPA2_PSK;
         err = esp_wifi_set_config(WIFI_IF_STA, &wc);
         if (err != ESP_OK) {
             ESP_LOGE(TAG, "set wifi config failed: %s", esp_err_to_name(err));
@@ -232,7 +235,7 @@ bool wifi_manager_save_credentials(const char *ssid, const char *password)
     memset(&wc, 0, sizeof(wc));
     strncpy((char *)wc.sta.ssid, s_ssid, sizeof(wc.sta.ssid) - 1);
     strncpy((char *)wc.sta.password, s_password, sizeof(wc.sta.password) - 1);
-    wc.sta.threshold.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+    wc.sta.threshold.authmode = WIFI_AUTH_WPA_WPA2_PSK;
     esp_wifi_set_config(WIFI_IF_STA, &wc);
 
     if (!s_started) {

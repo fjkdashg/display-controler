@@ -10,7 +10,7 @@
   - 当前应用版本来自顶层 `project(hid_sensor_183 VERSION 17.0.0)`。
 - Wi-Fi 凭据策略（用户确认）：**不把密码写入源码或公开 Release 固件**。
   首次通过 CDC 口发送 `WIFI <ssid> <password>`，保存到 NVS 命名空间 `sensorota`；
-  Windows 工具 `tools/provision_wifi.py` 自动读取当前网络配置并下发。
+  Windows 端通过 `SensorAutoRotate.exe` 托盘菜单 **WiFi同步** 选择 SSID 并手动输入密码下发。
 - 分区方案：从 `SINGLE_APP_LARGE` 切到 `TWO_OTA_LARGE`；首次必须从 USB 全量烧录
   `firmware/hid_sensor_183_v17.0.0_full_flash.zip`（含 bootloader/分区表/ota_data/app）。
 - CDC 命令：`0..7`/`v` 保持原有诊断；新增 `WIFI <ssid> <password>`、`OTA`/`u`、`STATUS`、`VER`、`HELP`。
@@ -18,7 +18,7 @@
 - 构建命令：
   `idf.py -C hid-sensor-1.83 build`
   （需先执行 `C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1`）。
-- 发布资产：Windows 端 `SensorAutoRotate.exe` + `tools/provision_wifi.py`；固件端 `hid_sensor_183.bin`、
+- 发布资产：Windows 端 `SensorAutoRotate.exe`；固件端 `hid_sensor_183.bin`、
   `hid_sensor_183_v17.0.0_ota.bin`、`hid_sensor_183_v17.0.0_full_flash.zip`。
 
 ## v17.1.0 滑动菜单与 PC WiFi同步（2026-11-28）
@@ -33,3 +33,20 @@
   PyInstaller spec 已加入 `serial` hiddenimports。
 - v17.1.0 资产：固件 `hid_sensor_183.bin`、`hid_sensor_183_v17.1.0_ota.bin`、
   `hid_sensor_183_v17.1.0_full_flash.zip`；Windows `SensorAutoRotate.exe`（含 WiFi同步）。
+
+## WiFi 同步链路排障记录（2026-11-28 实机打通）
+
+- **根因 1（Write timeout）**：TinyUSB CDC RX FIFO（64B）只被读 16 字节导致 OUT 端点停摆。
+  修复：`cdc_log.c rx_cb()` 改为 128B 缓冲循环排空。
+- **根因 2（设备无响应且离线重启）**：SSID 含数字（如 `HelloWorld_2.4G` 的 `2`）被
+  `rx_append()` 误判为 legacy 单字符变体切换命令 → `esp_restart()`。
+  修复：legacy 命令只在**行首**（`s_line_len==0`）生效。注意被误切变体会写 NVS，需发正确数字恢复。
+- **根因 3（IP 0.0.0.0）**：`wifi_manager.c` authmode 阈值写死 `WPA2_WPA3_PSK`(7)，
+  拒绝只广播 WPA/WPA2(4) 的路由器（日志特征：`authmode threshold failure (recvd,thresh):(4,7)`）。
+  修复：改为 `WIFI_AUTH_WPA_WPA2_PSK`(4)，接受 ≥4 所有模式。
+- PC 端 `send_wifi_to_firmware` 确认等待 0.8s→3s（日志 tag `wifi sync:`）。
+- HID Feature 保活（`hid_keepalive.py`）在本设备上 `GetPreparsedData` 恒失败 GLE=0，
+  但 CDC OUT 不需要它也能写入——保活非必需。
+- 验证手段：CDC 口 DTR 拉起自动倾倒 8KB 历史；但 HID 上报日志会快速冲掉环形缓冲，
+  实时查询用 `STATUS` 命令（回 `wifi=connected ssid=... ip=...`、`ota=...`）。
+- 实机结果：ip=10.10.10.110，OTA 查询 up-to-date (17.1.0)。

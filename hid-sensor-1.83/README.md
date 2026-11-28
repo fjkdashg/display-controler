@@ -159,13 +159,9 @@ python -m esptool --chip esp32s3 -p COM5 --before no-reset --after watchdog-rese
 WIFI <ssid> <password>
 ```
 
-凭据保存到 NVS 命名空间 `sensorota`，开机自动连接。Windows 可运行：
-
-```powershell
-python tools/provision_wifi.py --port COM4
-```
-
-脚本自动读取当前 Windows Wi-Fi 配置并下发；`--ota` 可顺带触发一次更新检查。
+凭据保存到 NVS 命名空间 `sensorota`，开机自动连接。Windows 端请通过
+`SensorAutoRotate.exe` 托盘菜单的 **WiFi同步** 完成：扫描/选择 SSID、手动输入密码后下发。
+不再提供独立命令行配网脚本。
 
 ### 自动检查流程
 
@@ -197,7 +193,7 @@ TLS 使用 mbedTLS certificate bundle 校验 GitHub 证书，未禁用证书验�
     - 版本不一致时出现 `UPDATE` 按钮，点击后下载固件并显示百分比进度条。
     - 下载完成后出现 `REBOOT` 按钮，点击后重启进入新固件。
 - 固件开机只查询版本，不再自动下载；CDC 的 `OTA`/`u` 仍保持“检查+下载+自动重启”行为。
-- Windows 托盘菜单 `WiFi同步` 可直接把当前 PC 的 Wi-Fi 配置写入设备 NVS。
+- Windows 托盘菜单 `WiFi同步` 会扫描可用 Wi-Fi，选择 SSID 并手动输入密码后写入设备 NVS。
 
 ### 发布新固件
 

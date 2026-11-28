@@ -14,8 +14,8 @@
 
 ## Windows 端
 
-- 托盘菜单新增 `WiFi同步`：读取当前 Windows 连接的 Wi-Fi 名称和密码，经 CDC 口写入设备 NVS 配置，不回显密码。
-- `SensorAutoRotate.exe` 已重新打包，包含 pyserial 与 `serial.tools.list_ports`。
+- 托盘菜单新增 `WiFi同步`：扫描可用 Wi-Fi，用户选择 SSID 并手动输入密码，经 CDC 口写入设备 NVS 配置，不回显密码。
+- `SensorAutoRotate.exe` 已重新打包，包含 pyserial、HID 保活模块与程序图标。
 
 ## 校验
 

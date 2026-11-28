@@ -5,6 +5,15 @@ ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备�
 
 当前固件 **v17.1.0**：支持 **Wi-Fi + GitHub Releases OTA**，并可通过屏幕左右滑动进入设置页查看网络信息、检查/下载/手动重启更新；后续更新不再需要每次 USB 烧录。
 
+## 硬件与厂商链接
+
+| 项 | 链接 |
+|---|---|
+| 硬件 | 微雪 **ESP32-S3-Touch-LCD-1.83-EN**（SKU 32791） |
+| 厂商产品页 | https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.83.htm |
+| 官方文档 | https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.83/ |
+| 官方原理图 | https://www.waveshare.net/w/upload/6/6a/ESP32-S3-Touch-LCD-1.83-schematic.pdf |
+
 ---
 
 ## 目录
@@ -14,7 +23,6 @@ ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备�
 | `hid-sensor-1.83/` | 当前主工程（ESP-IDF v6.1.0，TinyUSB HID + CDC，Wi-Fi/OTA） |
 | `firmware/` | 历史固件与新版本发布包 |
 | `host/SensorAutoRotate/` | Windows 端自动旋转代理源码与 `bin/SensorAutoRotate.exe` |
-| `tools/provision_wifi.py` | Windows 端配网工具：读取当前 Wi-Fi 凭据并通过 CDC 写入设备 NVS |
 | `tools/` | HID/USB/传感器诊断脚本 |
 | `.codebuddy/`, `.workbuddy/memory/` | 项目记忆、技术决策与进度 |
 | `00-交接说明.md`, `01-项目经验总结.md` | 历史交接与完整排障经验 |
@@ -36,19 +44,9 @@ python -m esptool --chip esp32s3 -p COM5 -b 460800 write-flash `
 
 ### 2. 配置 Wi-Fi（仅首次）
 
-公开 Release 固件**不包含 Wi-Fi 密码**。用 CDC 口（设备枚举出的 USB 串行设备 COMx）下发一次：
-
-```powershell
-python -m pip install pyserial
-python tools/provision_wifi.py --port COM4
-```
-
-脚本会自动读取当前 Windows 连接的 Wi-Fi 名称和密码，通过 CDC 发送
-`WIFI <ssid> <password>`，设备保存到 NVS 后开机自动连接。也可手动指定：
-
-```powershell
-python tools/provision_wifi.py --port COM4 --ssid MyWiFi --password MyPass --ota
-```
+公开 Release 固件**不包含 Wi-Fi 密码**。请运行 `SensorAutoRotate.exe`，右键托盘图标选择
+**WiFi同步**，在弹出的窗口中选择 SSID 并手动输入密码，程序会通过 CDC 口把配置写入设备 NVS。
+成功后设备开机自动连接该 Wi-Fi。
 
 ### 3. OTA 更新
 
@@ -67,7 +65,8 @@ CDC 口输入 `HELP` 或 `?` 查看全部命令，`STATUS` 查看 Wi-Fi/OTA 状�
 `host/SensorAutoRotate/bin/SensorAutoRotate.exe` 是已验收的自动旋转代理，
 使用双姿态标定罗盘模型，通过 `ChangeDisplaySettingsExW` 旋转屏幕。
 源码在 `host/SensorAutoRotate/sensor_auto_rotate.py`。
-托盘菜单新增 **WiFi同步**：点击后自动读取当前 Windows Wi-Fi 配置，经 CDC 口写入固件 NVS，无需命令行。
+托盘菜单新增 **WiFi同步**：点击后扫描可用 Wi-Fi，选择 SSID 并手动输入密码，经 CDC 口写入固件 NVS，不读取也不保存当前 Windows 网络密码。
+程序文件图标和托盘图标均使用项目根目录 `旋转屏幕.svg` 转换生成的 `host/SensorAutoRotate/旋转屏幕.ico`。
 
 Release 中同时提供该 exe 与配网工具脚本。
 

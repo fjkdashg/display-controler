@@ -235,21 +235,17 @@ static void process_line(const char *line)
     }
 }
 
-static void rx_cb(int itf, cdcacm_event_t *event)
+static void rx_append(const uint8_t *buf, size_t n)
 {
-    (void)event;
-    uint8_t buf[16];
-    size_t n = 0;
-    if (tinyusb_cdcacm_read((tinyusb_cdcacm_itf_t)itf, buf, sizeof(buf), &n) != 0 || n == 0) {
-        return;
-    }
-
     for (size_t i = 0; i < n; i++) {
         char c = (char)buf[i];
 
-        if ((c >= '0' && c <= '9') || c == 'v' || c == 'u' || c == 'U' || c == '?') {
+        /* legacy 单字符命令只在行首生效：
+         * 否则 "WIFI HelloWorld_2.4G ..." 里的 '2' 会被误判为切换变体
+         * 并 esp_restart()，导致设备收到一半就重启。 */
+        if (s_line_len == 0 &&
+            ((c >= '0' && c <= '9') || c == 'v' || c == 'u' || c == 'U' || c == '?')) {
             handle_legacy_char(c);
-            s_line_len = 0;
             continue;
         }
 
@@ -265,6 +261,19 @@ static void rx_cb(int itf, cdcacm_event_t *event)
         if (s_line_len < sizeof(s_line) - 1) {
             s_line[s_line_len++] = c;
         }
+    }
+}
+
+static void rx_cb(int itf, cdcacm_event_t *event)
+{
+    (void)event;
+    uint8_t buf[128];
+    for (;;) {
+        size_t n = 0;
+        if (tinyusb_cdcacm_read((tinyusb_cdcacm_itf_t)itf, buf, sizeof(buf), &n) != 0 || n == 0) {
+            break;
+        }
+        rx_append(buf, n);
     }
 }
 
