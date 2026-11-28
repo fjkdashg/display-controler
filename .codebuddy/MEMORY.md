@@ -132,6 +132,27 @@
 - 待办：设备 OTA 报 ESP_FAIL 的根因仍未定位（需复现时抓 CDC 日志；
   17.1.2 的回退 URL 是 tag 路径，可能受 jsDelivr tag 缓存影响）。
 
+## OTA ESP_FAIL 根因与修复（2026-11-28，已实机解决）
+
+- **根因**：v17.3.0 发布时固件资产错放在 `hid-sensor-1.83/firmware/`，而设备端
+  OTA 回退 URL 写死为**仓库根 `firmware/hid_sensor_183_<tag>_ota.bin`** →
+  jsDelivr 404；同时 github.com 直连下载在本机网络 TLS 握手失败（ESP_FAIL），
+  两条路全断 → UI 显示 "OTA failed: ESP_FAIL"。
+- **修复**：git mv 资产到根 `firmware/`（含 ota-v17.3.0/、覆盖根 hid_sensor_183.bin），
+  commit + `tag -f v17.3.0` 强推 tag（Release 仍挂 tag 名不受影响）→
+  设备解析 tag→新 commit SHA → CDN 下载成功 → 重启入 17.3.0。
+- **发版规则（今后必须遵守）**：release 固件资产一律放**仓库根 firmware/**
+  （`hid_sensor_183_vX.Y.Z_ota.bin`、`_full_flash.zip`、`ota-vX.Y.Z/` 四件、
+  覆盖根 `hid_sensor_183.bin`），`hid-sensor-1.83/firmware/` 不放 release 资产。
+- 诊断工具：`tools/_ota_capture_once.py COM4`（发 OTA 命令 + 增量抓日志到
+  `%TEMP%\esp_ota_capture.txt`，240s；OTA 成功时设备重启、串口会报错断开属正常）。
+  8KB 日志环形缓冲会被 Windows 的 HID Feature 轮询（~125ms 一次）约 35s 刷满，
+  事后倒历史拿不到 OTA 日志，必须实时抓。
+- 设备实际版本轨迹：17.1.2 → 17.1.6（记忆中"设备在 17.1.2"已过时）
+  → 2026-11-28 OTA 成功升级至 **17.3.0**（CDC `VER` 确认）。
+- 顺带发现：LCD SPI 偶发 `panel_io_spi_tx_color failed`（10Hz UI 刷新时批量报错），
+  与 OTA 无关，后续可排查（DMA/总线竞争），暂不影响功能。
+
 ## v17.3.0 时钟页 DS-DIGIT 七段字体（2026-11-28）
 
 - 时钟页数字改用 DS-DIGIT 风格七段段码绘制（ui.c `draw_7seg_digit/draw_7seg_pair`，
