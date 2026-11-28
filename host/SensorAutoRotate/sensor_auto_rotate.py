@@ -108,6 +108,22 @@ def log(msg):
     except OSError:
         pass
 
+def _place_on_screen(win, where="center"):
+    """窗口定位：center = 屏幕居中，br = 右下角（大致避开任务栏）。
+    必须在控件布局完成后、mainloop 之前调用。"""
+    win.update_idletasks()
+    sw = win.winfo_screenwidth()
+    sh = win.winfo_screenheight()
+    w = win.winfo_reqwidth()
+    h = win.winfo_reqheight()
+    if where == "br":
+        x = sw - w - 40
+        y = sh - h - 90
+    else:
+        x = (sw - w) // 2
+        y = (sh - h) // 2
+    win.geometry("+%d+%d" % (max(0, x), max(0, y)))
+
 def copyable_dialog(title, message, parent=None, buttons=None):
     """文本可选中复制的弹窗；buttons=[(标签, 返回值)]，返回所点按钮的值"""
     import tkinter as tk
@@ -150,6 +166,8 @@ def copyable_dialog(title, message, parent=None, buttons=None):
 
     for label, value in (buttons or [("关闭", None)]):
         ttk.Button(btn_frame, text=label, command=make_command(value)).pack(side="right", padx=(6, 0))
+
+    _place_on_screen(root, "center")
 
     if parent is not None:
         root.transient(parent)
@@ -426,6 +444,7 @@ def show_wifi_sync_dialog():
     ttk.Button(btn_frame, text="取消", command=root.destroy).pack(side="right", padx=(6, 0))
     ttk.Button(btn_frame, text="下发", command=submit).pack(side="right")
 
+    _place_on_screen(root, "center")
     root.mainloop()
 
 # ---------------------------------------------------------------------------
@@ -686,6 +705,7 @@ class _FlashProgressWindow:
         ttk.Button(self.root, text="取消", command=self.cancelled.set).grid(
             row=3, column=1, sticky="e", padx=12, pady=(6, 12))
 
+        _place_on_screen(self.root, "center")
         self.root.after(100, self._poll)
         self.root.mainloop()
 
