@@ -16,7 +16,7 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 file(READ "${CMAKE_CURRENT_LIST_DIR}/version_build.txt" VERSION_BUILD_STR)
 string(STRIP "${VERSION_BUILD_STR}" VERSION_BUILD_STR)
 
-project(hid_sensor_183 VERSION 17.3.${VERSION_BUILD_STR})
+project(hid_sensor_183 VERSION 17.4.${VERSION_BUILD_STR})
 
 # version_build.txt 变化时触发 CMake 重新配置
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS

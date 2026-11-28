@@ -12,6 +12,7 @@
 #include "screen_timeout.h"
 #include "esp_log.h"
 #include "esp_system.h"
+#include "soc/rtc_cntl_reg.h"
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -26,6 +27,7 @@
 #define C_ACCENT  0x07FF  /* 青 */
 #define C_OK      0x07E0  /* 绿 */
 #define C_WARN    0xFD20  /* 橙 */
+#define C_DL      0xFFE0  /* 黄：固件写入模式按钮 */
 #define C_GRID    0x2124
 
 /* 时钟页配色（RGB565） */
@@ -292,7 +294,20 @@ static void draw_settings_menu(void)
     draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
 }
 
-/* ---------------- 页面 -1：系统（手动重启） ---------------- */
+/* ---------------- 页面 -1：系统（手动重启 / 固件写入模式） ---------------- */
+
+/* 重启进 ROM 下载模式（固件写入）：置 RTC 强制下载标志后复位。
+ * 复位后芯片由 ROM USB-Serial-JTAG 枚举，可直接 idf.py/esptool 烧录，
+ * 无需按住 BOOT 再插拔 USB；esptool 硬复位前会自动清掉该标志。 */
+static void enter_download_mode(void)
+{
+    REG_WRITE(RTC_CNTL_OPTION1_REG, RTC_CNTL_FORCE_DOWNLOAD_BOOT);
+    esp_restart();
+}
+
+#define BTN_REBOOT_Y  150
+#define BTN_DL_Y      190
+
 static void draw_system_view(void)
 {
     char ver[32];
@@ -301,9 +316,10 @@ static void draw_system_view(void)
 
     draw_text(UI_EDGE_MARGIN, 64, "FIRMWARE", 1, C_DIM);
     draw_text(UI_EDGE_MARGIN + 70, 64, ver, 1, C_WHITE);
-    draw_text(UI_EDGE_MARGIN, 84, "RESTART DEVICE NOW", 1, C_DIM);
+    draw_text(UI_EDGE_MARGIN, 100, "RESTART DEVICE NOW", 1, C_DIM);
 
-    draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "REBOOT", C_WARN);
+    draw_button(BTN_X, BTN_REBOOT_Y, BTN_W, BTN_H, "REBOOT", C_WARN);
+    draw_button(BTN_X, BTN_DL_Y, BTN_W, BTN_H, "REBOOT TO FLASH", C_DL);
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
 }
 
@@ -699,9 +715,12 @@ void ui_on_tap(uint16_t x, uint16_t y)
         }
 
         case SETTINGS_SYSTEM:
-            if (hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
+            if (hit_box(x, y, BTN_X, BTN_REBOOT_Y, BTN_W, BTN_H)) {
                 ESP_LOGI("ui", "reboot requested from SYSTEM page");
                 esp_restart();
+            } else if (hit_box(x, y, BTN_X, BTN_DL_Y, BTN_W, BTN_H)) {
+                ESP_LOGI("ui", "reboot into download mode requested from SYSTEM page");
+                enter_download_mode();
             } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_view = SETTINGS_MENU;
             }
