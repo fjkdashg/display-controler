@@ -50,3 +50,13 @@
 - 验证手段：CDC 口 DTR 拉起自动倾倒 8KB 历史；但 HID 上报日志会快速冲掉环形缓冲，
   实时查询用 `STATUS` 命令（回 `wifi=connected ssid=... ip=...`、`ota=...`）。
 - 实机结果：ip=10.10.10.110，OTA 查询 up-to-date (17.1.0)。
+
+## v17.1.1 发布（2026-11-28）
+
+- 版本升 17.1.1；包含 WiFi 下发链路三项修复（CDC RX 排空 / 行首 legacy 命令 / authmode WPA_WPA2）。
+- PC exe 已重建（确认等待 3s）；资产：`hid_sensor_183.bin`（OTA 主资产名固定）+ 带版本名 ota.bin /
+  full_flash.zip / SensorAutoRotate.exe，SHA256 见 RELEASE_NOTES_v17.1.1.md。
+- 发布流程（无 gh CLI，用 Git 凭据管理器 token 调 GitHub API，脚本用完即删）：
+  git add -A → commit → push origin main → POST /releases（tag_name=v17.1.1, target main）→
+  POST uploads.github.com 资产（注意 PS 5.1 需 [IO.File]::ReadAllText + UTF8 字节体）。
+- 设备当前烧录的是 17.1.0+authmode 修复版，用于测试 OTA 升级到 17.1.1。
