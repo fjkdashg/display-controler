@@ -28,6 +28,9 @@ firmware/hid_sensor_183_v17.5.*
 firmware/hid_sensor_183_v17.6.0.*
 hid-sensor-1.83/firmware/
 
+# 发布说明仅作为 GitHub Release 资产分发，不纳入 git
+RELEASE_NOTES_*.md
+
 # 项目参考大文件（项目记忆文本与 .codebuddy/ 仍完整入库）
 .workbuddy/reference/
 

@@ -610,3 +610,11 @@
   Release Notes，API 只读复核资产数量与大小均正确。
 - 一次性上传脚本 `tools/_release_17635.ps1` 已删除。
 - 未触发设备 OTA；升级必须由用户本人操作。
+
+## Release Notes 不纳入 git（2026-11-29，用户明确要求）
+
+- 用户要求 `RELEASE_NOTES_*.md` 不推送 git。
+- `.gitignore` 新增 `RELEASE_NOTES_*.md`；对已跟踪的 14 个发布说明文件执行
+  `git rm --cached -- ":(glob)**/RELEASE_NOTES_*.md"`，仅从索引移除，本地文件保留。
+- `README.md` 发布流程补充说明：发布说明仅作为 GitHub Release 资产分发，不纳入 git。
+- 后续发版仍会生成本地 `RELEASE_NOTES_vX.Y.Z.md` 并上传 Release，但不提交/推送到仓库。

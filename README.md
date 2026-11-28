@@ -115,7 +115,8 @@ python tools/ui_preview_audit.py   # 生成 ui_previews/ 全部界面预览与 c
 2. 把 `hid-sensor-1.83/build/hid_sensor_183.bin` 作为资产 `hid_sensor_183.bin` 上传；
 3. 另存带版本号的归档与全量烧录包（放仓库根 `firmware/`，jsDelivr 回退依赖此路径）；
 4. Release 标签使用 `vX.Y.Z`，OTA 会按该标签判断是否需要更新；
-5. **提交与推送必须包含 `.codebuddy/` 项目记忆目录及全部文件，不得在 `.gitignore` 中排除**。
+5. **提交与推送必须包含 `.codebuddy/` 项目记忆目录及全部文件，不得在 `.gitignore` 中排除**；
+6. `RELEASE_NOTES_*.md` 仅作为 GitHub Release 资产分发，不纳入 git（已加入 `.gitignore`）。
 
 ---
 
