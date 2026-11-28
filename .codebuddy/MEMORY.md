@@ -630,6 +630,11 @@
 - 本地生成 `RELEASE_NOTES_v17.6.36.md`（不提交 git，仅上传 Release）；
   根目录 README、`hid-sensor-1.83/README.md`、`01-项目经验总结.md`
   的版本说明更新到 v17.6.36。
-- 已按流程提交并推送包含 `.codebuddy/` 的项目记忆；随后创建 GitHub Release
-  v17.6.36 并上传 7 个资产（详见后续发布记录）。
+- 已按流程提交并推送包含 `.codebuddy/` 的项目记忆
+  （提交 `2913d62 release: v17.6.36 firmware assets and docs`）。
+- 已创建 GitHub Release **v17.6.36**，id `461707600`，
+  URL https://github.com/fjkdashg/display-controler/releases/tag/v17.6.36；
+  上传 7 个资产：版本 OTA bin、全量烧录 zip、四个拆件（含固定名 `hid_sensor_183.bin`）、
+  Release Notes，API 只读复核资产数量与大小均正确。
+- 一次性上传脚本 `tools/_release_17636.ps1` 已删除。
 - 未触发设备 OTA；升级必须由用户本人操作。
