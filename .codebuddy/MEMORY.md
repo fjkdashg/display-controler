@@ -144,10 +144,12 @@
 - **发版规则（今后必须遵守）**：release 固件资产一律放**仓库根 firmware/**
   （`hid_sensor_183_vX.Y.Z_ota.bin`、`_full_flash.zip`、`ota-vX.Y.Z/` 四件、
   覆盖根 `hid_sensor_183.bin`），`hid-sensor-1.83/firmware/` 不放 release 资产。
-- 诊断工具：`tools/_ota_capture_once.py COM4`（发 OTA 命令 + 增量抓日志到
-  `%TEMP%\esp_ota_capture.txt`，240s；OTA 成功时设备重启、串口会报错断开属正常）。
-  8KB 日志环形缓冲会被 Windows 的 HID Feature 轮询（~125ms 一次）约 35s 刷满，
-  事后倒历史拿不到 OTA 日志，必须实时抓。
+- 诊断工具 `tools/_ota_capture_once.py`（发 OTA 命令）**已删除**：
+  【强制规则】OTA 升级只能由用户本人手动触发，AI 助手严禁主动发起/调度/触发
+  任何 OTA（CDC 命令、脚本、API 皆然）。AI 只能做只读查询（`VER`/`STATUS`）。
+  用户复现时需由用户自己点 UPDATE 或发 OTA 命令，AI 可搭好纯抓日志工具
+  （只读、不发命令）配合。8KB 日志环形缓冲会被 Windows HID Feature 轮询
+  （~125ms 一次）约 35s 刷满，事后倒历史拿不到 OTA 日志。
 - 设备实际版本轨迹：17.1.2 → 17.1.6（记忆中"设备在 17.1.2"已过时）
   → 2026-11-28 OTA 成功升级至 **17.3.0**（CDC `VER` 确认）。
 - 顺带发现：LCD SPI 偶发 `panel_io_spi_tx_color failed`（10Hz UI 刷新时批量报错），
