@@ -20,6 +20,8 @@
 #include "ui.h"
 #include "wifi_manager.h"
 #include "ota_update.h"
+#include "screen_timeout.h"
+#include <stdint.h>
 
 #include "driver/i2c_master.h"
 #include "esp_timer.h"
@@ -90,8 +92,9 @@ void app_main(void)
     bool screen_on = true;
     bool force_redraw = true;
 
-    /* 息屏状态机：初始 30s；触摸唤醒后升到 10min；亮屏双击立即息屏 */
-    int64_t screen_timeout_us = (int64_t)SCREEN_TIMEOUT_MS * 1000;
+    /* 息屏超时由【屏幕显示】设置页控制（NVS 持久化，30s/60s/120s/300s/600s/长亮）；
+     * 触摸唤醒后沿用同一设置；亮屏双击（页 0）立即息屏不受影响 */
+    screen_timeout_init();
     int64_t last_tap_us   = 0;   /* 上一次 tap（抬起沿）时间 */
     bool    prev_pressed  = false;
     bool    press_active  = false;
@@ -115,14 +118,12 @@ void app_main(void)
 
             last_touch_us = now;
             if (!screen_on) {
-                /* 手动唤醒：本次会话息屏延时升到 10 分钟 */
+                /* 手动唤醒：息屏延时沿用【屏幕显示】设置 */
                 screen_on = true;
-                screen_timeout_us = (int64_t)WAKE_TIMEOUT_MS * 1000;
                 last_tap_us = 0;
                 lcd_backlight(100);
                 force_redraw = true;
-                ESP_LOGI(TAG, "wake by touch (%u,%u), timeout -> %d min",
-                         tp.x, tp.y, (int)(WAKE_TIMEOUT_MS / 60000));
+                ESP_LOGI(TAG, "wake by touch (%u,%u)", tp.x, tp.y);
             }
         } else if (pressed) {
             last_touch_us = now;
@@ -162,12 +163,11 @@ void app_main(void)
         }
         prev_pressed = pressed;
 
-        /* ---- 2. 息屏判定（延时随状态机变化） ---- */
-        if (screen_on && (now - last_touch_us) > screen_timeout_us) {
+        /* ---- 2. 息屏判定（超时来自【屏幕显示】设置；长亮时不触发） ---- */
+        if (screen_on && (now - last_touch_us) > screen_timeout_get_us()) {
             screen_on = false;
             lcd_backlight(0);
-            ESP_LOGI(TAG, "blank: %lld s no touch",
-                     (long long)(screen_timeout_us / 1000000));
+            ESP_LOGI(TAG, "blank: timeout %d s no touch", screen_timeout_get_s());
         }
 
         /* ---- 3. 采样（100Hz 读，10Hz 处理） ---- */
@@ -187,10 +187,15 @@ void app_main(void)
 
         /* ---- 5. UI ---- */
         if (screen_on) {
-            int64_t elapsed_ms = (now - last_touch_us) / 1000;
-            int64_t timeout_ms = screen_timeout_us / 1000;
-            int secs_left = (int)((timeout_ms - elapsed_ms + 999) / 1000);
-            if (secs_left < 0) secs_left = 0;
+            /* secs_to_blank：剩余秒数；长亮传 -1（UI 显示 ALWAYS ON） */
+            int secs_left;
+            if (screen_timeout_get_s() == 0) {
+                secs_left = -1;
+            } else {
+                int64_t remain_us = screen_timeout_get_us() - (now - last_touch_us);
+                secs_left = (int)((remain_us + 999999) / 1000000);
+                if (secs_left < 0) secs_left = 0;
+            }
 
             if (force_redraw || (now - last_ui_us) >= (int64_t)UI_REFRESH_MS * 1000) {
                 last_ui_us = now;

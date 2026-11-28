@@ -9,6 +9,7 @@
 #include "board.h"
 #include "ota_update.h"
 #include "wifi_manager.h"
+#include "screen_timeout.h"
 #include "esp_log.h"
 #include <stdio.h>
 #include <string.h>
@@ -136,6 +137,7 @@ typedef enum {
     SETTINGS_MENU = 0,
     SETTINGS_NETWORK,
     SETTINGS_UPDATE,
+    SETTINGS_DISPLAY,
 } settings_view_t;
 
 static int s_page = 0;
@@ -144,8 +146,9 @@ static settings_view_t s_view = SETTINGS_MENU;
 #define BTN_X           20
 #define BTN_W           200
 #define BTN_H           34
-#define BTN_NETWORK_Y   78
-#define BTN_UPDATE_Y    124
+#define BTN_NETWORK_Y   64
+#define BTN_UPDATE_Y    110
+#define BTN_DISPLAY_Y   156
 #define BTN_ACTION_Y    178
 #define BTN_BACK_Y      232
 
@@ -227,8 +230,37 @@ static void draw_settings_menu(void)
     draw_settings_top("HW MENU");
     draw_button(BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H, "NETWORK INFO", C_ACCENT);
     draw_button(BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H, "UPDATE", C_ACCENT);
+    draw_button(BTN_X, BTN_DISPLAY_Y, BTN_W, BTN_H, "DISPLAY", C_ACCENT);
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
     draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
+}
+
+/* ---------------- 页面 -1：屏幕显示（息屏超时设置） ---------------- */
+static const int BLANK_OPTIONS[] = { 30, 60, 120, 300, 600, 0 };  /* 0 = 长亮 */
+static const char *const BLANK_LABELS[] = {
+    "30s", "60s", "120s", "300s", "600s", "ALWAYS",
+};
+#define BLANK_OPT_COUNT  (sizeof(BLANK_OPTIONS) / sizeof(BLANK_OPTIONS[0]))
+#define DISP_ROW_H       26
+#define DISP_ROW_Y0      66
+
+static void draw_display_view(void)
+{
+    draw_settings_top("DISPLAY");
+
+    draw_text(UI_EDGE_MARGIN, 58, "BLANK TIMEOUT", 1, C_DIM);
+    int cur = screen_timeout_get_s();
+
+    for (size_t i = 0; i < BLANK_OPT_COUNT; i++) {
+        int y = DISP_ROW_Y0 + (int)i * DISP_ROW_H;
+        bool selected = (BLANK_OPTIONS[i] == cur);
+        draw_text(UI_EDGE_MARGIN, y, selected ? "> " : "  ", 1, C_OK);
+        draw_text(UI_EDGE_MARGIN + 16, y, BLANK_LABELS[i], 1,
+                  selected ? C_OK : C_WHITE);
+    }
+
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "TAP TO APPLY, SAVED TO NVS", 1, C_GRID);
 }
 
 static void draw_network_info(void)
@@ -327,6 +359,9 @@ static void draw_settings(void)
         case SETTINGS_UPDATE:
             draw_update_view();
             break;
+        case SETTINGS_DISPLAY:
+            draw_display_view();
+            break;
         case SETTINGS_MENU:
         default:
             draw_settings_menu();
@@ -406,9 +441,13 @@ static void draw_page0(const imu_sample_t *s, bool hid_mounted, int secs_to_blan
     draw_text(UI_EDGE_MARGIN, 168, "STABLE", 1, C_DIM);
     draw_text(84, 168, s->stable ? "YES" : "MOVING", 1, s->stable ? C_OK : C_WARN);
 
-    /* 息屏倒计时 */
+    /* 息屏倒计时（-1 = 长亮） */
     fill_rect(0, 186, LCD_W, 1, C_GRID);
-    snprintf(buf, sizeof(buf), "BLANK IN %ds", secs_to_blank);
+    if (secs_to_blank < 0) {
+        snprintf(buf, sizeof(buf), "BLANK: ALWAYS ON");
+    } else {
+        snprintf(buf, sizeof(buf), "BLANK IN %ds", secs_to_blank);
+    }
     draw_text(UI_EDGE_MARGIN, 194, buf, 1, C_DIM);
     draw_text(UI_EDGE_MARGIN, 208, "TOUCH TO WAKE", 1, C_DIM);
 
@@ -496,6 +535,8 @@ void ui_on_tap(uint16_t x, uint16_t y)
             } else if (hit_box(x, y, BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H)) {
                 s_view = SETTINGS_UPDATE;
                 ota_update_query_latest();
+            } else if (hit_box(x, y, BTN_X, BTN_DISPLAY_Y, BTN_W, BTN_H)) {
+                s_view = SETTINGS_DISPLAY;
             } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_page = 0;
             }
@@ -506,6 +547,21 @@ void ui_on_tap(uint16_t x, uint16_t y)
                 s_view = SETTINGS_MENU;
             }
             break;
+
+        case SETTINGS_DISPLAY: {
+            /* 6 行选项整行可点：x 从左边距到屏宽-边距 */
+            for (size_t i = 0; i < BLANK_OPT_COUNT; i++) {
+                int ry = DISP_ROW_Y0 + (int)i * DISP_ROW_H;
+                if (hit_box(x, y, 0, ry, LCD_W, DISP_ROW_H - 2)) {
+                    screen_timeout_set_s(BLANK_OPTIONS[i]);
+                    break;
+                }
+            }
+            if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
+                s_view = SETTINGS_MENU;
+            }
+            break;
+        }
 
         case SETTINGS_UPDATE: {
             ota_state_t state = ota_update_get_state();
