@@ -12,6 +12,7 @@
  */
 #include "ota_update.h"
 #include "wifi_manager.h"
+#include "ota_cdc.h"
 
 #include "esp_app_desc.h"
 #include "esp_https_ota.h"
@@ -567,6 +568,10 @@ static void ota_auto_task(void *arg)
 /* ---------------- 公共接口 ---------------- */
 static void start_query_task(void)
 {
+    if (ota_cdc_active()) {
+        ESP_LOGW(TAG, "CDC flash in progress, Wi-Fi OTA query refused");
+        return;
+    }
     if (s_busy) {
         ESP_LOGW(TAG, "OTA query already running");
         return;
@@ -581,6 +586,10 @@ static void start_query_task(void)
 
 static void start_download_task(bool auto_reboot)
 {
+    if (ota_cdc_active()) {
+        ESP_LOGW(TAG, "CDC flash in progress, Wi-Fi OTA refused");
+        return;
+    }
     if (s_busy) {
         ESP_LOGW(TAG, "OTA already running");
         return;

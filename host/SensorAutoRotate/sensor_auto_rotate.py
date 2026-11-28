@@ -26,8 +26,10 @@ SensorAutoRotate — 传感器转屏代理（开机自启动，打包为单文�
   --set 0|90|180|270 立即旋转主显示器（测试）
   --remove-autorun   移除开机自启动注册表项
 
-托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / WiFi同步 / 打开日志 / 退出」。
+托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / WiFi同步 / 更新固件 / 打开日志 / 退出」。
 「WiFi同步」扫描可用 Wi-Fi，用户选择 SSID 并手动输入密码，经 CDC 口写入 ESP32 的 NVS 配置。
+「更新固件」查询 GitHub Releases 最新版本，下载后经 CDC 口写入设备 OTA 分区并触发重启生效
+（设备端协议见固件 main/ota_cdc.c；Wi-Fi OTA 通道保留不变）。
 单实例：检测到已有进程时弹窗询问，确认后结束旧进程并由本实例接管。
 
 配置：%LOCALAPPDATA%\SensorAutoRotate\config.json
@@ -42,11 +44,13 @@ import io
 import json
 import math
 import os
+import queue
 import re
 import subprocess
 import sys
 import threading
 import time
+import traceback
 
 # ---------------------------------------------------------------------------
 # 可调参数
@@ -423,6 +427,403 @@ def show_wifi_sync_dialog():
     ttk.Button(btn_frame, text="下发", command=submit).pack(side="right")
 
     root.mainloop()
+
+# ---------------------------------------------------------------------------
+# 更新固件：GitHub Releases 查询 -> 下载 -> CDC 传输写入设备 OTA 分区
+# -> 重启生效。与固件侧 ota_cdc.c 协议一一对应，Wi-Fi OTA 功能保留。
+# ---------------------------------------------------------------------------
+GITHUB_RELEASE_API = "https://api.github.com/repos/fjkdashg/display-controler/releases/latest"
+OTA_ASSET_NAME = "hid_sensor_183.bin"   # 与固件 OTA_ASSET_NAME 一致
+FLASH_BLOCK = 2048                      # 每帧 payload 大小（<= OTA_CDC_FRAME_MAX）
+FLASH_ACK_TIMEOUT = 8.0
+FLASH_RETRIES = 3
+
+def _parse_version(s):
+    """'v17.5.0' -> (17,5,0)；解析失败返回 None"""
+    if not s:
+        return None
+    m = re.search(r"(\d+)\.(\d+)\.(\d+)", str(s))
+    return tuple(int(x) for x in m.groups()) if m else None
+
+def _crc16_ccitt(data):
+    crc = 0xFFFF
+    for b in data:
+        crc ^= b << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if crc & 0x8000 else (crc << 1) & 0xFFFF
+    return crc
+
+def fetch_latest_release(timeout=20):
+    """查询 GitHub Releases 最新版。返回 (tag, asset_url, asset_size)。
+    网络失败返回 (None, None, None)。"""
+    import urllib.request
+    req = urllib.request.Request(
+        GITHUB_RELEASE_API,
+        headers={"User-Agent": "SensorAutoRotate", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    tag = data.get("tag_name", "")
+    for asset in data.get("assets", []):
+        if asset.get("name") == OTA_ASSET_NAME:
+            return tag, asset.get("browser_download_url"), asset.get("size", 0)
+    return tag, None, None
+
+def download_firmware(url, dest_path, progress_cb, cancel_event):
+    """流式下载固件到 dest_path，progress_cb(bytes, total)。"""
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "SensorAutoRotate"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        total = int(r.headers.get("Content-Length") or 0)
+        got = 0
+        with open(dest_path, "wb") as f:
+            while True:
+                if cancel_event.is_set():
+                    raise RuntimeError("用户取消下载")
+                chunk = r.read(32768)
+                if not chunk:
+                    break
+                f.write(chunk)
+                got += len(chunk)
+                progress_cb(got, total or got)
+    return got
+
+def read_device_version(ser, timeout=3.0):
+    """向设备发 VER 并解析当前固件版本，失败返回 None"""
+    try:
+        ser.reset_input_buffer()
+        ser.write(b"VER\n")
+        ser.flush()
+    except Exception:
+        return None
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        line = ser.readline()
+        if not line:
+            continue
+        text = line.decode("utf-8", errors="replace")
+        m = re.search(r"firmware version:\s*(\d+\.\d+\.\d+)", text, re.I)
+        if m:
+            return m.group(1)
+    return None
+
+def _open_cdc_port(port, tries=3, delay=0.8):
+    import serial
+    ser = None
+    last_error = None
+    for attempt in range(tries):
+        try:
+            ser = serial.Serial(port, 115200, timeout=0.5, write_timeout=3.0)
+            ser.dtr = True
+            time.sleep(0.3)
+            ser.reset_input_buffer()
+            return ser
+        except Exception as e:
+            last_error = e
+            log("打开 %s 失败(第%d次): %r" % (port, attempt + 1, e))
+            if attempt < tries - 1:
+                time.sleep(delay)
+    raise IOError("无法打开 %s：%r" % (port, last_error))
+
+def _read_reply_line(ser):
+    """读一行（跳过空行与 ESP-IDF 日志行）；返回原始文本或 None"""
+    line = ser.readline()
+    if not line:
+        return None
+    text = line.decode("utf-8", errors="replace").strip("\r\n")
+    if not text or re.match(r"^[IWE]\s*\(\d+\)", text):
+        return None
+    return text
+
+def transfer_firmware(ser, file_path, on_progress, on_status, cancel_event):
+    """按 OTA-CDC 协议把固件写入设备。失败抛异常（设备侧有 60s 超时兜底）。"""
+    size = os.path.getsize(file_path)
+    sha = __import__("hashlib").sha256(open(file_path, "rb").read()).hexdigest().upper()
+
+    on_status("进入刷写模式（正在擦除分区，可能需要几秒）…")
+    ser.reset_input_buffer()
+    ser.write(("FLASH %d\n" % size).encode("ascii"))
+    ser.flush()
+
+    ready = False
+    deadline = time.monotonic() + 30.0   # esp_ota_begin 整片擦除需要时间
+    while time.monotonic() < deadline:
+        if cancel_event.is_set():
+            raise RuntimeError("用户取消")
+        text = _read_reply_line(ser)
+        if text == "READY":
+            ready = True
+            break
+        if text and text.startswith("ERR "):
+            raise RuntimeError("设备拒绝刷写：%s" % text)
+    if not ready:
+        raise RuntimeError("等待 READY 超时")
+
+    on_status("正在传输固件…")
+    sent = 0
+    with open(file_path, "rb") as f:
+        while sent < size:
+            if cancel_event.is_set():
+                raise RuntimeError("用户取消传输")
+            block = f.read(FLASH_BLOCK)
+            if not block:
+                break
+            frame = (b"\x01" + len(block).to_bytes(2, "little") + block +
+                     _crc16_ccitt(block).to_bytes(2, "little"))
+            acked = False
+            for retry in range(FLASH_RETRIES):
+                ser.write(frame)
+                ser.flush()
+                ack_deadline = time.monotonic() + FLASH_ACK_TIMEOUT
+                while time.monotonic() < ack_deadline:
+                    text = _read_reply_line(ser)
+                    if not text:
+                        continue
+                    if text == "OK %d" % (sent + len(block)):
+                        sent += len(block)
+                        acked = True
+                        break
+                    if text == "ERR CRC":
+                        log("块重试(CRC) @%d" % sent)
+                        break
+                    if text.startswith("ERR "):
+                        raise RuntimeError("设备报错：%s" % text)
+                if acked:
+                    break
+            if not acked:
+                raise RuntimeError("块 %d 传输失败（已重试 %d 次）" % (sent, FLASH_RETRIES))
+            on_progress(sent, size)
+
+    on_status("校验镜像…")
+    ser.reset_input_buffer()
+    device_sha = None
+    deadline = time.monotonic() + 15.0
+    while time.monotonic() < deadline:
+        text = _read_reply_line(ser)
+        if text and text.startswith("SHA "):
+            device_sha = text[4:].strip().upper()
+            break
+        if text and text.startswith("ERR "):
+            raise RuntimeError("设备报错：%s" % text)
+    if device_sha is None:
+        raise RuntimeError("等待镜像校验(SHA)超时")
+    if device_sha != sha:
+        ser.write(b"FLASHFAIL\n")
+        ser.flush()
+        raise RuntimeError("SHA256 校验失败：\n本地 %s\n设备 %s" % (sha[:16] + "…", device_sha[:16] + "…"))
+
+    on_status("校验通过，触发设备重启…")
+    ser.write(b"FLASHOK\n")
+    ser.flush()
+    deadline = time.monotonic() + 10.0
+    while time.monotonic() < deadline:
+        text = _read_reply_line(ser)
+        if text == "REBOOTING":
+            return device_sha
+        if text and text.startswith("ERR "):
+            raise RuntimeError("设备报错：%s" % text)
+    raise RuntimeError("等待设备重启确认超时")
+
+def wait_device_reboot(expected_version, on_status, cancel_event, timeout=90):
+    """等设备重启完成并确认新版本。返回 (ok, message)"""
+    on_status("设备重启中，等待重新上线…")
+    time.sleep(8)
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if cancel_event.is_set():
+            return False, "已取消"
+        try:
+            port = find_firmware_cdc_port()
+            if port:
+                try:
+                    ser = _open_cdc_port(port)
+                except IOError:
+                    time.sleep(2)
+                    continue
+                try:
+                    ver = read_device_version(ser, timeout=2.0)
+                finally:
+                    try:
+                        ser.close()
+                    except Exception:
+                        pass
+                if ver:
+                    if expected_version and ver == expected_version.lstrip("v"):
+                        return True, "固件已更新到 %s" % ver
+                    return True, "设备已上线，当前版本 %s" % ver
+            time.sleep(2)
+        except Exception as e:
+            log("等待设备上线异常: %r" % e)
+            time.sleep(2)
+    return False, "未能在 %d 秒内确认设备版本（可稍后用「显示状态」检查）" % timeout
+
+class _FlashProgressWindow:
+    """固件更新进度窗口（在 worker 线程创建并拥有自己的 Tk mainloop；
+    worker 通过消息队列更新 UI，避免跨线程操作 Tk）"""
+
+    def __init__(self, title="更新固件"):
+        import tkinter as tk
+        from tkinter import ttk
+        self.cancelled = threading.Event()
+        self._q = queue.Queue()
+        self.root = tk.Tk()
+        self.root.title(title)
+        self.root.resizable(False, False)
+        try:
+            self.root.iconbitmap(_resource_path("旋转屏幕.ico"))
+        except Exception:
+            pass
+
+        self.status_var = tk.StringVar(value="准备中…")
+        ttk.Label(self.root, textvariable=self.status_var, width=52,
+                  wraplength=380, anchor="w").grid(row=0, column=0, columnspan=2,
+                                                   sticky="w", padx=12, pady=(12, 6))
+        ttk.Label(self.root, text="下载：").grid(row=1, column=0, sticky="e", padx=12)
+        self.dl = ttk.Progressbar(self.root, length=320, maximum=100)
+        self.dl.grid(row=1, column=1, padx=(0, 12), pady=4)
+        ttk.Label(self.root, text="传输：").grid(row=2, column=0, sticky="e", padx=12)
+        self.tx = ttk.Progressbar(self.root, length=320, maximum=100)
+        self.tx.grid(row=2, column=1, padx=(0, 12), pady=4)
+        ttk.Button(self.root, text="取消", command=self.cancelled.set).grid(
+            row=3, column=1, sticky="e", padx=12, pady=(6, 12))
+
+        self.root.after(100, self._poll)
+        self.root.mainloop()
+
+    def _poll(self):
+        try:
+            while True:
+                kind, a, b = self._q.get_nowait()
+                if kind == "status":
+                    self.status_var.set(a)
+                elif kind == "dl":
+                    self.dl["maximum"] = 100
+                    self.dl["value"] = a
+                elif kind == "tx":
+                    self.tx["maximum"] = 100
+                    self.tx["value"] = a
+        except queue.Empty:
+            pass
+        self.root.after(100, self._poll)
+
+    def status(self, msg):
+        self._q.put(("status", msg, None))
+
+    def dl_progress(self, done, total):
+        pct = min(100.0, done * 100.0 / total) if total else 0.0
+        self._q.put(("dl", pct, None))
+
+    def tx_progress(self, done, total):
+        pct = min(100.0, done * 100.0 / total) if total else 0.0
+        self._q.put(("tx", pct, None))
+
+    def close(self):
+        self.root.after(0, self.root.destroy)
+
+def firmware_update_flow():
+    """固件更新完整流程（在专用线程运行）。任何一步失败给出重试/取消。"""
+    win = None
+    try:
+        win = _FlashProgressWindow()
+
+        # ---- 1. 设备当前版本 ----
+        win.status("查询设备当前版本…")
+        port = find_firmware_cdc_port()
+        if not port:
+            raise RuntimeError("未找到固件 CDC 串口（VID_303A/PID_1014），请确认设备已连接。")
+        ser = _open_cdc_port(port)
+        try:
+            current = read_device_version(ser)
+        finally:
+            try:
+                ser.close()
+            except Exception:
+                pass
+        if not current:
+            raise RuntimeError("无法读取设备固件版本（VER 无响应）。")
+        log("更新固件: 设备当前版本 %s" % current)
+
+        # ---- 2. 查询最新版本 ----
+        win.status("查询 GitHub Releases 最新版本…")
+        tag, url, total = fetch_latest_release()
+        if not tag:
+            raise RuntimeError("查询 GitHub Releases 失败（网络？）。")
+        if not url:
+            raise RuntimeError("Release %s 中没有资产 %s。" % (tag, OTA_ASSET_NAME))
+        remote = _parse_version(tag)
+        local = _parse_version(current)
+        log("更新固件: 最新 %s (%s)，资产 %dB" % (tag, remote, total))
+
+        if remote is None:
+            raise RuntimeError("无法解析版本号：%s" % tag)
+        if local is None or remote <= local:
+            win.close()
+            win = None
+            copyable_dialog("更新固件",
+                            "设备已是最新版本：v%s\n最新发布：%s" % (current, tag))
+            return
+
+        win.close()
+        win = None
+        ans = copyable_dialog(
+            "更新固件",
+            "发现新版本 %s\n当前固件：v%s\n\n将下载并通过 USB 传输固件（约 %dKB），"
+            "完成后设备自动重启。\n更新期间请不要断开设备或关闭本窗口。" % (
+                tag, current, (total or 0) // 1024),
+            buttons=[("取消", False), ("开始更新", True)])
+        if ans is not True:
+            return
+
+        # ---- 重试循环：下载 + 传输 + 重启确认 ----
+        while True:
+            win = _FlashProgressWindow()
+            try:
+                win.status("下载固件 %s…" % tag)
+                dest = os.path.join(CONF_DIR, "hid_sensor_183_%s.bin" % tag)
+                download_firmware(url, dest, win.dl_progress, win.cancelled)
+
+                win.status("打开串口 %s…" % port)
+                ser = _open_cdc_port(port)
+                try:
+                    sha = transfer_firmware(ser, dest, win.tx_progress, win.status,
+                                            win.cancelled)
+                finally:
+                    try:
+                        ser.close()
+                    except Exception:
+                        pass
+                log("更新固件: 传输完成 SHA %s" % sha)
+
+                ok, msg = wait_device_reboot(tag, win.status, win.cancelled)
+                win.close()
+                win = None
+                copyable_dialog("更新固件" if ok else "更新固件", msg)
+                return
+            except Exception as e:
+                log("更新固件失败: %s" % traceback.format_exc())
+                if win is not None:
+                    try:
+                        win.close()
+                    except Exception:
+                        pass
+                    win = None
+                ans = copyable_dialog(
+                    "更新固件失败",
+                    "%s\n\n是否重试？" % e,
+                    buttons=[("取消", False), ("重试", True)])
+                if ans is not True:
+                    return
+    except Exception as e:
+        log("更新固件异常: %s" % traceback.format_exc())
+        if win is not None:
+            try:
+                win.close()
+            except Exception:
+                pass
+        copyable_dialog("更新固件", "更新失败：%r" % e)
+
+def show_firmware_update():
+    """托盘菜单入口：独立线程运行完整更新流程"""
+    threading.Thread(target=firmware_update_flow, daemon=True).start()
 
 # ---------------------------------------------------------------------------
 # 加速度计访问（WinRT）
@@ -875,6 +1276,9 @@ def run_tray():
                 info_box("WiFi同步异常: %r" % e, "WiFi同步失败")
         threading.Thread(target=_work, daemon=True).start()
 
+    def on_firmware_update(icon, item):
+        threading.Thread(target=firmware_update_flow, daemon=True).start()
+
     def on_exit(icon, item):
         log("托盘菜单: 退出")
         stop.set()
@@ -883,6 +1287,7 @@ def run_tray():
     menu = pystray.Menu(
         pystray.MenuItem("显示状态", on_status, default=True),
         pystray.MenuItem("WiFi同步", on_wifi_sync),
+        pystray.MenuItem("更新固件", on_firmware_update),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("打开日志", on_log),
         pystray.MenuItem("退出", on_exit),

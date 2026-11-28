@@ -12,6 +12,7 @@ idf_component_register(
         "cdc_log.c"
         "wifi_manager.c"
         "ota_update.c"
+        "ota_cdc.c"
         "screen_timeout.c"
     INCLUDE_DIRS "."
     REQUIRES
@@ -29,6 +30,8 @@ idf_component_register(
         esp_http_client
         esp_https_ota
         esp-tls
+        app_update
+        mbedtls
         esp_app_format
         bootloader_support
 )

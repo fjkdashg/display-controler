@@ -17,12 +17,14 @@
 #include "hid_report_variants.h"
 #include "wifi_manager.h"
 #include "ota_update.h"
+#include "ota_cdc.h"
 #include "tinyusb.h"
 #include "tinyusb_cdc_acm.h"
 #include "esp_log.h"
 #include "esp_system.h"
 #include "esp_app_desc.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdarg.h>
 
@@ -78,6 +80,12 @@ static int cdc_vprintf(const char *fmt, va_list ap)
     ring_append(buf, (size_t)n);
     cdc_out(buf, (size_t)n);
     return n;
+}
+
+/* 原始写出：OTA-CDC 刷写协议应答用（完整一行单次写出） */
+void cdc_log_write_raw(const char *data, size_t len)
+{
+    cdc_out(data, len);
 }
 
 /* ---------------- 历史倾倒 ---------------- */
@@ -218,6 +226,11 @@ static void process_line(const char *line)
 
     if (strncmp(line, "OTA", 3) == 0) {
         ota_update_trigger_check();
+    } else if (strncmp(line, "FLASH ", 6) == 0) {
+        /* OTA-CDC 刷写：FLASH <total_size>，详见 ota_cdc.h */
+        ota_cdc_request((uint32_t)strtoul(line + 6, NULL, 10));
+    } else if (strncmp(line, "FLASHABORT", 10) == 0) {
+        ota_cdc_request_abort();
     } else if (strncmp(line, "STATUS", 6) == 0) {
         char wifi_status[128];
         char ota_status[128];
@@ -237,6 +250,12 @@ static void process_line(const char *line)
 
 static void rx_append(const uint8_t *buf, size_t n)
 {
+    /* CDC 刷写模式激活时，原始字节流全部归 ota_cdc（二进制帧不走行解析） */
+    if (ota_cdc_active()) {
+        ota_cdc_rx(buf, n);
+        return;
+    }
+
     for (size_t i = 0; i < n; i++) {
         char c = (char)buf[i];
 
