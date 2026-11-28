@@ -370,20 +370,40 @@ static void ota_task(void *arg)
     s_state = OTA_STATE_DOWNLOADING;
     s_progress = 0;
     set_status("downloading %s", info.tag);
-    ESP_LOGI(TAG, "downloading %s", info.url);
 
-    esp_http_client_config_t http_config = {
-        .url = info.url,
-        .event_handler = ota_http_event_handler,
-        .crt_bundle_attach = esp_crt_bundle_attach,
-        .user_agent = OTA_UA,
-        .timeout_ms = 20000,
-    };
-    esp_https_ota_config_t ota_config = {
-        .http_config = &http_config,
-    };
+    /* 下载源回退：github.com 直连在部分地区不可达（TLS 连接超时），退回
+     * jsDelivr CDN 的仓库 tag 文件（firmware/hid_sensor_183_v<tag>_ota.bin，
+     * 与 Release 资产内容相同，发版时随源码一起提交到 tag 上）。 */
+    char jsdelivr_url[512];
+    snprintf(jsdelivr_url, sizeof(jsdelivr_url),
+             "https://cdn.jsdelivr.net/gh/%s/%s@%s/firmware/hid_sensor_183_%s_ota.bin",
+             OTA_GITHUB_OWNER, OTA_GITHUB_REPO, info.tag, info.tag);
 
-    esp_err_t err = esp_https_ota(&ota_config);
+    const char *urls[2] = { info.url, jsdelivr_url };
+    const char *src_names[2] = { "github", "cdn" };
+    esp_err_t err = ESP_FAIL;
+    for (int i = 0; i < 2 && err != ESP_OK; i++) {
+        set_status("downloading %s [%s]", info.tag, src_names[i]);
+        ESP_LOGI(TAG, "downloading (%s) %s", src_names[i], urls[i]);
+
+        esp_http_client_config_t http_config = {
+            .url = urls[i],
+            .event_handler = ota_http_event_handler,
+            .crt_bundle_attach = esp_crt_bundle_attach,
+            .user_agent = OTA_UA,
+            .timeout_ms = 20000,
+        };
+        esp_https_ota_config_t ota_config = {
+            .http_config = &http_config,
+        };
+        err = esp_https_ota(&ota_config);
+        if (err != ESP_OK) {
+            ESP_LOGW(TAG, "download via %s failed: %s%s",
+                     src_names[i], esp_err_to_name(err),
+                     (i == 0) ? ", trying cdn fallback" : "");
+        }
+    }
+
     if (err == ESP_OK) {
         s_progress = 100;
         s_state = OTA_STATE_DOWNLOADED;
