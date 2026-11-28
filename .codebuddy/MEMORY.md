@@ -583,3 +583,25 @@
   `⫷` 正确字形、二级页顶行页面名、时钟页背景 `#161823`、
   小时 `#f0f0f4` / 分钟 `#d6ecf0` 等全部改动。
 - 全程未触发任何 OTA 操作，未推送 git。
+
+## 时钟页背景改为纯黑 #000000（2026-11-29，推送后新要求）
+
+- 用户要求时间屏幕背景改为 `#000000`。
+- `ui_font.h`：`C_CLOCK_BG` 由 `0x10C4` 改为 `0x0000`；
+  `tools/ui_preview_audit.py` 的 `COL["C_CLOCK_BG"]` 同步更新。
+- 13 个界面状态审计全部通过；小时 `#f0f0f4` / 分钟 `#d6ecf0` 不变。
+- `idf.py build` 通过，app 大小 0x11e390；当前源码固件版本 17.6.35
+  （`version_build.txt` 已自增到 36）。
+- 本轮发生在用户上次“推送 git / 结束今日工作”之后，当时尚未烧录、未推送 git、未触发 OTA。
+
+## 发布 v17.6.35 Release（2026-11-29，用户明确要求“推送 Releases”）
+
+- 当前源码/构建版本 v17.6.35（app SHA256 `FC18C5655CA1E...846097B`）。
+- 生成发布资产到仓库根 `firmware/`：`hid_sensor_183.bin`（固定名）、
+  `hid_sensor_183_v17.6.35_ota.bin`、`hid_sensor_183_v17.6.35_full_flash.zip`、
+  `ota-v17.6.35/` 四个拆件；删除上一版 v17.6.0 资产并在 `.gitignore` 中排除。
+- 新增 `RELEASE_NOTES_v17.6.35.md`，同步更新根目录 README、`hid-sensor-1.83/README.md`
+  与 `01-项目经验总结.md` 的版本说明。
+- 用户明确要求推送 Release，按流程先提交并推送包含 `.codebuddy/` 的项目记忆；
+  随后创建 GitHub Release `v17.6.35` 并上传资产（详见后续提交/发布记录）。
+- 未触发设备 OTA；升级必须由用户本人操作。

@@ -7,7 +7,7 @@
 同时：
 - 板载 1.83" 屏有「时钟页 / 传感器页 / 设置页」三类界面，支持触摸滑动与点按；
 - 息屏超时由「屏幕显示」设置页配置（30/60/120/300/600 秒或常亮），触摸唤醒；
-- 当前源码/本机烧录版本 **v17.6.34**，OTA 仅由用户手动触发。
+- 当前源码/发布版本 **v17.6.35**（本机上次 USB 烧录为 v17.6.34），OTA 仅由用户手动触发。
 
 界面使用自定义点阵字库：ASCII 10×20、中文 20×20、返回符号 `⫷` 30×20；
 `tools/gen_font_cn.py` 生成字库，`tools/ui_preview_audit.py` 输出全部界面预览与审计报告。
@@ -208,7 +208,7 @@ TLS 使用 mbedTLS certificate bundle 校验 GitHub 证书，未禁用证书验�
    `python tools/bump_version.py minor`，主版本递增须人工确认并带 `--major-confirm`；
 2. `idf.py build`（成功后构建序号自动 +1）；
 3. 把 `build/hid_sensor_183.bin` 作为 Release 资产上传，资产名固定为 `hid_sensor_183.bin`；
-4. Release 标签用 `vX.Y.Z`，例如 `v17.6.34`；
+4. Release 标签用 `vX.Y.Z`，例如 `v17.6.35`；
 5. 带版本号的 OTA bin / 全量烧录包放**仓库根 `firmware/`**（jsDelivr 回退依赖该路径）；
 6. 提交与推送必须包含 `.codebuddy/` 项目记忆目录及全部文件；
 7. 发布后不要触发 OTA，升级必须由用户本人操作。

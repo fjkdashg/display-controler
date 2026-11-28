@@ -12,7 +12,7 @@
 #define C_WARN    0xFD20
 #define C_DL      0xFFE0
 #define C_GRID    0x2124
-#define C_CLOCK_BG  0x10C4  /* #161823：时钟页背景 */
+#define C_CLOCK_BG  0x0000  /* #000000：时钟页背景 */
 #define C_CLOCK_FG  0xF79E
 #define C_CLOCK_MIN 0xD77E  /* #d6ecf0：分钟值 */
 

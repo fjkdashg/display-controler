@@ -55,7 +55,7 @@ def th(s, sc=1):
     return h * sc
 
 COL = {"C_BG":0,"C_WHITE":0xFFFF,"C_DIM":0x8410,"C_ACCENT":0x07FF,"C_OK":0x07E0,
-       "C_WARN":0xFD20,"C_DL":0xFFE0,"C_GRID":0x2124,"C_CLOCK_BG":0x10C4,
+       "C_WARN":0xFD20,"C_DL":0xFFE0,"C_GRID":0x2124,"C_CLOCK_BG":0x0000,
        "C_CLOCK_FG":0xF79E,"C_CLOCK_MIN":0xD77E}
 def rgb(v):
     return (((v>>11)&31)*255//31, ((v>>5)&63)*255//63, (v&31)*255//31)
