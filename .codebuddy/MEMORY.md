@@ -171,3 +171,27 @@
      body 变成 {"value":...,"PSPath":...} 导致 422，须 `[string]` 强转；
   4) 中文发布说明须 `Get-Content -Encoding UTF8`（默认 ANSI 乱码）。
   临时上传脚本用完即删（延续既有约定）。
+
+
+## v17.5.x→v17.6.0：CDC 刷写 + 仅手动 OTA + 中文字体（2026-11-28）
+
+- 【强制规则】OTA 仅用户手动触发（已写入全局记忆）：AI 严禁发起/触发任何
+  设备升级；只读查询（VER/STATUS）允许。曾两次违规触发，已删除触发脚本。
+- 开机自动查询已删除（ota_auto_task）。手动入口：屏幕 UPDATE 页 / CDC OTA 命令 /
+  PC「更新固件」。v17.5.2 起生效。
+- CDC 刷写协议（ota_cdc.c）：FLASH <size> -> 帧传输(2048B+CRC16 逐块 ACK) ->
+  SHA256 校验 -> FLASHOK 重启；60s 超时；与 Wi-Fi OTA 互斥。PC 端
+  「更新固件」托盘菜单对接（下载/传输双进度、重试、取消）。
+- v17.6.0 中文字体：tools/gen_font_cn.py 生成 main/font_cn.h
+  （114 汉字 16x16 + 95 ASCII 8x16，约 5KB，simhei@16px 阈值二值化）；
+  ui.c 增 draw_text_cn/text_width_cn/draw_wrapped_cn，传感器页与设置页
+  全中文，字号 16px 起（标题/按钮 2x=32px）；未收录字符回退旧 5x7。
+  改文案后必须重跑生成器。
+- 【jsDelivr 50MB 坑】仓库 checkout 超过 50MB 时 jsDelivr 全目录 403
+  （Package size exceeded）。根因：31MB PC exe 与历届固件资产入库。
+  处置（已执行）：exe 改为 Release 资产分发（.gitignore 排除 bin/），
+  git 仅保留当前版本固件资产；发新版时 tag 必须指向资产齐全的**瘦身后**
+  提交，否则设备 CDN 回退 403。历史大对象仍在 git 历史中，若 jsDelivr
+  日后按含历史大小计限额，需 history rewrite（须用户确认）。
+- 设备版本：仍为 17.3.0（17.4.0/17.5.2 OTA 写入后重启未生效的现象未解，
+  17.6.0 待用户手动升级验证）。
