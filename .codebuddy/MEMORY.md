@@ -602,6 +602,11 @@
   `ota-v17.6.35/` 四个拆件；删除上一版 v17.6.0 资产并在 `.gitignore` 中排除。
 - 新增 `RELEASE_NOTES_v17.6.35.md`，同步更新根目录 README、`hid-sensor-1.83/README.md`
   与 `01-项目经验总结.md` 的版本说明。
-- 用户明确要求推送 Release，按流程先提交并推送包含 `.codebuddy/` 的项目记忆；
-  随后创建 GitHub Release `v17.6.35` 并上传资产（详见后续提交/发布记录）。
+- 用户明确要求推送 Release，按流程先提交并推送包含 `.codebuddy/` 的项目记忆
+  （提交 `60a8b22 release: v17.6.35 firmware assets and release notes`）。
+- 已创建 GitHub Release **v17.6.35**，id `461702149`，
+  URL https://github.com/fjkdashg/display-controler/releases/tag/v17.6.35；
+  上传 7 个资产：版本 OTA bin、全量烧录 zip、四个拆件（含固定名 `hid_sensor_183.bin`）、
+  Release Notes，API 只读复核资产数量与大小均正确。
+- 一次性上传脚本 `tools/_release_17635.ps1` 已删除。
 - 未触发设备 OTA；升级必须由用户本人操作。
