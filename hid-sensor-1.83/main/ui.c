@@ -12,6 +12,10 @@
 #include "esp_log.h"
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
+/* newlib sys/types.h 有 BSD 兼容宏 "#define quad quad_t"，
+ * 会污染 imu_sample_t 的成员名 s->quad，这里解除 */
+#undef quad
 
 /* RGB565 */
 #define C_BG      0x0000
@@ -21,6 +25,10 @@
 #define C_OK      0x07E0  /* 绿 */
 #define C_WARN    0xFD20  /* 橙 */
 #define C_GRID    0x2124
+
+/* 时钟页配色（RGB565） */
+#define C_CLOCK_BG  0x3968  /* #392f41 */
+#define C_CLOCK_FG  0xF79E  /* #f0f0f4 */
 
 typedef struct {
     char    c;
@@ -119,8 +127,10 @@ static int text_width(const char *s, int scale)
 }
 
 /* ---------------- 页面模型 ----------------
- * 页面 0    = 传感器首屏（默认）
+ * 页面 0    = 时钟页（默认，SNTP 对时）
+ * 页面 1    = 传感器首屏（原默认页）
  * 页面 -1   = 硬件设置：菜单 / 网络信息 / 更新
+ * 左滑链：0 -> 1 -> -1；右滑反向
  */
 typedef enum {
     SETTINGS_MENU = 0,
@@ -218,7 +228,7 @@ static void draw_settings_menu(void)
     draw_button(BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H, "NETWORK INFO", C_ACCENT);
     draw_button(BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H, "UPDATE", C_ACCENT);
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> HOME", 1, C_GRID);
+    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
 }
 
 static void draw_network_info(void)
@@ -259,7 +269,7 @@ static void draw_network_info(void)
     }
 
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> HOME", 1, C_GRID);
+    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
 }
 
 static void draw_update_view(void)
@@ -408,10 +418,43 @@ static void draw_page0(const imu_sample_t *s, bool hid_mounted, int secs_to_blan
     draw_text(UI_EDGE_MARGIN, LCD_H - 28, "SWIPE LEFT -> SETTINGS", 1, C_GRID);
 }
 
+/* ---------------- 页面 0：时钟（默认页） ----------------
+ * 时 显示在上行左对齐，分 显示在下行右对齐，尽量铺满屏幕。
+ * 字形 5×7 点阵，两字符宽度 = 11×scale：
+ *   时 scale=19 → 209×133，位于 (12,12)；
+ *   分 scale=18 → 198×126，右对齐位于 (30,146)。
+ * 时间由 SNTP 同步（wifi_manager），未同步前显示 "--"。 */
+static void draw_clock_page(void)
+{
+    uint16_t *fb = lcd_fb();
+    for (int i = 0; i < LCD_W * LCD_H; i++) fb[i] = C_CLOCK_BG;
+
+    time_t now = time(NULL);
+    struct tm tm_now;
+    localtime_r(&now, &tm_now);
+    bool synced = (tm_now.tm_year + 1900) >= 2024;
+
+    char hh[8];
+    char mm[8];
+    if (synced) {
+        snprintf(hh, sizeof(hh), "%02d", tm_now.tm_hour);
+        snprintf(mm, sizeof(mm), "%02d", tm_now.tm_min);
+    } else {
+        snprintf(hh, sizeof(hh), "--");
+        snprintf(mm, sizeof(mm), "--");
+    }
+
+    draw_text(UI_EDGE_MARGIN, 12, hh, 19, C_CLOCK_FG);
+    int mm_w = text_width(mm, 18);
+    draw_text(LCD_W - UI_EDGE_MARGIN - mm_w, 146, mm, 18, C_CLOCK_FG);
+}
+
 /* ---------------- 对外绘制/事件 ---------------- */
 void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
 {
     if (s_page == 0) {
+        draw_clock_page();
+    } else if (s_page == 1) {
         draw_page0(s, hid_mounted, secs_to_blank);
     } else {
         draw_settings();
@@ -422,10 +465,19 @@ void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
 void ui_on_swipe(bool left)
 {
     if (left) {
-        s_page = -1;
-        s_view = SETTINGS_MENU;
+        /* 链式翻页：0 时钟 -> 1 姿态 -> -1 设置 */
+        if (s_page == 0) {
+            s_page = 1;
+        } else if (s_page == 1) {
+            s_page = -1;
+            s_view = SETTINGS_MENU;
+        }
     } else {
-        s_page = 0;
+        if (s_page == -1) {
+            s_page = 1;
+        } else if (s_page == 1) {
+            s_page = 0;
+        }
     }
 }
 

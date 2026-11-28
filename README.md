@@ -3,7 +3,9 @@
 ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备方向并自动旋转屏幕；
 板载 1.83 寸屏实时显示姿态，支持触摸唤醒与息屏。
 
-当前固件 **v17.1.0**：支持 **Wi-Fi + GitHub Releases OTA**，并可通过屏幕左右滑动进入设置页查看网络信息、检查/下载/手动重启更新；后续更新不再需要每次 USB 烧录。
+当前固件 **v17.1.4**：支持 **Wi-Fi + GitHub Releases OTA**（下载失败自动回退 jsDelivr CDN），
+可通过屏幕左右滑动进入设置页查看网络信息（SSID/IP/掩码/网关/DNS/信号强度）、
+检查/下载（含失败重试）/手动重启更新；后续更新不再需要每次 USB 烧录。
 
 ## 硬件与厂商链接
 
@@ -20,20 +22,21 @@ ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备�
 
 | 路径 | 说明 |
 |---|---|
-| `hid-sensor-1.83/` | 当前主工程（ESP-IDF v6.1.0，TinyUSB HID + CDC，Wi-Fi/OTA） |
-| `firmware/` | 历史固件与新版本发布包 |
+| `hid-sensor-1.83/` | 当前主工程（ESP-IDF v6.1.0，TinyUSB HID + CDC，Wi-Fi/OTA），含描述符生成工具 |
+| `firmware/` | 当前版本发布包（v17.1.4 OTA bin / 全量烧录 zip） |
 | `host/SensorAutoRotate/` | Windows 端自动旋转代理源码与 `bin/SensorAutoRotate.exe` |
-| `tools/` | HID/USB/传感器诊断脚本 |
+| `tools/` | 当前 CDC 调试工具（发命令 / 读日志 / 切变体 / 看旋转） |
+| `01-项目经验总结.md` | Windows Sensor HID 合规要点与排障经验（当前硬件） |
+| `【废弃】/` | 历史方案、旧板卡工程、旧版本资产与过时文档（仅存档，勿参考） |
 | `.codebuddy/`, `.workbuddy/memory/` | 项目记忆、技术决策与进度 |
-| `00-交接说明.md`, `01-项目经验总结.md` | 历史交接与完整排障经验 |
 
 ---
 
 ## 快速开始
 
-### 1. 首次烧录（从 v16 升级必须做一次）
+### 1. 首次烧录（分区方案不是 `TWO_OTA_LARGE` 时必须做一次）
 
-下载 Release 资产 `hid_sensor_183_v17.1.0_full_flash.zip`，解压后全量烧录：
+下载 Release 资产 `hid_sensor_183_v17.1.4_full_flash.zip`，解压后全量烧录：
 
 ```powershell
 python -m esptool --chip esp32s3 -p COM5 -b 460800 write-flash `
@@ -68,7 +71,7 @@ CDC 口输入 `HELP` 或 `?` 查看全部命令，`STATUS` 查看 Wi-Fi/OTA 状�
 托盘菜单新增 **WiFi同步**：点击后扫描可用 Wi-Fi，选择 SSID 并手动输入密码，经 CDC 口写入固件 NVS，不读取也不保存当前 Windows 网络密码。
 程序文件图标和托盘图标均使用项目根目录 `旋转屏幕.svg` 转换生成的 `host/SensorAutoRotate/旋转屏幕.ico`。
 
-Release 中同时提供该 exe 与配网工具脚本。
+Release 中提供该 exe 与固件资产（`hid_sensor_183.bin` / 带版本 OTA bin / 全量烧录 zip）。
 
 ---
 

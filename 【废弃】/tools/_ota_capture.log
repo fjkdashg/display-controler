@@ -1,0 +1,547 @@
+=== capture start 20:12:56 ===
+FF 5F 00 20 ]
+I (113192) hid: feature id=1 interval now 16 ms
+I (113192) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (113193) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (113193) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (113193) hid: feature id=1 interval now 16 ms
+I (113193) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (113258) hid: burst #2550 sent (4 reports)
+I (114798) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (114799) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (114799) hid: feature id=1 interval now 125 ms
+I (114799) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (114799) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (114799) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (114800) hid: feature id=1 interval now 125 ms
+I (114800) hid: GET_REPORT FEATURE id=1 reI (150976) hid: burst #3400 sent (4 reports)
+I (153190) hid: burst #3450 sent (4 reports)
+I (153662) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (153663) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (153663) hid: feature id=1 interval now 125 ms
+I (153663) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (153664) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (153664) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (153664) hid: feature id=1 interval now 125 ms
+I (153664) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (153665) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (153665) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (153665) hid: feature id=1 interval now 16 ms
+I (153665) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (153666) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (153666) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (153666) hid: feature id=1 interval now 16 ms
+I (153666) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (154198) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (154198) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (154199) hid: feature id=1 interval now 125 ms
+I (154199) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (154199) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (154200) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (154200) hid: feature id=1 interval now 125 ms
+I (154200) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (154200) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (154201) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (154201) hid: feature id=1 interval now 16 ms
+I (154201) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (154201) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (154202) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (154202) hid: feature id=1 interval now 16 ms
+I (154202) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (155419) hid: burst #3500 sent (4 reports)
+I (157654) hid: burst #3550 sent (4 reports)
+I (159868) hid: burst #3600 sent (4 reports)
+I (162087) hid: burst #3650 sent (4 reports)
+I (164297) hid: burst #3700 sent (4 reports)
+I (166526) hid: burst #3750 sent (4 reports)
+I (168741) hid: burst #3800 sent (4 reports)
+I (170197) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170198) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (170199) hid: feature id=1 interval now 125 ms
+I (170199) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170199) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170200) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (170200) hid: feature id=1 interval now 125 ms
+I (170200) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170200) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170201) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (170201) hid: feature id=1 interval now 16 ms
+I (170201) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170201) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170202) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (170202) hid: feature id=1 interval now 16 ms
+I (170202) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170733) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170734) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (170734) hid: feature id=1 interval now 125 ms
+I (170734) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170735) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170735) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (170735) hid: feature id=1 interval now 125 ms
+I (170735) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170736) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (170736) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (170736) hid: feature id=1 interval now 16 ms
+I (170736) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170737) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170737) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (170737) hid: feature id=1 interval now 16 ms
+I (170737) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (170976) hid: burst #3850 sent (4 reports)
+I (173197) hid: burst #3900 sent (4 reports)
+I (175424) hid: burst #3950 sent (4 reports)
+I (177643) hid: burst #4000 sent (4 reports)
+I (179872) hid: burst #4050 sent (4 reports)
+I (180878) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (180879) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (180879) hid: feature id=1 interval now 125 ms
+I (180879) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (180879) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (180880) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (180880) hid: feature id=1 interval now 125 ms
+I (180880) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (180880) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (180881) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (180881) hid: feature id=1 interval now 16 ms
+I (180881) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (180881) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (180881) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (180882) hid: feature id=1 interval now 16 ms
+I (180882) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (182103) hid: burst #4100 sent (4 reports)
+I (183314) app: swipe right (83,-14) -> page 0
+I (184189) app: swipe left (-146,35) -> page -1
+I (184360) hid: burst #4150 sent (4 reports)
+I (185637) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (185638) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (185638) hid: feature id=1 interval now 125 ms
+I (185638) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (185639) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (185639) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (185639) hid: feature id=1 interval now 125 ms
+I (185640) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (185640) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (185640) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (185641) hid: feature id=1 interval now 16 ms
+I (185641) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (185641) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (185641) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (185642) hid: feature id=1 interval now 16 ms
+I (185642) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (187294) esp-x509-crt-bundle: Certificate validated
+I (187911) hid: burst #4200 sent (4 reports)
+I (189301) ota: latest release: v17.1.3
+I (189492) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (189493) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (189493) hid: feature id=1 interval now 125 ms
+I (189493) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (189494) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (189494) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (189495) hid: feature id=1 interval now 125 ms
+I (189495) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (189495) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (189496) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (189496) hid: feature id=1 interval now 16 ms
+I (189496) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (189497) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (189497) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (189497) hid: feature id=1 interval now 16 ms
+I (189497) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (190169) hid: burst #4250 sent (4 reports)
+E (192297) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192297) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (192382) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192383) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (192488) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192489) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (192594) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192595) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (192650) hid: burst #4300 sent (4 reports)
+E (192702) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192702) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (192806) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192807) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (192913) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (192913) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (193021) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (193022) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (193128) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (193128) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (193234) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (193235) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (193342) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (193343) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (193367) esp-x509-crt-bundle: Certificate validated
+I (195044) ota: latest release: v17.1.3
+I (195044) ota: current=17.1.2 remote=v17.1.3
+I (195044) ota: downloading (github) https://github.com/fjkdashg/display-controler/releases/download/v17.1.3/hid_sensor_183.bin
+I (195311) hid: burst #4350 sent (4 reports)
+E (195416) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (195417) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (195524) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (195524) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (195650) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (195650) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (195848) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (195848) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (195955) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (195956) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196158) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196159) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196189) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196189) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196287) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196287) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196392) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196392) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196498) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196499) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196606) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196606) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196711) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196712) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (196819) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (196819) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (196955) esp-x509-crt-bundle: Certificate validated
+I (198368) hid: burst #4400 sent (4 reports)
+I (200609) hid: burst #4450 sent (4 reports)
+I (202835) hid: burst #4500 sent (4 reports)
+I (204029) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204030) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (204030) hid: feature id=1 interval now 125 ms
+I (204030) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204031) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204031) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (204031) hid: feature id=1 interval now 125 ms
+I (204031) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204032) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204032) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (204032) hid: feature id=1 interval now 16 ms
+I (204032) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204033) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204033) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (204033) hid: feature id=1 interval now 16 ms
+I (204033) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204564) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204565) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (204565) hid: feature id=1 interval now 125 ms
+I (204565) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204566) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204566) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (204566) hid: feature id=1 interval now 125 ms
+I (204566) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204567) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (204567) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (204567) hid: feature id=1 interval now 16 ms
+I (204567) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204568) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (204568) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (204568) hid: feature id=1 interval now 16 ms
+I (204568) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (205076) hid: burst #4550 sent (4 reports)
+I (207314) hid: burst #4600 sent (4 reports)
+I (208853) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (208854) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (208854) hid: feature id=1 interval now 125 ms
+I (208854) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (208855) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (208855) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (208855) hid: feature id=1 interval now 125 ms
+I (208855) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (208856) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (208856) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (208857) hid: feature id=1 interval now 16 ms
+I (208857) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (208857) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (208858) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (208858) hid: feature id=1 interval now 16 ms
+I (208858) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (209553) hid: burst #4650 sent (4 reports)
+I (211786) hid: burst #4700 sent (4 reports)
+I (213676) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (213677) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (213677) hid: feature id=1 interval now 125 ms
+I (213677) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (213677) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (213678) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (213678) hid: feature id=1 interval now 125 ms
+I (213678) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (213678) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (213679) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (213679) hid: feature id=1 interval now 16 ms
+I (213679) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (213679) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (213680) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (213680) hid: feature id=1 interval now 16 ms
+I (213680) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (214016) hid: burst #4750 sent (4 reports)
+I (216253) hid: burst #4800 sent (4 reports)
+W (217640) esp-tls: Failed to open new connection in specified timeout
+E (217640) transport_base: Failed to open a new connection
+E (217642) HTTP_CLIENT: Connection failed, sock < 0
+E (217642) esp_https_ota: Failed to open HTTP connection: ESP_ERR_HTTP_CONNECT
+E (217642) esp_https_ota: Failed to establish HTTP connection
+W (217642) ota: download via github failed: ESP_ERR_HTTP_CONNECT, trying cdn fallback
+I (217643) ota: downloading (cdn) https://cdn.jsdelivr.net/gh/fjkdashg/display-controler@v17.1.3/firmware/hid_sensor_183_v17.1.3_ota.bin
+I (218472) hid: burst #4850 sent (4 reports)
+I (219036) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219037) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (219037) hid: feature id=1 interval now 125 ms
+I (219037) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219038) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219038) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (219039) hid: feature id=1 interval now 125 ms
+I (219039) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219039) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219040) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (219040) hid: feature id=1 interval now 16 ms
+I (219040) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219040) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219041) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (219041) hid: feature id=1 interval now 16 ms
+I (219041) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219573) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219574) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (219574) hid: feature id=1 interval now 125 ms
+I (219574) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219574) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219575) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (219575) hid: feature id=1 interval now 125 ms
+I (219575) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219575) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (219576) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (219576) hid: feature id=1 interval now 16 ms
+I (219576) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219576) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (219577) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (219577) hid: feature id=1 interval now 16 ms
+I (219577) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (220649) esp-x509-crt-bundle: Certificate validated
+I (220787) hid: burst #4900 sent (4 reports)
+I (221662) esp_https_ota: Starting OTA...
+I (221662) esp_https_ota: Writing to <ota_1> partition at offset 0x1d0000
+I (223048) hid: burst #4950 sent (4 reports)
+I (223381) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (223382) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (223382) hid: feature id=1 interval now 125 ms
+I (223382) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (223382) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (223383) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (223383) hid: feature id=1 interval now 125 ms
+I (223383) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (223383) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (223384) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (223384) hid: feature id=1 interval now 16 ms
+I (223384) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (223384) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (223385) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (223385) hid: feature id=1 interval now 16 ms
+I (223385) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (225285) hid: burst #5000 sent (4 reports)
+I (227519) hid: burst #5050 sent (4 reports)
+I (229749) hid: burst #5100 sent (4 reports)
+I (231965) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (231966) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (231966) hid: feature id=1 interval now 125 ms
+I (231966) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (231966) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (231967) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (231967) hid: feature id=1 interval now 125 ms
+I (231967) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (231967) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (231968) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (231968) hid: feature id=1 interval now 16 ms
+I (231968) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (231968) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (231969) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (231969) hid: feature id=1 interval now 16 ms
+I (231969) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (231985) hid: burst #5150 sent (4 reports)
+I (234225) hid: burst #5200 sent (4 reports)
+E (234378) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (234378) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (234613) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (234613) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (234614) hid: feature id=1 interval now 125 ms
+I (234614) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (234614) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (234615) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (234615) hid: feature id=1 interval now 125 ms
+I (234615) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (234615) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (234616) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (234616) hid: feature id=1 interval now 16 ms
+I (234616) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (234616) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (234617) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (234617) hid: feature id=1 interval now 16 ms
+I (234617) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (236508) hid: burst #5250 sent (4 reports)
+I (238747) hid: burst #5300 sent (4 reports)
+I (238860) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (238861) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (238861) hid: feature id=1 interval now 125 ms
+I (238861) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (238861) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (238862) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (238862) hid: feature id=1 interval now 125 ms
+I (238862) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (238862) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (238863) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (238863) hid: feature id=1 interval now 16 ms
+I (238863) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (238863) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (238864) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (238864) hid: feature id=1 interval now 16 ms
+I (238864) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (240477) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (240478) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (240478) hid: feature id=1 interval now 125 ms
+I (240478) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (240478) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (240479) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (240479) hid: feature id=1 interval now 125 ms
+I (240479) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (240480) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (240480) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (240480) hid: feature id=1 interval now 16 ms
+I (240480) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (240481) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (240481) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (240481) hid: feature id=1 interval now 16 ms
+I (240482) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (240997) hid: burst #5350 sent (4 reports)
+I (242053) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (242053) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (242053) hid: feature id=1 interval now 125 ms
+I (242053) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (242054) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (242054) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (242054) hid: feature id=1 interval now 125 ms
+I (242054) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (242055) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (242055) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (242055) hid: feature id=1 interval now 16 ms
+I (242055) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (242056) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (242056) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (242056) hid: feature id=1 interval now 16 ms
+I (242056) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (243242) hid: burst #5400 sent (4 reports)
+I (245487) hid: burst #5450 sent (4 reports)
+I (247729) hid: burst #5500 sent (4 reports)
+I (248508) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (248508) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (248508) hid: feature id=1 interval now 125 ms
+I (248509) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (248509) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (248509) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (248509) hid: feature id=1 interval now 125 ms
+I (248510) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (248510) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (248510) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (248510) hid: feature id=1 interval now 16 ms
+I (248511) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (248511) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (248511) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (248511) hid: feature id=1 interval now 16 ms
+I (248512) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (249967) hid: burst #5550 sent (4 reports)
+I (251692) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (251693) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (251693) hid: feature id=1 interval now 125 ms
+I (251693) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (251694) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (251694) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (251694) hid: feature id=1 interval now 125 ms
+I (251694) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (251695) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (251696) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (251696) hid: feature id=1 interval now 16 ms
+I (251696) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (251696) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (251697) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (251697) hid: feature id=1 interval now 16 ms
+I (251697) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (252376) hid: burst #5600 sent (4 reports)
+I (254666) hid: burst #5650 sent (4 reports)
+E (256783) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (256784) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (257088) hid: burst #5700 sent (4 reports)
+I (258645) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (258646) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (258646) hid: feature id=1 interval now 125 ms
+I (258646) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (258646) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (258647) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (258647) hid: feature id=1 interval now 125 ms
+I (258647) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (258647) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (258648) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (258648) hid: feature id=1 interval now 16 ms
+I (258648) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (258649) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (258650) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (258650) hid: feature id=1 interval now 16 ms
+I (258650) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+E (259160) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (259161) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (259164) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (259165) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (259165) hid: feature id=1 interval now 125 ms
+I (259165) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (259166) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (259166) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (259166) hid: feature id=1 interval now 125 ms
+I (259166) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (259167) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (259167) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (259167) hid: feature id=1 interval now 16 ms
+I (259167) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (259167) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (259168) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (259168) hid: feature id=1 interval now 16 ms
+I (259168) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+E (259261) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (259261) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+E (259371) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (259371) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (259507) hid: burst #5750 sent (4 reports)
+E (260164) lcd_panel.io.spi: panel_io_spi_tx_color(406): spi transmit (queue) color failed
+E (260164) lcd_panel.st7789: panel_st7789_draw_bitmap(229): io tx color failed
+I (262072) hid: burst #5800 sent (4 reports)
+I (264498) hid: burst #5850 sent (4 reports)
+I (266815) hid: burst #5900 sent (4 reports)
+I (268132) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (268133) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (268133) hid: feature id=1 interval now 125 ms
+I (268134) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (268134) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (268135) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (268135) hid: feature id=1 interval now 125 ms
+I (268135) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (268135) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (268136) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (268136) hid: feature id=1 interval now 16 ms
+I (268136) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (268136) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (268137) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (268137) hid: feature id=1 interval now 16 ms
+I (268137) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (269174) hid: burst #5950 sent (4 reports)
+I (269740) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (269741) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (269741) hid: feature id=1 interval now 125 ms
+I (269741) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (269741) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (269742) hid: SET_REPORT type=3 id=1 len=11 data=[01 F4 01 00 00 00 C0 FF 5F 00 20 ]
+I (269742) hid: feature id=1 interval now 125 ms
+I (269742) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (269743) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 F4 01 00 00 ...]
+I (269743) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (269743) hid: feature id=1 interval now 16 ms
+I (269743) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (269744) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]
+I (269744) hid: SET_REPORT type=3 id=1 len=11 data=[01 40 00 00 00 00 C0 FF 5F 00 20 ]
+I (269744) hid: feature id=1 interval now 16 ms
+I (269744) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 40 00 00 00 ...]

@@ -60,3 +60,31 @@
   git add -A → commit → push origin main → POST /releases（tag_name=v17.1.1, target main）→
   POST uploads.github.com 资产（注意 PS 5.1 需 [IO.File]::ReadAllText + UTF8 字节体）。
 - 设备当前烧录的是 17.1.0+authmode 修复版，用于测试 OTA 升级到 17.1.1。
+
+## v17.1.4 迭代与 OTA 下载可达性（2026-11-28 晚）
+
+- 设备后经 USB 刷入 17.1.2（含 CDN 回退）；latest Release 直接迭代到 v17.1.4（重发同名 tag：
+  删 Release+tag 重建，资产随源码提交在 tag 上）。
+- 17.1.4 内容：NETWORK INFO 逐字段（STATE/SSID/IP/MASK/GW/DNS/RSSI，wifi_manager_get_netinfo()）；
+  BACK 命中区外扩 8px + `ui: tap (x,y)` 诊断日志；圆角安全边距 UI_EDGE_MARGIN=12；
+  失败态显示 RETRY 按钮（ota_update_start_manual 重走全流程）；
+  下载中显示 `TIME xxs`（整秒，UI 10Hz 刷新）；HTTP timeout 20s→60s。
+- **jsDelivr tag 缓存坑**：重发同名 tag 后 CDN 仍回旧内容（实测 purge 无效、传播>10min）。
+  已改固件：回退 URL 用 tag→commit SHA（api.github.com/git/ref/tags/<tag>，附注 tag 二次解析），
+  `@<sha>` 路径不可变无缓存问题。SHA 解析失败才退回 tag 路径。
+- github.com 直连 TLS 超时（ESP_ERR_HTTP_CONNECT）而 api.github.com 正常——回退链路为：
+  Release asset URL（github.com）→ cdn.jsdelivr.net `@<sha>`。
+- 发版流程注意：asset `hid_sensor_183.bin` 名固定；每版 tag 必须含
+  `firmware/hid_sensor_183_vX.Y.Z_ota.bin`；先 commit/push 再建 Release。
+
+## 项目目录清理（2026-11-28）
+
+- 历史方案/旧板卡工程/旧版本资产/过时文档已统一归档到根目录 **【废弃】/** 文件夹
+  （含 方案-*.md、00-交接说明.md、旧 RELEASE_NOTES、tilt_sensor_* 与 waveshare_s3_lcd_128
+  旧工程、v14–v17.1.3 固件资产、方案 A 旧 host（auto_rotate_service 等）、SensorAutoRotate.cs
+  旧 C# 实现、tools 历史调试脚本、v15 前归档 zip）。
+- **规则：除非用户明确指令，后续不得参考【废弃】内任何资料**；当前生效内容仅以
+  README.md、01-项目经验总结.md、hid-sensor-1.83/、host/SensorAutoRotate/、
+  firmware/v17.1.4 资产、tools/（cdc_send.py、read_cdc_log.py、switch_variant.py、
+  watch_rotation.ps1）为准。
+- 清理后已验证：idf.py build 与 PyInstaller 构建均通过，当前代码无对归档内容的引用。

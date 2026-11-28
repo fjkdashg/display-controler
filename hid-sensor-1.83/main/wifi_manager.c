@@ -12,6 +12,7 @@
 #include "esp_wifi.h"
 #include "esp_event.h"
 #include "esp_netif.h"
+#include "esp_netif_sntp.h"
 #include "nvs_flash.h"
 #include "esp_log.h"
 #include "esp_system.h"
@@ -21,7 +22,9 @@
 #include "freertos/task.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #define WIFI_CONNECTED_BIT BIT0
 #define WIFI_RETRY_BIT     BIT1
@@ -97,6 +100,8 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
         xEventGroupClearBits(s_wifi_events, WIFI_RETRY_BIT);
         xEventGroupSetBits(s_wifi_events, WIFI_CONNECTED_BIT);
         ESP_LOGI(TAG, "got IP: " IPSTR, IP2STR(&event->ip_info.ip));
+        /* 每次拿到 IP 都确保 SNTP 在运行（时钟页依赖 NTP 对时） */
+        esp_netif_sntp_start();
     }
 }
 
@@ -195,6 +200,17 @@ esp_err_t wifi_manager_init(void)
     }
 
     xTaskCreate(wifi_retry_task, "wifi_retry", 3072, NULL, 3, NULL);
+
+    /* SNTP 对时（时钟页依赖）：时区 UTC+8，拿到 IP 后自动同步 */
+    setenv("TZ", "CST-8", 1);
+    tzset();
+    esp_sntp_config_t sntp_cfg = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(
+        2, ESP_SNTP_SERVER_LIST("ntp.aliyun.com", "pool.ntp.org"));
+    err = esp_netif_sntp_init(&sntp_cfg);
+    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
+        ESP_LOGW(TAG, "sntp init failed: %s", esp_err_to_name(err));
+    }
+
     ESP_LOGI(TAG, "Wi-Fi manager ready (credentials=%s)", s_has_credentials ? "yes" : "no");
     return ESP_OK;
 }
