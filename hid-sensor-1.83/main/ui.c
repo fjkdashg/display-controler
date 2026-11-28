@@ -125,9 +125,131 @@ static void draw_text(int x, int y, const char *s, int scale, uint16_t color)
     }
 }
 
-static int text_width(const char *s, int scale)
+/* ---------------- 中文点阵字体（font_cn.h 自动生成） ----------------
+ * 中文/全角 16x16（32B/字），ASCII 半角 8x16（16B/字）；
+ * 字号 = 原 5x7 点阵的 2 倍以上（16px 起，标题/按钮 2x 放大到 32px）。
+ * 未收录的字符回退旧 5x7 点阵（scale 2），保证任意 ASCII（SSID 等）可见。 */
+#include "font_cn.h"
+
+/* UTF-8 解码一个码点，*p 前进实际消耗的字节数 */
+static uint32_t utf8_next(const char **p)
 {
-    return (int)strlen(s) * 6 * scale - scale;
+    const uint8_t *s = (const uint8_t *)*p;
+    uint8_t c = s[0];
+    uint32_t cp = c;
+    int len = 1;
+    if ((c & 0xE0) == 0xC0) { cp = c & 0x1Fu; len = 2; }
+    else if ((c & 0xF0) == 0xE0) { cp = c & 0x0Fu; len = 3; }
+    else if ((c & 0xF8) == 0xF0) { cp = c & 0x07u; len = 4; }
+    int consumed = 1;
+    for (int i = 1; i < len && s[i]; i++) {
+        cp = (cp << 6) | (uint32_t)(s[i] & 0x3Fu);
+        consumed++;
+    }
+    *p += consumed;
+    return cp;
+}
+
+/* 查字形：ASCII -> 8x16；CJK -> 16x16（二分）；未收录返回 NULL */
+static const uint8_t *font_cn_glyph(uint32_t cp, int *w)
+{
+    if (cp >= FONT_CN_ASCII_FIRST && cp <= FONT_CN_ASCII_LAST) {
+        *w = 8;
+        return &FONT_CN_ASCII[(cp - FONT_CN_ASCII_FIRST) * 16u];
+    }
+    int lo = 0, hi = (int)FONT_CN_CJK_COUNT - 1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (FONT_CN_CJK_ENTRIES[mid].cp == cp) {
+            *w = 16;
+            return &FONT_CN_CJK_DATA[FONT_CN_CJK_ENTRIES[mid].off];
+        }
+        if (FONT_CN_CJK_ENTRIES[mid].cp < cp) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return NULL;
+}
+
+static int font_cn_char_w(uint32_t cp)
+{
+    int w = 0;
+    return font_cn_glyph(cp, &w) ? w : 10;   /* 回退字形按 10px 计宽 */
+}
+
+/* UTF-8 文本宽度（scale=1 时中文 16px、ASCII 8px） */
+static int text_width_cn(const char *s, int scale)
+{
+    int w = 0;
+    while (*s) {
+        uint32_t cp = utf8_next(&s);
+        w += (font_cn_char_w(cp) + 1) * scale;
+    }
+    return w > 0 ? w - scale : 0;
+}
+
+/* 绘制一行 UTF-8 文本；缺字回退旧 5x7（scale 2）。返回结束 x。 */
+static int draw_text_cn(int x, int y, const char *s, uint16_t color, int scale)
+{
+    int cx = x;
+    while (*s) {
+        uint32_t cp = utf8_next(&s);
+        int w = 0;
+        const uint8_t *g = font_cn_glyph(cp, &w);
+        if (g) {
+            int bytes = (w == 16) ? 2 : 1;
+            for (int row = 0; row < 16; row++) {
+                for (int col = 0; col < w; col++) {
+                    uint8_t bit = g[row * bytes + (col >> 3)] & (0x80u >> (col & 7));
+                    if (bit) {
+                        fill_rect(cx + col * scale, y + row * scale,
+                                  scale, scale, color);
+                    }
+                }
+            }
+            cx += (w + 1) * scale;
+        } else {
+            /* 回退：旧 5x7 点阵放大 2 倍（高 14px），未知字符画 '?' */
+            const uint8_t *lg = find_glyph((cp < 128) ? (char)cp : '?');
+            for (int col = 0; col < 5; col++) {
+                for (int row = 0; row < 7; row++) {
+                    if (lg[col] & (1 << row)) {
+                        fill_rect(cx + col * 2, y + row * 2, 2, 2, color);
+                    }
+                }
+            }
+            cx += 12;
+        }
+    }
+    return cx;
+}
+
+/* 按最大宽度截断换行逐行绘制（用于 OTA 状态等长文本） */
+static void draw_wrapped_cn(int x, int y, const char *s, int max_w,
+                            int line_h, uint16_t color)
+{
+    char line[128];
+    while (*s) {
+        int w = 0;
+        const char *start = s;
+        const char *cut = s;
+        while (*s && *s != '\n') {
+            const char *prev = s;
+            uint32_t cp = utf8_next(&s);
+            w += font_cn_char_w(cp) + 1;
+            if (w > max_w) {
+                s = prev;
+                break;
+            }
+            cut = s;
+        }
+        size_t bytes = (size_t)(cut - start);
+        if (bytes >= sizeof(line)) bytes = sizeof(line) - 1;
+        memcpy(line, start, bytes);
+        line[bytes] = '\0';
+        draw_text_cn(x, y, line, color, 1);
+        y += line_h;
+        if (*s == '\n') s++;
+    }
 }
 
 /* ---------------- 页面模型 ----------------
@@ -156,11 +278,11 @@ static settings_view_t s_view = SETTINGS_MENU;
 /* 设置菜单：可滚动列表。
  * 项间距 46（按钮 34 + 12 间隙），视口为标题分隔线到 BACK 按钮之间；
  * 超出视口的项通过触摸上下拖动滚动（ui_scroll_by），BACK 固定不滚。 */
-#define MENU_VIEW_TOP    64
+#define MENU_VIEW_TOP    72
 #define MENU_VIEW_BOTTOM 224
 #define MENU_ITEM_STEP   46
 static const char *const MENU_LABELS[] = {
-    "NETWORK INFO", "UPDATE", "DISPLAY", "SYSTEM",
+    "网络信息", "固件更新", "屏幕显示", "系统",
 };
 #define MENU_ITEM_COUNT  (sizeof(MENU_LABELS) / sizeof(MENU_LABELS[0]))
 
@@ -202,8 +324,8 @@ static void draw_button(int x, int y, int w, int h, const char *label, uint16_t 
     fill_rect(x, y + h - 2, w, 2, color);
     fill_rect(x, y, 2, h, color);
     fill_rect(x + w - 2, y, 2, h, color);
-    int tw = text_width(label, 2);
-    draw_text(x + (w - tw) / 2, y + h / 2 - 7, label, 2, color);
+    int tw = text_width_cn(label, 2);
+    draw_text_cn(x + (w - tw) / 2, y + (h - 32) / 2, label, color, 2);
 }
 
 static void draw_progress(int x, int y, int w, int h, int percent)
@@ -218,28 +340,7 @@ static void draw_progress(int x, int y, int w, int h, int percent)
     }
     char buf[16];
     snprintf(buf, sizeof(buf), "%d%%", percent);
-    draw_text(x + 2, y - 14, buf, 1, C_WHITE);
-}
-
-static void draw_wrapped(int x, int y, const char *text, int max_chars,
-                         int line_h, uint16_t color)
-{
-    char line[64];
-    size_t n = 0;
-    for (; *text; text++) {
-        if (*text == '\n' || n >= (size_t)(max_chars - 1)) {
-            line[n] = '\0';
-            draw_text(x, y, line, 1, color);
-            y += line_h;
-            n = 0;
-            if (*text == '\n') continue;
-        }
-        line[n++] = *text;
-    }
-    if (n > 0) {
-        line[n] = '\0';
-        draw_text(x, y, line, 1, color);
-    }
+    draw_text_cn(x + 2, y - 18, buf, 1, C_WHITE);
 }
 
 static bool hit_box(uint16_t x, uint16_t y, int bx, int by, int w, int h)
@@ -261,16 +362,15 @@ static void draw_settings_top(const char *title)
 {
     uint16_t *fb = lcd_fb();
     for (int i = 0; i < LCD_W * LCD_H; i++) fb[i] = C_BG;
-    draw_text(UI_EDGE_MARGIN, 10, "SETTINGS", 1, C_DIM);
-    draw_text(LCD_W - text_width("PAGE -1", 1) - UI_EDGE_MARGIN, 10, "PAGE -1", 1, C_ACCENT);
+    draw_text_cn(UI_EDGE_MARGIN, 10, "设置", 1, C_DIM);
     fill_rect(0, 24, LCD_W, 1, C_GRID);
-    draw_text(UI_EDGE_MARGIN, 32, title, 2, C_WHITE);
-    fill_rect(0, 56, LCD_W, 1, C_GRID);
+    draw_text_cn(UI_EDGE_MARGIN, 30, title, C_WHITE, 2);
+    fill_rect(0, 66, LCD_W, 1, C_GRID);
 }
 
 static void draw_settings_menu(void)
 {
-    draw_settings_top("HW MENU");
+    draw_settings_top("硬件菜单");
 
     for (size_t i = 0; i < MENU_ITEM_COUNT; i++) {
         int y = menu_item_y((int)i);
@@ -290,8 +390,8 @@ static void draw_settings_menu(void)
         fill_rect(LCD_W - 6, thumb_y, 3, thumb_h, C_ACCENT);
     }
 
-    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "返回", C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, LCD_H - 18, "右滑返回传感器", 1, C_GRID);
 }
 
 /* ---------------- 页面 -1：系统（手动重启 / 固件写入模式） ---------------- */
@@ -312,84 +412,84 @@ static void draw_system_view(void)
 {
     char ver[32];
     ota_update_get_local_version(ver, sizeof(ver));
-    draw_settings_top("SYSTEM");
+    draw_settings_top("系统");
 
-    draw_text(UI_EDGE_MARGIN, 64, "FIRMWARE", 1, C_DIM);
-    draw_text(UI_EDGE_MARGIN + 70, 64, ver, 1, C_WHITE);
-    draw_text(UI_EDGE_MARGIN, 100, "RESTART DEVICE NOW", 1, C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, 80, "固件版本", 1, C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN + 76, 80, ver, 1, C_WHITE);
+    draw_text_cn(UI_EDGE_MARGIN, 104, "立即重启", 1, C_DIM);
 
-    draw_button(BTN_X, BTN_REBOOT_Y, BTN_W, BTN_H, "REBOOT", C_WARN);
-    draw_button(BTN_X, BTN_DL_Y, BTN_W, BTN_H, "REBOOT TO FLASH", C_DL);
-    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+    draw_button(BTN_X, BTN_REBOOT_Y, BTN_W, BTN_H, "重启设备", C_WARN);
+    draw_button(BTN_X, BTN_DL_Y, BTN_W, BTN_H, "固件写入模式", C_DL);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "返回", C_DIM);
 }
 
 /* ---------------- 页面 -1：屏幕显示（息屏超时设置） ---------------- */
 static const int BLANK_OPTIONS[] = { 30, 60, 120, 300, 600, 0 };  /* 0 = 长亮 */
 static const char *const BLANK_LABELS[] = {
-    "30s", "60s", "120s", "300s", "600s", "ALWAYS",
+    "30 秒", "60 秒", "120 秒", "300 秒", "600 秒", "常亮",
 };
 #define BLANK_OPT_COUNT  (sizeof(BLANK_OPTIONS) / sizeof(BLANK_OPTIONS[0]))
-#define DISP_ROW_H       26
-#define DISP_ROW_Y0      66
+#define DISP_ROW_H       24
+#define DISP_ROW_Y0      76
 
 static void draw_display_view(void)
 {
-    draw_settings_top("DISPLAY");
+    draw_settings_top("屏幕显示");
 
-    draw_text(UI_EDGE_MARGIN, 58, "BLANK TIMEOUT", 1, C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, 76, "息屏超时", 1, C_DIM);
     int cur = screen_timeout_get_s();
 
     for (size_t i = 0; i < BLANK_OPT_COUNT; i++) {
         int y = DISP_ROW_Y0 + (int)i * DISP_ROW_H;
         bool selected = (BLANK_OPTIONS[i] == cur);
-        draw_text(UI_EDGE_MARGIN, y, selected ? "> " : "  ", 1, C_OK);
-        draw_text(UI_EDGE_MARGIN + 16, y, BLANK_LABELS[i], 1,
-                  selected ? C_OK : C_WHITE);
+        draw_text_cn(UI_EDGE_MARGIN, y, selected ? ">" : " ", 1, C_OK);
+        draw_text_cn(UI_EDGE_MARGIN + 22, y, BLANK_LABELS[i], 1,
+                     selected ? C_OK : C_WHITE);
     }
 
-    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "TAP TO APPLY, SAVED TO NVS", 1, C_GRID);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "返回", C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, LCD_H - 18, "点按即生效，已自动保存", 1, C_GRID);
 }
 
 static void draw_network_info(void)
 {
     wifi_netinfo_t net;
     wifi_manager_get_netinfo(&net);
-    draw_settings_top("NETWORK");
+    draw_settings_top("网络信息");
 
-    /* 逐字段分行：标签暗色 + 值亮色，行距 18 */
+    /* 逐字段分行：标签暗色 + 值亮色，行距 20（中文 16px） */
     const int x_label = UI_EDGE_MARGIN;
-    const int x_value = 80;
-    int y = 64;
-    const char *fields_ok = net.connected ? "OK" : "OFF";
+    const int x_value = 88;
+    int y = 76;
+    const char *fields_ok = net.connected ? "已连接" : "未连接";
 
-    draw_text(x_label, y, "STATE", 1, C_DIM);
-    draw_text(x_value, y, fields_ok, 1, net.connected ? C_OK : C_WARN);
-    y += 18;
-    draw_text(x_label, y, "SSID", 1, C_DIM);
-    draw_text(x_value, y, net.ssid, 1, C_WHITE);
-    y += 18;
-    draw_text(x_label, y, "IP", 1, C_DIM);
-    draw_text(x_value, y, net.ip, 1, C_WHITE);
-    y += 18;
-    draw_text(x_label, y, "MASK", 1, C_DIM);
-    draw_text(x_value, y, net.netmask, 1, C_WHITE);
-    y += 18;
-    draw_text(x_label, y, "GW", 1, C_DIM);
-    draw_text(x_value, y, net.gw, 1, C_WHITE);
-    y += 18;
-    draw_text(x_label, y, "DNS", 1, C_DIM);
-    draw_text(x_value, y, net.dns, 1, C_WHITE);
-    y += 18;
+    draw_text_cn(x_label, y, "状态", 1, C_DIM);
+    draw_text_cn(x_value, y, fields_ok, 1, net.connected ? C_OK : C_WARN);
+    y += 20;
+    draw_text_cn(x_label, y, "网络名称", 1, C_DIM);
+    draw_text_cn(x_value, y, net.ssid, 1, C_WHITE);
+    y += 20;
+    draw_text_cn(x_label, y, "IP 地址", 1, C_DIM);
+    draw_text_cn(x_value, y, net.ip, 1, C_WHITE);
+    y += 20;
+    draw_text_cn(x_label, y, "子网掩码", 1, C_DIM);
+    draw_text_cn(x_value, y, net.netmask, 1, C_WHITE);
+    y += 20;
+    draw_text_cn(x_label, y, "网关", 1, C_DIM);
+    draw_text_cn(x_value, y, net.gw, 1, C_WHITE);
+    y += 20;
+    draw_text_cn(x_label, y, "DNS 服务器", 1, C_DIM);
+    draw_text_cn(x_value, y, net.dns, 1, C_WHITE);
+    y += 20;
     if (net.connected) {
         char rssi_buf[16];
         snprintf(rssi_buf, sizeof(rssi_buf), "%d dBm", net.rssi);
-        draw_text(x_label, y, "RSSI", 1, C_DIM);
-        draw_text(x_value, y, rssi_buf, 1, net.rssi >= -60 ? C_OK : C_WARN);
+        draw_text_cn(x_label, y, "信号强度", 1, C_DIM);
+        draw_text_cn(x_value, y, rssi_buf, 1, net.rssi >= -60 ? C_OK : C_WARN);
     }
 
-    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "返回", C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, LCD_H - 18, "右滑返回传感器", 1, C_GRID);
 }
 
 static void draw_update_view(void)
@@ -400,42 +500,43 @@ static void draw_update_view(void)
     ota_state_t state = ota_update_get_state();
 
     ota_update_get_local_version(local, sizeof(local));
-    draw_settings_top("UPDATE");
+    draw_settings_top("固件更新");
 
-    draw_text(UI_EDGE_MARGIN, 62, "LOCAL", 1, C_DIM);
-    draw_text(72, 62, local, 1, C_WHITE);
+    draw_text_cn(UI_EDGE_MARGIN, 76, "当前版本", 1, C_DIM);
+    draw_text_cn(96, 76, local, 1, C_WHITE);
 
-    draw_text(UI_EDGE_MARGIN, 80, "LATEST", 1, C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, 100, "最新版本", 1, C_DIM);
     if (ota_update_get_latest_version(latest, sizeof(latest))) {
-        draw_text(72, 80, latest, 1, C_ACCENT);
+        draw_text_cn(96, 100, latest, 1, C_ACCENT);
     } else {
-        draw_text(72, 80, "...", 1, C_WARN);
+        draw_text_cn(96, 100, "...", 1, C_WARN);
     }
 
     /* 状态文本：错误态用橙色醒目显示 */
     ota_update_get_status(status, sizeof(status));
-    draw_wrapped(UI_EDGE_MARGIN, 100, status, 36, 14,
-                 state == OTA_STATE_FAILED ? C_WARN : C_WHITE);
+    draw_wrapped_cn(UI_EDGE_MARGIN, 128, status, LCD_W - UI_EDGE_MARGIN * 2, 18,
+                    state == OTA_STATE_FAILED ? C_WARN : C_WHITE);
 
     if (state == OTA_STATE_DOWNLOADING) {
         int pct = ota_update_get_progress();
         if (pct < 0) pct = 0;
-        draw_progress(BTN_X, 156, BTN_W, 12, pct);
+        draw_progress(BTN_X, 166, BTN_W, 12, pct);
         /* 下载持续时间：整秒显示，随 10Hz UI 刷新每秒变化一次 */
-        char time_buf[20];
-        snprintf(time_buf, sizeof(time_buf), "TIME %ds",
+        char time_buf[24];
+        snprintf(time_buf, sizeof(time_buf), "用时 %d 秒",
                  ota_update_get_elapsed_s());
-        draw_text(BTN_X + BTN_W - text_width(time_buf, 1), 156 - 14, time_buf, 1, C_DIM);
+        int tw = text_width_cn(time_buf, 1);
+        draw_text_cn(BTN_X + BTN_W - tw, 148, time_buf, 1, C_DIM);
     } else if (state == OTA_STATE_UPDATE_AVAILABLE) {
-        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "UPDATE", C_WARN);
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "更新", C_WARN);
     } else if (state == OTA_STATE_DOWNLOADED) {
-        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "REBOOT", C_OK);
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "重启", C_OK);
     } else if (state == OTA_STATE_FAILED) {
-        /* 下载/查询失败：显示 RETRY 按钮重新发起（重新查版本→下载） */
-        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "RETRY", C_WARN);
+        /* 下载/查询失败：显示重试按钮重新发起（重新查版本→下载） */
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "重试", C_WARN);
     }
 
-    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "返回", C_DIM);
 }
 
 static void draw_settings(void)
@@ -493,59 +594,64 @@ static void draw_page0(const imu_sample_t *s, bool hid_mounted, int secs_to_blan
     for (int i = 0; i < LCD_W * LCD_H; i++) fb[i] = C_BG;
 
     /* 顶栏（避开四角 10×10 圆弧：文字距边 ≥12px） */
-    draw_text(UI_EDGE_MARGIN, 10, "TILT2HID", 1, C_DIM);
-    draw_text(LCD_W - text_width("USB HID", 1) - UI_EDGE_MARGIN, 10, "USB HID", 1,
-              hid_mounted ? C_OK : C_WARN);
+    draw_text_cn(UI_EDGE_MARGIN, 8, "姿态传感器", 1, C_DIM);
+    draw_text_cn(LCD_W - text_width_cn(hid_mounted ? "USB 已连接" : "USB 未连接", 1)
+                 - UI_EDGE_MARGIN, 8,
+                 hid_mounted ? "USB 已连接" : "USB 未连接", 1,
+                 hid_mounted ? C_OK : C_WARN);
 
-    fill_rect(0, 24, LCD_W, 1, C_GRID);
+    fill_rect(0, 28, LCD_W, 1, C_GRID);
 
-    /* 主区：大 ROT 数字 + 朝向示意 */
-    draw_text(UI_EDGE_MARGIN, 32, "ROT", 1, C_DIM);
+    /* 主区：旋转角度大数字 + 朝向示意 */
+    draw_text_cn(UI_EDGE_MARGIN, 36, "旋转", 1, C_DIM);
 
     char buf[32];
     int deg = s->quad * 90;
     snprintf(buf, sizeof(buf), "%d", deg);
-    draw_text(UI_EDGE_MARGIN, 44, buf, 4, C_WHITE);
+    draw_text_cn(UI_EDGE_MARGIN, 58, buf, C_WHITE, 2);
 
-    draw_orientation_badge(LCD_W - 66, 32, s->quad, C_DIM);
+    draw_orientation_badge(LCD_W - 66, 40, s->quad, C_DIM);
 
-    /* 屏幕形态文字 */
-    const char *shape = (deg == 0 || deg == 180) ? "LANDSCAPE" : "PORTRAIT";
-    draw_text(UI_EDGE_MARGIN, 78, shape, 1, C_ACCENT);
+    /* 屏幕形态 */
+    draw_text_cn(UI_EDGE_MARGIN, 94,
+                 (deg == 0 || deg == 180) ? "横屏" : "竖屏", 1, C_ACCENT);
 
-    fill_rect(0, 90, LCD_W, 1, C_GRID);
+    fill_rect(0, 114, LCD_W, 1, C_GRID);
 
     /* 角度 */
-    snprintf(buf, sizeof(buf), "ANGLE %5.1f", (double)s->roll);
-    draw_text(UI_EDGE_MARGIN, 98, buf, 2, C_WHITE);
+    snprintf(buf, sizeof(buf), "角度 %+07.1f", (double)s->roll);
+    draw_text_cn(UI_EDGE_MARGIN, 122, buf, 1, C_WHITE);
 
     /* 加速度三轴 */
-    snprintf(buf, sizeof(buf), "X %+.2f G", (double)s->ax);
-    draw_text(UI_EDGE_MARGIN, 118, buf, 1, C_DIM);
-    snprintf(buf, sizeof(buf), "Y %+.2f G", (double)s->ay);
-    draw_text(UI_EDGE_MARGIN, 132, buf, 1, C_DIM);
-    snprintf(buf, sizeof(buf), "Z %+.2f G", (double)s->az);
-    draw_text(UI_EDGE_MARGIN, 146, buf, 1, C_DIM);
+    snprintf(buf, sizeof(buf), "X 轴 %+.2f", (double)s->ax);
+    draw_text_cn(UI_EDGE_MARGIN, 146, buf, 1, C_DIM);
+    snprintf(buf, sizeof(buf), "Y 轴 %+.2f", (double)s->ay);
+    draw_text_cn(UI_EDGE_MARGIN, 168, buf, 1, C_DIM);
+    snprintf(buf, sizeof(buf), "Z 轴 %+.2f", (double)s->az);
+    draw_text_cn(UI_EDGE_MARGIN, 190, buf, 1, C_DIM);
+
+    fill_rect(0, 212, LCD_W, 1, C_GRID);
 
     /* 状态 */
-    fill_rect(0, 160, LCD_W, 1, C_GRID);
-    draw_text(UI_EDGE_MARGIN, 168, "STABLE", 1, C_DIM);
-    draw_text(84, 168, s->stable ? "YES" : "MOVING", 1, s->stable ? C_OK : C_WARN);
+    draw_text_cn(UI_EDGE_MARGIN, 220, "状态", 1, C_DIM);
+    draw_text_cn(64, 220, s->stable ? "稳定" : "晃动", 1,
+                 s->stable ? C_OK : C_WARN);
 
     /* 息屏倒计时（-1 = 长亮） */
-    fill_rect(0, 186, LCD_W, 1, C_GRID);
     if (secs_to_blank < 0) {
-        snprintf(buf, sizeof(buf), "BLANK: ALWAYS ON");
+        snprintf(buf, sizeof(buf), "息屏 常亮");
     } else {
-        snprintf(buf, sizeof(buf), "BLANK IN %ds", secs_to_blank);
+        snprintf(buf, sizeof(buf), "息屏 %d 秒", secs_to_blank);
     }
-    draw_text(UI_EDGE_MARGIN, 194, buf, 1, C_DIM);
-    draw_text(UI_EDGE_MARGIN, 208, "TOUCH TO WAKE", 1, C_DIM);
+    draw_text_cn(UI_EDGE_MARGIN, 244, buf, 1, C_DIM);
+    draw_text_cn(96, 244, "触摸唤醒", 1, C_DIM);
 
-    /* 底部：象限代号 + 滑动提示（x≥12 避开左下圆弧） */
-    snprintf(buf, sizeof(buf), "Q%d / %d DEG", s->quad, deg);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 14, buf, 1, C_GRID);
-    draw_text(UI_EDGE_MARGIN, LCD_H - 28, "SWIPE LEFT -> SETTINGS", 1, C_GRID);
+    /* 底部：滑动提示 + 象限代号（x≥12 避开左下圆弧） */
+    snprintf(buf, sizeof(buf), "方向 Q%d  %d°", s->quad, deg);
+    draw_text_cn(UI_EDGE_MARGIN, LCD_H - 22, buf, 1, C_GRID);
+    int hint_w = text_width_cn("左滑进入设置", 1);
+    draw_text_cn(LCD_W - hint_w - UI_EDGE_MARGIN, LCD_H - 22,
+                 "左滑进入设置", 1, C_GRID);
 }
 
 /* ---------------- 页面 0：时钟（默认页） ----------------

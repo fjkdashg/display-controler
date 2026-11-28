@@ -45,7 +45,7 @@ static volatile int s_progress = -1;
 static volatile int s_download_bytes = 0;
 static volatile int s_total_bytes = 0;
 static volatile int64_t s_download_start_us = 0;   /* 下载起始时间戳 */
-static char s_status[128] = "idle";
+static char s_status[128] = "待机";
 static char s_latest_tag[32] = "";
 static char s_http_buf[OTA_BUF_SIZE];
 
@@ -414,20 +414,20 @@ static void ota_task(void *arg)
     s_download_bytes = 0;
     s_total_bytes = 0;
 
-    set_status("waiting for Wi-Fi");
+    set_status("等待网络连接…");
     if (!wifi_manager_wait_connected(30000)) {
         ESP_LOGW(TAG, "Wi-Fi not connected, skip OTA check");
         s_state = OTA_STATE_FAILED;
-        set_status("Wi-Fi not connected");
+        set_status("未连接网络");
         goto done;
     }
 
     release_info_t info;
     memset(&info, 0, sizeof(info));
-    set_status("checking GitHub Releases");
+    set_status("正在检查更新…");
     if (!fetch_latest_release(&info)) {
         s_state = OTA_STATE_FAILED;
-        set_status("check failed");
+        set_status("检查失败");
         goto done;
     }
     strncpy(s_latest_tag, info.tag, sizeof(s_latest_tag) - 1);
@@ -441,14 +441,14 @@ static void ota_task(void *arg)
     if (version_compare(remote, now) <= 0) {
         ESP_LOGI(TAG, "firmware is up to date");
         s_state = OTA_STATE_UP_TO_DATE;
-        set_status("up-to-date (%s)", cur);
+        set_status("已是最新(%s)", cur);
         goto done;
     }
 
     s_state = OTA_STATE_DOWNLOADING;
     s_progress = 0;
     s_download_start_us = esp_timer_get_time();
-    set_status("downloading %s", info.tag);
+    set_status("正在下载 %s", info.tag);
 
     /* 下载源回退：github.com 直连在部分地区不可达（TLS 连接超时），退回
      * jsDelivr CDN 的仓库文件。URL 用 tag 对应的 commit SHA（不可变，
@@ -464,10 +464,10 @@ static void ota_task(void *arg)
              commit_sha[0] ? commit_sha : info.tag, info.tag);
 
     const char *urls[2] = { info.url, jsdelivr_url };
-    const char *src_names[2] = { "github", "cdn" };
+    const char *src_names[2] = { "直连", "CDN" };
     esp_err_t err = ESP_FAIL;
     for (int i = 0; i < 2 && err != ESP_OK; i++) {
-        set_status("downloading %s [%s]", info.tag, src_names[i]);
+        set_status("正在下载 %s[%s]", info.tag, src_names[i]);
         ESP_LOGI(TAG, "downloading (%s) %s", src_names[i], urls[i]);
 
         esp_http_client_config_t http_config = {
@@ -492,7 +492,7 @@ static void ota_task(void *arg)
     if (err == ESP_OK) {
         s_progress = 100;
         s_state = OTA_STATE_DOWNLOADED;
-        set_status("downloaded %s", info.tag);
+        set_status("下载完成 %s", info.tag);
         ESP_LOGI(TAG, "OTA download OK: %s", info.tag);
         if (auto_reboot) {
             ESP_LOGI(TAG, "auto rebooting into %s", info.tag);
@@ -504,7 +504,7 @@ static void ota_task(void *arg)
 
     ESP_LOGE(TAG, "OTA failed: %s", esp_err_to_name(err));
     s_state = OTA_STATE_FAILED;
-    set_status("OTA failed: %s", esp_err_to_name(err));
+    set_status("升级失败:%s", esp_err_to_name(err));
 
 done:
     s_busy = false;
@@ -517,10 +517,10 @@ static void ota_query_task(void *arg)
     (void)arg;
 
     s_state = OTA_STATE_QUERYING;
-    set_status("checking GitHub Releases");
+    set_status("正在检查更新…");
     if (!wifi_manager_wait_connected(10000)) {
         s_state = OTA_STATE_FAILED;
-        set_status("Wi-Fi not connected");
+        set_status("未连接网络");
         goto done;
     }
 
@@ -528,7 +528,7 @@ static void ota_query_task(void *arg)
     memset(&info, 0, sizeof(info));
     if (!fetch_latest_release(&info)) {
         s_state = OTA_STATE_FAILED;
-        set_status("check failed");
+        set_status("检查失败");
         goto done;
     }
 
@@ -539,7 +539,7 @@ static void ota_query_task(void *arg)
     ota_version_t now = parse_version(current_version());
     if (version_compare(remote, now) > 0) {
         s_state = OTA_STATE_UPDATE_AVAILABLE;
-        set_status("update available: %s", info.tag);
+        set_status("发现新版本 %s", info.tag);
     } else {
         s_state = OTA_STATE_UP_TO_DATE;
         set_status("up-to-date (%s)", current_version());
