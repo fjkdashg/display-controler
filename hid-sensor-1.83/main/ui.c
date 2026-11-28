@@ -282,17 +282,27 @@ static void draw_update_view(void)
         draw_text(72, 80, "...", 1, C_WARN);
     }
 
+    /* 状态文本：错误态用橙色醒目显示 */
     ota_update_get_status(status, sizeof(status));
-    draw_wrapped(UI_EDGE_MARGIN, 100, status, 36, 14, C_WHITE);
+    draw_wrapped(UI_EDGE_MARGIN, 100, status, 36, 14,
+                 state == OTA_STATE_FAILED ? C_WARN : C_WHITE);
 
     if (state == OTA_STATE_DOWNLOADING) {
         int pct = ota_update_get_progress();
         if (pct < 0) pct = 0;
         draw_progress(BTN_X, 156, BTN_W, 12, pct);
+        /* 下载持续时间：整秒显示，随 10Hz UI 刷新每秒变化一次 */
+        char time_buf[20];
+        snprintf(time_buf, sizeof(time_buf), "TIME %ds",
+                 ota_update_get_elapsed_s());
+        draw_text(BTN_X + BTN_W - text_width(time_buf, 1), 156 - 14, time_buf, 1, C_DIM);
     } else if (state == OTA_STATE_UPDATE_AVAILABLE) {
         draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "UPDATE", C_WARN);
     } else if (state == OTA_STATE_DOWNLOADED) {
         draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "REBOOT", C_OK);
+    } else if (state == OTA_STATE_FAILED) {
+        /* 下载/查询失败：显示 RETRY 按钮重新发起（重新查版本→下载） */
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "RETRY", C_WARN);
     }
 
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
@@ -453,6 +463,10 @@ void ui_on_tap(uint16_t x, uint16_t y)
             } else if (state == OTA_STATE_DOWNLOADED &&
                        hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
                 ota_update_reboot();
+            } else if (state == OTA_STATE_FAILED &&
+                       hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
+                /* 失败后点 RETRY：重新查询并下载 */
+                ota_update_start_manual();
             } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_view = SETTINGS_MENU;
             }

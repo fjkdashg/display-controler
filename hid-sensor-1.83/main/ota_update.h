@@ -39,6 +39,8 @@ void ota_update_reboot(void);
 bool ota_update_is_busy(void);
 ota_state_t ota_update_get_state(void);
 int ota_update_get_progress(void);
+/* 下载已持续秒数（仅 OTA_STATE_DOWNLOADING 时有效，整秒递增；非下载态返回 0） */
+int ota_update_get_elapsed_s(void);
 void ota_update_get_status(char *buf, size_t len);
 void ota_update_get_local_version(char *buf, size_t len);
 bool ota_update_get_latest_version(char *buf, size_t len);

@@ -19,6 +19,7 @@
 #include "esp_crt_bundle.h"
 #include "esp_log.h"
 #include "esp_system.h"
+#include "esp_timer.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -42,6 +43,7 @@ static volatile ota_state_t s_state = OTA_STATE_IDLE;
 static volatile int s_progress = -1;
 static volatile int s_download_bytes = 0;
 static volatile int s_total_bytes = 0;
+static volatile int64_t s_download_start_us = 0;   /* 下载起始时间戳 */
 static char s_status[128] = "idle";
 static char s_latest_tag[32] = "";
 static char s_http_buf[OTA_BUF_SIZE];
@@ -325,6 +327,81 @@ static bool fetch_latest_release(release_info_t *out)
     return true;
 }
 
+/* GET 一个 URL 的文本响应（复用 8KB 全局缓冲，调用处串行使用） */
+static bool http_get_text(const char *url)
+{
+    esp_http_client_config_t config = {
+        .url = url,
+        .event_handler = http_event_handler,
+        .crt_bundle_attach = esp_crt_bundle_attach,
+        .user_agent = OTA_UA,
+        .timeout_ms = 10000,
+    };
+    esp_http_client_handle_t client = esp_http_client_init(&config);
+    if (!client) {
+        return false;
+    }
+    esp_http_client_set_header(client, "Accept", "application/vnd.github+json");
+    esp_err_t err = esp_http_client_open(client, 0);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "GitHub API open failed: %s", esp_err_to_name(err));
+        esp_http_client_cleanup(client);
+        return false;
+    }
+    esp_http_client_fetch_headers(client);
+    int status = esp_http_client_get_status_code(client);
+    if (status != 200) {
+        ESP_LOGE(TAG, "GitHub API HTTP %d (%s)", status, url);
+        esp_http_client_close(client);
+        esp_http_client_cleanup(client);
+        return false;
+    }
+    int read_len = esp_http_client_read_response(client, s_http_buf, sizeof(s_http_buf) - 1);
+    esp_http_client_close(client);
+    esp_http_client_cleanup(client);
+    if (read_len <= 0) {
+        ESP_LOGE(TAG, "GitHub API empty response (%d)", read_len);
+        return false;
+    }
+    s_http_buf[read_len] = '\0';
+    return true;
+}
+
+/* 解析 tag -> commit SHA。轻量 tag 一步可得；附注 tag 需再解一层。
+ * 得到不可变的 commit SHA 后，CDN 回退 URL 用 @<sha>，永不踩 tag 缓存。 */
+static bool fetch_tag_commit_sha(const char *tag, char *sha, size_t sha_len)
+{
+    char url[192];
+    snprintf(url, sizeof(url), "https://api.github.com/repos/%s/%s/git/ref/tags/%s",
+             OTA_GITHUB_OWNER, OTA_GITHUB_REPO, tag);
+    if (!http_get_text(url)) {
+        return false;
+    }
+    const char *obj = strstr(s_http_buf, "\"object\"");
+    if (!obj) {
+        return false;
+    }
+    char type[16];
+    if (!json_get_string(obj, "type", type, sizeof(type)) ||
+        !json_get_string(obj, "sha", sha, sha_len)) {
+        return false;
+    }
+    if (strcmp(type, "tag") == 0) {
+        /* 附注 tag：object.sha 是 tag 对象，再解一层拿 commit SHA */
+        snprintf(url, sizeof(url), "https://api.github.com/repos/%s/%s/git/tags/%s",
+                 OTA_GITHUB_OWNER, OTA_GITHUB_REPO, sha);
+        if (!http_get_text(url)) {
+            return false;
+        }
+        const char *obj2 = strstr(s_http_buf, "\"object\"");
+        if (!obj2 || !json_get_string(obj2, "sha", sha, sha_len)) {
+            return false;
+        }
+    }
+    ESP_LOGI(TAG, "tag %s -> commit %.12s", tag, sha);
+    return true;
+}
+
 /* ---------------- OTA 任务 ---------------- */
 static void ota_task(void *arg)
 {
@@ -369,15 +446,21 @@ static void ota_task(void *arg)
 
     s_state = OTA_STATE_DOWNLOADING;
     s_progress = 0;
+    s_download_start_us = esp_timer_get_time();
     set_status("downloading %s", info.tag);
 
     /* 下载源回退：github.com 直连在部分地区不可达（TLS 连接超时），退回
-     * jsDelivr CDN 的仓库 tag 文件（firmware/hid_sensor_183_v<tag>_ota.bin，
-     * 与 Release 资产内容相同，发版时随源码一起提交到 tag 上）。 */
+     * jsDelivr CDN 的仓库文件。URL 用 tag 对应的 commit SHA（不可变，
+     * 不受 jsDelivr tag 路径 12h 缓存影响）；SHA 解析失败则退回 tag 路径。 */
+    char commit_sha[48] = "";
+    if (!fetch_tag_commit_sha(info.tag, commit_sha, sizeof(commit_sha))) {
+        ESP_LOGW(TAG, "cannot resolve commit sha, cdn url falls back to tag path");
+    }
     char jsdelivr_url[512];
     snprintf(jsdelivr_url, sizeof(jsdelivr_url),
              "https://cdn.jsdelivr.net/gh/%s/%s@%s/firmware/hid_sensor_183_%s_ota.bin",
-             OTA_GITHUB_OWNER, OTA_GITHUB_REPO, info.tag, info.tag);
+             OTA_GITHUB_OWNER, OTA_GITHUB_REPO,
+             commit_sha[0] ? commit_sha : info.tag, info.tag);
 
     const char *urls[2] = { info.url, jsdelivr_url };
     const char *src_names[2] = { "github", "cdn" };
@@ -391,7 +474,8 @@ static void ota_task(void *arg)
             .event_handler = ota_http_event_handler,
             .crt_bundle_attach = esp_crt_bundle_attach,
             .user_agent = OTA_UA,
-            .timeout_ms = 20000,
+            /* 60s：TLS 握手 + 慢速 CDN 在弱网下需要更长容忍 */
+            .timeout_ms = 60000,
         };
         esp_https_ota_config_t ota_config = {
             .http_config = &http_config,
@@ -554,6 +638,18 @@ ota_state_t ota_update_get_state(void)
 int ota_update_get_progress(void)
 {
     return s_progress;
+}
+
+int ota_update_get_elapsed_s(void)
+{
+    if (s_state != OTA_STATE_DOWNLOADING || s_download_start_us == 0) {
+        return 0;
+    }
+    int64_t elapsed_us = esp_timer_get_time() - s_download_start_us;
+    if (elapsed_us < 0) {
+        return 0;
+    }
+    return (int)((elapsed_us + 999999LL) / 1000000LL);
 }
 
 void ota_update_get_status(char *buf, size_t len)
