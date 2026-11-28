@@ -14,14 +14,12 @@
  *   - 环形缓冲用 portMUX 临界区保护（多任务并发写日志安全）。
  */
 #include "cdc_log.h"
-#include "hid_report_variants.h"
 #include "wifi_manager.h"
 #include "ota_update.h"
 #include "ota_cdc.h"
 #include "tinyusb.h"
 #include "tinyusb_cdc_acm.h"
 #include "esp_log.h"
-#include "esp_system.h"
 #include "esp_app_desc.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -127,16 +125,11 @@ static void line_state_cb(int itf, cdcacm_event_t *event)
     }
 }
 
-/* ---------------- CDC 命令 ----------------
- * 单字符（兼容原有诊断命令）：
- *   '0'..'7'  切换 HID 描述符变体并重启
- *   'v'       切换 FEATURE selector 值组合并重启
- *   'u'       立即检查 GitHub Releases 更新
- *   '?'       打印帮助
- *
- * 行命令（以换行结束）：
+/* ---------------- CDC 行命令 ----------------
  *   WIFI <ssid> <password>   保存 Wi-Fi 凭据到 NVS 并连接（密码不回显）
- *   OTA                      立即检查更新
+ *   OTA                      手动检查 GitHub Releases 更新
+ *   FLASH <size>             开始 CDC 串口固件写入
+ *   FLASHABORT               中止 CDC 固件写入
  *   STATUS                   打印 Wi-Fi / OTA 状态
  *   VER                      打印固件版本
  *   HELP                     打印帮助
@@ -146,54 +139,13 @@ static size_t s_line_len = 0;
 
 static void print_help(void)
 {
-    for (int k = 0; k < (int)HID_VARIANT_COUNT; k++) {
-        ESP_LOGI(TAG, "  %d = %-24s %s PID=0x%04X %uB %u sensors",
-                 k, hid_variants[k].name,
-                 hid_variants[k].arch ? "TLC" : "V2 ",
-                 (unsigned)hid_variants[k].pid,
-                 (unsigned)hid_variants[k].desc_len,
-                 (unsigned)hid_variants[k].count);
-    }
-    ESP_LOGI(TAG, "  current = %d (send a digit to switch)", hid_variant_get());
-    ESP_LOGI(TAG, "  value_mode = %d (send 'v' to cycle)", hid_value_mode_get());
     ESP_LOGI(TAG, "  WIFI <ssid> <password>  save Wi-Fi credentials to NVS");
-    ESP_LOGI(TAG, "  OTA / 'u'               check GitHub Releases now");
+    ESP_LOGI(TAG, "  OTA                     check GitHub Releases manually");
+    ESP_LOGI(TAG, "  FLASH <size>            start CDC firmware transfer");
+    ESP_LOGI(TAG, "  FLASHABORT              abort CDC firmware transfer");
     ESP_LOGI(TAG, "  STATUS                  print Wi-Fi/OTA status");
     ESP_LOGI(TAG, "  VER                     print firmware version");
     ESP_LOGI(TAG, "  HELP                    print this list");
-}
-
-static void handle_legacy_char(char c)
-{
-    if (c >= '0' && c <= '9') {
-        int v = c - '0';
-        if (v < (int)HID_VARIANT_COUNT) {
-            ESP_LOGI(TAG, "switching to variant %d [%s], restarting...",
-                     v, hid_variants[v].name);
-            hid_variant_set(v);
-            esp_restart();
-        }
-    } else if (c == 'v') {
-        /* 【2026-11-14 值扫描】循环切换 FEATURE selector 值组合并重启 */
-        static const char *vm_names[8] = {
-            "conn=1 rep=1 pow=1 state=1 (official semantics)",
-            "conn=1 rep=0 pow=0 state=0",
-            "conn=1 rep=1 pow=0 state=0",
-            "conn=1 rep=0 pow=1 state=0",
-            "conn=1 rep=0 pow=0 state=1",
-            "conn=2 rep=1 pow=1 state=1 (PC Attached)",
-            "conn=0 rep=1 pow=1 state=1",
-            "conn=1 rep=2 pow=2 state=2 (out-of-range ctrl)",
-        };
-        int m = (hid_value_mode_get() + 1) & 7;
-        hid_value_mode_set(m);
-        ESP_LOGI(TAG, "value_mode -> %d [%s], restarting...", m, vm_names[m]);
-        esp_restart();
-    } else if (c == 'u' || c == 'U') {
-        ota_update_trigger_check();
-    } else if (c == '?') {
-        print_help();
-    }
 }
 
 static void process_line(const char *line)
@@ -259,15 +211,6 @@ static void rx_append(const uint8_t *buf, size_t n)
     for (size_t i = 0; i < n; i++) {
         char c = (char)buf[i];
 
-        /* legacy 单字符命令只在行首生效：
-         * 否则 "WIFI HelloWorld_2.4G ..." 里的 '2' 会被误判为切换变体
-         * 并 esp_restart()，导致设备收到一半就重启。 */
-        if (s_line_len == 0 &&
-            ((c >= '0' && c <= '9') || c == 'v' || c == 'u' || c == 'U' || c == '?')) {
-            handle_legacy_char(c);
-            continue;
-        }
-
         if (c == '\n' || c == '\r') {
             if (s_line_len > 0) {
                 s_line[s_line_len] = '\0';
@@ -315,9 +258,7 @@ void cdc_log_init(void)
 
     esp_log_set_vprintf(cdc_vprintf);
     ESP_LOGI(TAG, "CDC debug log ready (open the COM port to get history)");
-    ESP_LOGI(TAG, "current variant = %d (power-on default = %u); send '?' for command list",
-             hid_variant_get(), (unsigned)HID_DEFAULT_VARIANT);
-    ESP_LOGI(TAG, "OTA: send 'WIFI <ssid> <password>' once, then 'OTA' to check GitHub Releases");
+    ESP_LOGI(TAG, "Commands: send HELP for the current command list");
 }
 
 /* 注意：tud_mount_cb / tud_umount_cb 由 esp_tinyusb 组件的 tinyusb.c

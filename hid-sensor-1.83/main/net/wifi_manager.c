@@ -265,11 +265,6 @@ bool wifi_manager_save_credentials(const char *ssid, const char *password)
     return true;
 }
 
-bool wifi_manager_has_credentials(void)
-{
-    return s_has_credentials;
-}
-
 bool wifi_manager_is_connected(void)
 {
     if (!s_wifi_events) {

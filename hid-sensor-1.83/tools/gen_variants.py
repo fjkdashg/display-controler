@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-gen_variants.py — 一次烧录、可运行时切换的 HID 传感器描述符变体表
+gen_variants.py — HID 传感器描述符变体表生成器
 
 背景
 ----
-v13（单 Device Orientation / Application(0x0001) + 1 个 Physical）在 Windows
-上 Code 10 已解决；v14（同一 Application 下 5 个 Physical）却 Code 10，
-且「拉完描述符零 GET_REPORT」。为一次烧录跑完对照实验，本脚本生成 8 个
-变体，固件通过 CDC 调试口收到数字 0..7 即切换描述符并 esp_restart() 重新枚举。
+v13/v14 调试期曾用 CDC 数字命令在 8 个描述符变体间切换；重构后交付配置
+固定为 V4，legacy 切换命令已删除，但生成器仍保留 8 份已验证描述符作为
+回溯资料，并保证冷启动默认值（V4 / value_mode=1）稳定。
 
 两种架构
 --------
@@ -28,25 +27,130 @@ TLC 变体由同一份 Waratah 合规字节做可证明的结构变换得到：
 
 输出
 ----
-    main/hid_report_variants.h   类型/声明
-    main/hid_report_variants.c   8 份描述符字节 + 变体表
+    main/usb/hid_report_variants.h   类型/声明
+    main/usb/hid_report_variants.c   8 份描述符字节 + 变体表
 
 用法：python tools/gen_variants.py
 """
 import os
+import re
 import sys
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 REF = os.path.join(PROJ, "..", ".workbuddy", "reference", "hidtools")
+BASE_WARA = os.path.join(REF, "rotation_collection.wara")
+WARATAH_CANDIDATES = (
+    r"D:\GreenPrograms\Waratah-Published\WaratahCmd.exe",
+    r"F:\5_Programs_Green\Waratah-Published\WaratahCmd.exe",
+)
+WARATAH = next((p for p in WARATAH_CANDIDATES if os.path.isfile(p)),
+               WARATAH_CANDIDATES[0])
 sys.path.insert(0, HERE)
 
-import build_descriptor as bd           # noqa: E402
-from hid_descriptor_audit import parse  # noqa: E402
+from hid_descriptor_audit import parse, decode_flags  # noqa: E402
 
-DST_H = os.path.join(PROJ, "main", "hid_report_variants.h")
-DST_C = os.path.join(PROJ, "main", "hid_report_variants.c")
+DST_H = os.path.join(PROJ, "main", "usb", "hid_report_variants.h")
+DST_C = os.path.join(PROJ, "main", "usb", "hid_report_variants.c")
+
+ORDER = ["A", "G", "I", "D", "S"]
+MODIFIERS = """
+        [[applicationCollection.featureReport.variableItem]]
+        usageTransform = ['Sensors', 'Data Field: Simple Orientation Direction', 'Modifier: Change Sensitivity Absolute']
+        logicalValueRange = [0, 0xFFFF]
+
+        [[applicationCollection.featureReport.variableItem]]
+        usageTransform = ['Sensors', 'Data Field: Simple Orientation Direction', 'Modifier: Maximum']
+        logicalValueRange = [-32767, 32767]
+
+        [[applicationCollection.featureReport.variableItem]]
+        usageTransform = ['Sensors', 'Data Field: Simple Orientation Direction', 'Modifier: Minimum']
+        logicalValueRange = [-32767, 32767]
+"""
+SIMPLE_NARY = """        [[applicationCollection.inputReport.logicalCollection]]
+        usage = ['Sensors', 'Data Field: Simple Orientation Direction']
+
+            [[applicationCollection.inputReport.logicalCollection.arrayItem]]
+            usageRange = ['Sensors', 'Simple Orientation Direction: Not Rotated', 'Simple Orientation Direction: Face Down']"""
+SIMPLE_VARIABLE = """        [[applicationCollection.inputReport.variableItem]]
+        usage = ['Sensors', 'Data Field: Simple Orientation Direction']
+        logicalValueRange = [0, 5]"""
+
+
+def split_base():
+    lines = open(BASE_WARA, "r", encoding="utf-8").read().splitlines(keepends=True)
+    marks = [i for i, l in enumerate(lines) if re.match(r"^    # [1-5]\. ", l)]
+    if len(marks) != 5:
+        raise SystemExit("ERROR: expected 5 sensor blocks, got %d" % len(marks))
+    head = "".join(lines[:marks[0] - 1])
+    blocks = []
+    for j, i in enumerate(marks):
+        end = marks[j + 1] - 1 if j + 1 < len(marks) else len(lines)
+        blocks.append("".join(lines[i - 1:end]))
+    return head, dict(zip(ORDER, blocks))
+
+
+def signed(p):
+    return int.from_bytes(p, "little", signed=True)
+
+
+def unsigned(p):
+    return int.from_bytes(p, "little", signed=False)
+
+
+def report_lengths(data):
+    g = dict(UsagePage=0, LogicalMinimum=0, LogicalMaximum=0,
+             ReportSize=0, ReportCount=0, ReportId=0, Unit=0, UnitExponent=0)
+    loc = {}
+    bits = {}
+    depth = 0
+    findings = []
+    for kind, tag, p in parse(data):
+        if kind == "Global":
+            if tag == "ReportId":
+                g[tag] = unsigned(p)
+            elif tag in ("UsagePage", "ReportSize", "ReportCount", "Unit"):
+                g[tag] = unsigned(p)
+            elif tag in ("LogicalMinimum", "LogicalMaximum", "PhysicalMinimum",
+                         "PhysicalMaximum", "UnitExponent"):
+                g[tag] = signed(p)
+        elif kind == "Local":
+            loc[tag] = unsigned(p)
+        elif kind == "Main":
+            if tag == "Collection":
+                depth += 1
+            elif tag == "EndCollection":
+                depth -= 1
+            elif tag in ("Input", "Feature"):
+                key = (g["ReportId"], tag)
+                bits[key] = bits.get(key, 0) + g["ReportSize"] * g["ReportCount"]
+                flags = decode_flags(unsigned(p))
+                if "Array" in flags and not (
+                        "UsageMinimum" in loc and "UsageMaximum" in loc):
+                    findings.append("R%d %s Array item lacks UsageMin/Max" % key)
+                if g["ReportSize"] > 32:
+                    findings.append("R%d %s ReportSize>32" % key)
+                loc = {}
+    if depth != 0:
+        findings.append("unbalanced collections (depth=%d)" % depth)
+    out = {}
+    for (rid, kind), n in bits.items():
+        if n % 8:
+            findings.append("R%d %s not byte aligned (%d bits)" % (rid, kind, n))
+        out.setdefault(rid, {})[kind] = n // 8
+    return out, findings
+
+
+def extract_desc(h_text, array_name):
+    m = re.search(r"(static const uint8_t\s+" + array_name +
+                  r"\[\]\s*=\s*\{.*?\n\};)", h_text, re.S)
+    if not m:
+        raise SystemExit("ERROR: descriptor array not found in Waratah output")
+    block = m.group(1)
+    body = block[block.index("{") + 1: block.rindex("}")]
+    body = re.sub(r"//[^\n]*", "", body)
+    return block, [int(x, 16) for x in re.findall(r"0x([0-9A-Fa-f]{2})\b", body)]
 
 TYPE_USAGE = {
     "A": "HID_SENSOR_ACCEL",
@@ -160,9 +264,9 @@ def compile_spec(spec, cache, head, blocks):
         usage = ['Sensors', 'Property: Report Interval']
         logicalValueRange = [0, 0xFFFFFFF]
 """
-            blk = blk.replace(marker, marker + bd.MODIFIERS, 1)
+            blk = blk.replace(marker, marker + MODIFIERS, 1)
         if s == "Sv":
-            blk = blk.replace(bd.SIMPLE_NARY, bd.SIMPLE_VARIABLE, 1)
+            blk = blk.replace(SIMPLE_NARY, SIMPLE_VARIABLE, 1)
         body.append(blk)
     array_name = "hidReportDescriptorVariant"
     wara = head.replace("hidReportDescriptorRotationCollection", array_name)
@@ -171,18 +275,18 @@ def compile_spec(spec, cache, head, blocks):
     out_base = os.path.join(REF, "var_%s_out" % tag)
     with open(wara_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(wara)
-    cp = subprocess.run([bd.WARATAH, "--source", wara_path,
+    cp = subprocess.run([WARATAH, "--source", wara_path,
                          "--destination", out_base],
                         capture_output=True, text=True)
     if cp.returncode != 0:
         raise SystemExit("WaratahCmd FAILED for %s:\n%s\n%s" %
                          (spec, cp.stdout, cp.stderr))
     h_text = open(out_base + ".h", "r", encoding="utf-8").read()
-    _decl, data = bd.extract_desc(h_text, array_name)
+    _decl, data = extract_desc(h_text, array_name)
     data, n_fixed = add_selector_lmin(data)
     if n_fixed:
         print("  selector LMin fix: +%d LOGICAL_MINIMUM(1) items" % n_fixed)
-    lengths, findings = bd.report_lengths(data)
+    lengths, findings = report_lengths(data)
     if findings:
         raise SystemExit("AUDIT FINDINGS %s:\n  %s" %
                          (spec, "\n  ".join(findings)))
@@ -200,9 +304,9 @@ def c_array(name, data):
 
 
 def main():
-    if not os.path.isfile(bd.WARATAH):
-        raise SystemExit("ERROR: WaratahCmd not found: " + bd.WARATAH)
-    head, blocks = bd.split_base()
+    if not os.path.isfile(WARATAH):
+        raise SystemExit("ERROR: WaratahCmd not found: " + WARATAH)
+    head, blocks = split_base()
     cache = {}
 
     # 先把所有需要编译的 spec 编出来
@@ -220,7 +324,7 @@ def main():
             if n_tlc != len(spec.split(",")):
                 raise SystemExit("ERROR: TLC transform found %d collections, want %d"
                                  % (n_tlc, len(spec.split(","))))
-            lengths, findings = bd.report_lengths(data)
+            lengths, findings = report_lengths(data)
             if findings:
                 raise SystemExit("AUDIT FINDINGS after TLC transform %s:\n  %s" %
                                  (name, "\n  ".join(findings)))
@@ -292,11 +396,8 @@ extern const hid_variant_t hid_variants[HID_VARIANT_COUNT];
 
 /* 当前变体（RTC_NOINIT 保存，esp_restart 后仍有效；断电回到 HID_DEFAULT_VARIANT） */
 int                    hid_variant_get(void);
-void                   hid_variant_set(int v);
-/* 【2026-11-14 值扫描】selector 值组合模式（RTC 保存，重启有效；断电回 0）。
- * CDC 口发 'v' 循环切换， hid_sensor.c 的 s_vmodes[] 定义具体值组合。 */
+/* selector 值组合模式：0..7 由 hid_sensor.c 的 s_vmodes[] 定义，上电固定为交付值 */
 int                    hid_value_mode_get(void);
-void                   hid_value_mode_set(int m);
 const hid_variant_t   *hid_variant_current(void);
 /* 在 tinyusb_driver_install() 之前调用：把 PID / 序列号 / HID 报告长度
  * 打进设备描述符与配置描述符，使每个变体在 Windows 侧是全新 devnode。 */
@@ -351,45 +452,29 @@ extern const char *desc_strings[];
 #define HID_DESC_LEN_LO   (HID_DESC_OFFSET + 7)
 #define HID_DESC_LEN_HI   (HID_DESC_OFFSET + 8)
 
-#define VARIANT_MAGIC  0xA5C30000u   /* 高 16 位；低 16 位 = variant(b0-7) + value_mode(b8-15) */
+#define VARIANT_MAGIC  0xA5C30000u
+#define HID_DEFAULT_VALUE_MODE  1u
 RTC_NOINIT_ATTR static uint32_t s_variant_word;
 
 int hid_variant_get(void)
 {
     if ((s_variant_word & 0xFFFF0000u) != VARIANT_MAGIC) {
-        /* 冷启动 / 断电后 RTC_NOINIT 失效：回到交付配置 */
-        s_variant_word = VARIANT_MAGIC | HID_DEFAULT_VARIANT;
+        s_variant_word = VARIANT_MAGIC
+                       | ((uint32_t)HID_DEFAULT_VALUE_MODE << 8)
+                       | HID_DEFAULT_VARIANT;
         return (int)HID_DEFAULT_VARIANT;
     }
     int v = (int)(s_variant_word & 0xFFu);
     return (v < (int)HID_VARIANT_COUNT) ? v : (int)HID_DEFAULT_VARIANT;
 }
 
-void hid_variant_set(int v)
-{
-    uint32_t word = ((s_variant_word & 0xFFFF0000u) == VARIANT_MAGIC)
-                        ? s_variant_word
-                        : (VARIANT_MAGIC | (uint32_t)HID_DEFAULT_VARIANT);
-    /* 0xFFFFFF00：清 bits0-7(旧变体)，保留 bits8-15(value_mode) */
-    s_variant_word = (word & 0xFFFFFF00u) | (uint32_t)(v & 0xFF);
-}
-
-/* 【2026-11-14 值扫描】value_mode：选择器值组合表索引（RTC 断电失效，重启保持） */
+/* selector 值组合表索引，默认 1；历史 RTC 值仍可读，写入接口已移除 */
 int hid_value_mode_get(void)
 {
     if ((s_variant_word & 0xFFFF0000u) != VARIANT_MAGIC) {
-        return 0;
+        return (int)HID_DEFAULT_VALUE_MODE;
     }
     return (int)((s_variant_word >> 8) & 0xFFu);
-}
-
-void hid_value_mode_set(int m)
-{
-    uint32_t word = ((s_variant_word & 0xFFFF0000u) == VARIANT_MAGIC)
-                        ? s_variant_word
-                        : (VARIANT_MAGIC | (uint32_t)HID_DEFAULT_VARIANT);
-    /* 0xFFFF00FF：清 bits8-15(旧 value_mode)，保留 bits0-7(变体号) */
-    s_variant_word = (word & 0xFFFF00FFu) | ((uint32_t)(m & 0xFF) << 8);
 }
 
 const hid_variant_t *hid_variant_current(void)

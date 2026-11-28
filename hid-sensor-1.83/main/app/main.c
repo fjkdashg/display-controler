@@ -131,12 +131,15 @@ void app_main(void)
             }
         } else if (pressed) {
             last_touch_us = now;
-            /* 设置菜单按住拖动：实时滚动（仅 -1 页菜单视图响应） */
+            /* 设置页全屏触摸：任意位置按住上下滑动均实时滚动（唯一滚动驱动）。
+             * 内容 Y = 基准 Y - scroll，因此 scroll 取手指位移的反号，
+             * 让内容跟随手指：上滑看下方内容，下滑回到上方。 */
             int dy_poll = (int)tp.y - (int)prev_poll_y;
-            if (dy_poll != 0 && ui_page() == -1) {
-                if (ui_scroll_by(dy_poll)) {
+            int scroll_delta = -dy_poll;
+            if (scroll_delta != 0 && ui_page() == -1) {
+                if (ui_scroll_by(scroll_delta)) {
                     force_redraw = true;
-                    drag_scroll += dy_poll;   /* 只统计真实滚动量 */
+                    drag_scroll += scroll_delta;   /* 只统计真实滚动量 */
                 }
             }
             prev_poll_y = tp.y;

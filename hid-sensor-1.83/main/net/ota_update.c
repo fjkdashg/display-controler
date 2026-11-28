@@ -593,7 +593,7 @@ esp_err_t ota_update_init(void)
     /* 【规则】OTA 仅允许用户主动手动触发：开机不自动查询/下载/安装。
      * 可用的手动入口：
      *   - 屏幕 -1 页 UPDATE 菜单（查询 -> UPDATE 按钮 -> REBOOT 按钮）
-     *   - CDC 命令 OTA / 'u'（用户或 PC 端显式发送）
+     *   - CDC 命令 OTA（用户或 PC 端显式发送）
      *   - PC 端「更新固件」（Releases 查询 -> 用户确认 -> CDC 写入） */
     return ESP_OK;
 }

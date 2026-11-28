@@ -19,9 +19,6 @@ bool hid_sensor_mounted(void);
  * 内部自行判断端点是否空闲，不阻塞。 */
 void hid_sensor_pump(const imu_sample_t *sample);
 
-/* 主机通过 Feature Report 设置的采样间隔（毫秒） */
-uint32_t hid_sensor_get_interval_ms(void);
-
 #ifdef __cplusplus
 }
 #endif

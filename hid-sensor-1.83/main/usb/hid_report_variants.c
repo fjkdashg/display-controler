@@ -45,15 +45,6 @@ int hid_variant_get(void)
     return (v < (int)HID_VARIANT_COUNT) ? v : (int)HID_DEFAULT_VARIANT;
 }
 
-void hid_variant_set(int v)
-{
-    uint32_t word = ((s_variant_word & 0xFFFF0000u) == VARIANT_MAGIC)
-                        ? s_variant_word
-                        : (VARIANT_MAGIC | (uint32_t)HID_DEFAULT_VARIANT);
-    /* 0xFFFFFF00：清 bits0-7(旧变体)，保留 bits8-15(value_mode) */
-    s_variant_word = (word & 0xFFFFFF00u) | (uint32_t)(v & 0xFF);
-}
-
 /* 【2026-11-14 值扫描】【2026-11-15 定版】value_mode：选择器值组合表索引。
  * 默认 1（s_vmodes[1]={1,0,0,0}）：Windows hidparse 的 UnsetUsages 清不掉
  * 已按下的 selector 槽，槽位非 0 会让 SetUsages 找不到空槽 → 0xC0110007。
@@ -64,17 +55,6 @@ int hid_value_mode_get(void)
         return (int)HID_DEFAULT_VALUE_MODE;
     }
     return (int)((s_variant_word >> 8) & 0xFFu);
-}
-
-void hid_value_mode_set(int m)
-{
-    uint32_t word = ((s_variant_word & 0xFFFF0000u) == VARIANT_MAGIC)
-                        ? s_variant_word
-                        : (VARIANT_MAGIC
-                           | ((uint32_t)HID_DEFAULT_VALUE_MODE << 8)
-                           | (uint32_t)HID_DEFAULT_VARIANT);
-    /* 0xFFFF00FF：清 bits8-15(旧 value_mode)，保留 bits0-7(变体号) */
-    s_variant_word = (word & 0xFFFF00FFu) | ((uint32_t)(m & 0xFF) << 8);
 }
 
 const hid_variant_t *hid_variant_current(void)

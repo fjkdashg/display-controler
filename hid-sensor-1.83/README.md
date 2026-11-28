@@ -5,8 +5,12 @@
 （`Orientation: Device Orientation` / Usage `0x008A`），Windows 侧**不跑任何程序**。
 
 同时：
-- 板载 1.83" 屏实时显示传感器读数与当前象限；
-- 上电亮屏 → 连续 **30 秒无触摸自动息屏** → 触摸唤醒并重新计时。
+- 板载 1.83" 屏有「时钟页 / 传感器页 / 设置页」三类界面，支持触摸滑动与点按；
+- 息屏超时由「屏幕显示」设置页配置（30/60/120/300/600 秒或常亮），触摸唤醒；
+- 当前源码/本机烧录版本 **v17.6.34**，OTA 仅由用户手动触发。
+
+界面使用自定义点阵字库：ASCII 10×20、中文 20×20、返回符号 `⫷` 30×20；
+`tools/gen_font_cn.py` 生成字库，`tools/ui_preview_audit.py` 输出全部界面预览与审计报告。
 
 ---
 
@@ -46,20 +50,19 @@ Windows 会不会因为插上这块传感器就**自动转屏**，取决于两�
 hid-sensor-1.83/
 ├── CMakeLists.txt              顶层
 ├── sdkconfig.defaults          S3 / 240MHz / Octal PSRAM / 16MB Flash
-├── tools/
-│   └── check_windows_sensor.ps1   Windows 侧验证脚本（认没认到传感器）
+├── tools/                      构建/版本/诊断脚本
 └── main/
-    ├── CMakeLists.txt
-    ├── idf_component.yml        依赖 espressif/esp_tinyusb 3.0.0（本地缓存离线可用）
-    ├── board.h                  全部引脚、地址、行为参数
-    ├── main.c                   主循环：采样 / 上报 / UI / 息屏状态机
-    ├── power_axp2101.c/.h       AXP2101 兜底配置（无应答就跳过）
-    ├── imu_qmi8658.c/.h         QMI8658 裸寄存器 + 象限解算
-    ├── touch_cst816.c/.h        CST816D 裸 I2C 轮询
-    ├── lcd_st7789.c/.h          esp_lcd + 全屏帧缓冲 + LEDC 背光
-    ├── ui.c/.h                  5x7 点阵界面（不依赖 LVGL）
-    ├── usb_descriptors.c        设备/配置/字符串 + 传感器报告描述符（无 tusb_config.h，配置走 Kconfig）
-    └── hid_sensor.c/.h          TinyUSB 安装、input report、Feature Report
+    ├── CMakeLists.txt          源码清单与组件依赖
+    ├── idf_component.yml       依赖 espressif/esp_tinyusb 3.0.0
+    ├── app/                    应用入口与板级常量（main.c / board.h）
+    ├── drivers/                外设驱动（imu / lcd / touch / power / screen_timeout）
+    ├── ui/                     界面：字体原语、时钟页、传感器页、各设置子页
+    │   ├── ui.c/.h             页面状态与导航分发
+    │   ├── ui_font.c/.h        中文点阵字体与绘制原语
+    │   ├── ui_page_*.c         按屏幕拆分的页面绘制
+    │   └── ui_settings_*.c     按屏幕拆分的设置页绘制/点击
+    ├── usb/                    TinyUSB、CDC 日志、HID 报告与变体
+    └── net/                    Wi-Fi、OTA、CDC 固件写入
 ```
 
 引脚与地址（官方 `pin_config.h` + BSP 头文件，2026-11-14 已逐项复核，
@@ -81,10 +84,10 @@ hid-sensor-1.83/
 **必须走官方激活脚本**，自己手设 `IDF_PATH` 会因缺 `ESP_IDF_VERSION` 报 semver 错误。
 
 ```powershell
-& "C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1"
-$proj = "X:\DevProjects\WorkBuddy\display-auto-rotate\hid-sensor-1.83"
+. "C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1"
+$proj = "f:/WorkBuddy_Project/display-auto-rotate/hid-sensor-1.83"
 idf.py -C $proj build
-idf.py -C $proj -p COM5 -b 460800 flash
+idf.py -C $proj -p COM3 -b 460800 flash   # 本机真机端口；按实际替换
 ```
 
 `set-target` 不必单独跑：`sdkconfig.defaults` 里已写 `CONFIG_IDF_TARGET="esp32s3"`。
@@ -109,7 +112,7 @@ idf.py -C $proj -p COM5 -b 460800 flash
 
 TinyUSB 一旦接管 USB PHY，**USB-Serial-JTAG（COM5）就会消失**，`idf.py monitor` 走不通 USB
 （`CONFIG_ESP_CONSOLE_UART_DEFAULT=y` 把 console 放在 UART0）。
-但 v10 起固件是 **CDC-ACM + HID 复合设备**：`main/cdc_log.c` 把 `esp_log` 输出钩到 CDC，
+但 v10 起固件是 **CDC-ACM + HID 复合设备**：`main/usb/cdc_log.c` 把 `esp_log` 输出钩到 CDC，
 8KB RAM 环形缓冲，主机打开串口（DTR 0→1）自动倾倒全部历史日志——**USB 枚举阶段的日志不丢**，
 能看到 Windows 驱动拉取描述符 / GET_REPORT / SET_REPORT 的完整请求序列。
 
@@ -142,7 +145,7 @@ python -m esptool --chip esp32s3 -p COM5 --before no-reset --after watchdog-rese
 
 ---
 
-## 三之二、OTA 动态更新（v17.0.0 新增）
+## 三之二、OTA 动态更新（v17.0.0 新增，v17.5.2 起仅手动触发）
 
 ### 分区表变化
 
@@ -163,45 +166,52 @@ WIFI <ssid> <password>
 `SensorAutoRotate.exe` 托盘菜单的 **WiFi同步** 完成：扫描/选择 SSID、手动输入密码后下发。
 不再提供独立命令行配网脚本。
 
-### 自动检查流程
+### 手动更新流程（v17.5.2 起）
 
-1. 开机后等待 Wi-Fi 连接（最长 60 秒）；
+**固件不再开机自动检查或下载 OTA**（`ota_auto_task` 已删除）。只有用户显式触发才更新：
+
+1. 用户在屏幕「固件更新」页点击「更新」，或在 CDC 口发送 `OTA` / `u`；
 2. GET `https://api.github.com/repos/fjkdashg/display-controler/releases/latest`；
-3. 解析 `tag_name` 与当前应用版本（`esp_app_get_description()->version`）比较；
-4. 若远端更新，查找名为 `hid_sensor_183.bin` 的 release asset；
-5. `esp_https_ota()` 下载并写入备用 app 分区，成功后重启；失败保留旧分区。
+3. 解析 `tag_name` 与当前应用版本比较；发现新版本则查找资产 `hid_sensor_183.bin`；
+4. `esp_https_ota()` 下载并写入备用 app 分区，显示进度；
+5. 下载完成后屏幕出现「重启」按钮，**必须由用户点击**才切换固件；失败保留旧分区。
 
 TLS 使用 mbedTLS certificate bundle 校验 GitHub 证书，未禁用证书验证。
+**AI 助手严禁主动触发 OTA**，只允许 `VER` / `STATUS` 只读查询。
 
 ### CDC 命令
 
 | 命令 | 作用 |
 |---|---|
 | `WIFI <ssid> <password>` | 保存 Wi-Fi 凭据到 NVS 并连接（密码不回显） |
-| `OTA` 或 `u` | 立即检查 GitHub Releases |
+| `OTA` 或 `u` | 用户手动触发完整 OTA 检查/下载/重启 |
 | `STATUS` | 打印 Wi-Fi / OTA 状态 |
 | `VER` | 打印固件版本 |
-| `HELP` 或 `?` | 打印全部命令（含原有 `0..7`、`v`） |
+| `HELP` 或 `?` | 打印全部命令 |
 
-### 屏幕滑动菜单（v17.1.0）
+### 屏幕滑动菜单（当前 v17.6.x）
 
-- 默认首屏编号为 **0**。
-- 在屏幕上**向左滑动**进入 **-1 设置页**；向右滑动返回首屏。
-- -1 设置页一级菜单：
-  - `NETWORK INFO`：显示当前 Wi-Fi 连接状态、SSID 与 IP（不显示密码）。
-  - `UPDATE`：显示本机固件版本与 GitHub Releases 最新固件版本。
-    - 版本不一致时出现 `UPDATE` 按钮，点击后下载固件并显示百分比进度条。
-    - 下载完成后出现 `REBOOT` 按钮，点击后重启进入新固件。
-- 固件开机只查询版本，不再自动下载；CDC 的 `OTA`/`u` 仍保持“检查+下载+自动重启”行为。
+- 页 0 = 时钟页，页 1 = 传感器页；在页 0/1 上**向左滑动**进入 **-1 设置页**，向右滑动返回。
+- 设置页一级菜单：网络信息 / 固件更新 / 屏幕显示 / 系统；全屏任意位置上下滑动滚动菜单，
+  内容跟随手指方向（上滑看下方内容），无可见滚动条。
+- 二级页标题位于顶行（20×20），右上角统一 `⫷` 返回按钮（30×20，右间距 10px）。
+- 网络信息页：SSID 按码点完整折行、无省略号；其他字段标题左对齐、值右对齐另起一行，
+  内容超屏时上下滑动查看。
+- 屏幕显示页：息屏超时 30/60/120/300/600 秒/常亮，点选即生效并保存到 NVS。
+- 系统页：固件版本、重启设备、写入模式。
+- 固件更新页：仅在用户点击后才下载；下载完成后需用户点「重启」。
 - Windows 托盘菜单 `WiFi同步` 会扫描可用 Wi-Fi，选择 SSID 并手动输入密码后写入设备 NVS。
 
 ### 发布新固件
 
-1. 更新顶层 `CMakeLists.txt` 的 `project(... VERSION x.y.z)`；
-2. `idf.py build`；
+1. 版本由顶层 `CMakeLists.txt` + `version_build.txt` 管理；新增功能用
+   `python tools/bump_version.py minor`，主版本递增须人工确认并带 `--major-confirm`；
+2. `idf.py build`（成功后构建序号自动 +1）；
 3. 把 `build/hid_sensor_183.bin` 作为 Release 资产上传，资产名固定为 `hid_sensor_183.bin`；
-4. Release 标签用 `vX.Y.Z`，例如 `v17.0.0`；
-5. 同时上传带版本号的归档与全量烧录包。
+4. Release 标签用 `vX.Y.Z`，例如 `v17.6.34`；
+5. 带版本号的 OTA bin / 全量烧录包放**仓库根 `firmware/`**（jsDelivr 回退依赖该路径）；
+6. 提交与推送必须包含 `.codebuddy/` 项目记忆目录及全部文件；
+7. 发布后不要触发 OTA，升级必须由用户本人操作。
 
 ### 已验证事实
 
@@ -501,14 +511,12 @@ ReportId 1..4，765 B 描述符：
 `Simple Device Orientation Sensor`（`SWD\SENSORSWDEVICEENUMERATOR\SDO#...`，OK）。
 硬件不必、也不应再报 `0x008F`。
 
-### 12.3 变体机制（调试用，不是交付必需）
+### 12.3 变体机制（交付配置已固化）
 
-一次烧录后可通过 **CDC 调试口发一个数字 `'0'..'7'`** 切换描述符并自动
-`esp_restart()` 重枚举，`'?'` 列出全部变体；`tools/sweep_variants.py` 可自动跑完
-8 个并输出 `../.workbuddy/reference/hidtools/variant_sweep_result.json`。
-变体号存 `RTC_NOINIT`，**断电即失效**，所以 `HID_DEFAULT_VARIANT = 4`
-（`main/hid_report_variants.h`，由 `tools/gen_variants.py` 生成）——冷启动直接落 V4，
-不能是调试基线 V0。
+历史调试期的 `'0'..'7'` / `'v'` / `'?'` 单字符 CDC 命令与 `sweep_variants.py`
+已在重构中删除。交付配置固定为 `HID_DEFAULT_VARIANT = 4`
+（`main/usb/hid_report_variants.h`，由 `tools/gen_variants.py` 生成），
+冷启动直接落 V4，避免调试基线 V0 的 Code 10/数据流问题。
 
 每个变体有独立 PID（`0x1010 + 变体号`）与序列号 `183-Vn`，强制 Windows 新建 devnode，
 避免驱动缓存干扰。运行时 `hid_variant_apply_usb()` 会 patch 设备描述符的 PID、
@@ -547,9 +555,8 @@ selector 数组槽位非 0**（旧默认全按下 `{1,1,1,1}`），Windows hidpa
 | 文件 | 作用 |
 |---|---|
 | `tools/gen_variants.py` | 变体生成器（Waratah 编译 + 字节级派生 + 审计） |
-| `tools/sweep_variants.py` | 8 变体自动扫测 |
 | `tools/hid_read_reports.py` | HID 层直读原始 Input report（诊断） |
-| `main/hid_report_variants.{h,c}` | 自动生成的描述符 / 布局 / 默认变体 |
+| `main/usb/hid_report_variants.{h,c}` | 自动生成的描述符 / 布局 / 默认变体 |
 | `../.workbuddy/reference/hidtools/rotation_collection.wara` | 多传感器 TOML 源 |
 | `../firmware/hid_sensor_183_v14_final_default_V4.bin` | v14 存档固件（308976 B） |
 
@@ -575,19 +582,16 @@ Unset 清不掉已按下的槽，Set 的槽位扫描只找**字节值==0 的空�
 
 ### 13.2 修复：value_mode 机制与固化
 
-`main/hid_sensor.c` 的 `s_vmodes[8][4]` 是 8 组 selector 值对照表
-（conn/reporting/power/state），CDC 口发 `'v'` 循环切换、重启生效。
+`main/usb/hid_sensor.c` 的 `s_vmodes[8][4]` 保留 selector 值对照表
+（conn/reporting/power/state），供 RTC 中历史值读取兼容；重构后不再提供
+`'v'` 循环切换命令。
 
 - **交付默认 = 1**（`{1,0,0,0}`，仅 Connection Type=PC Integrated 按下，
   其余槽位 0）：实机验证 trace 全绿 + WinRT 四传感器实时读数。
-- **固化在 `main/hid_report_variants.c` 的 `HID_DEFAULT_VALUE_MODE = 1u`**，
-  注意它必须**三处同步**：
-  1. `hid_variant_get()` 冷启动重建 RTC 字时带上默认 mode；
-  2. `hid_value_mode_set()` 的基值带默认 mode；
-  3. `hid_value_mode_get()` 的 magic 失效兜底返回默认 mode。
-  漏掉任何一处，冷启动默认值就会被 RTC 重建绕过（v15 第一版就栽在这里，
-  表现为 `'?'` 查询 value_mode=0）。
-- 诊断能力保留：CDC `'0'..'7'` 切变体、`'v'` 切 value_mode、`'?'` 查状态。
+- **固化在 `main/usb/hid_report_variants.c` 的 `HID_DEFAULT_VALUE_MODE = 1u`**：
+  `hid_variant_get()` 冷启动重建 RTC 字时带上默认 mode，
+  `hid_value_mode_get()` 在 magic 失效时兜底返回该默认值。
+  历史写入接口 `hid_value_mode_set()` / 变体切换命令已删除。
 
 ### 13.3 v15 实机验证结论
 

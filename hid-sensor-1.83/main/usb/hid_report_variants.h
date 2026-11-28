@@ -44,11 +44,8 @@ extern const hid_variant_t hid_variants[HID_VARIANT_COUNT];
 
 /* 当前变体（RTC_NOINIT 保存，esp_restart 后仍有效；断电回到 HID_DEFAULT_VARIANT） */
 int                    hid_variant_get(void);
-void                   hid_variant_set(int v);
-/* 【2026-11-14 值扫描】selector 值组合模式（RTC 保存，重启有效；断电回 0）。
- * CDC 口发 'v' 循环切换， hid_sensor.c 的 s_vmodes[] 定义具体值组合。 */
+/* selector 值组合模式：0..7 由 hid_sensor.c 的 s_vmodes[] 定义，上电固定为交付值 */
 int                    hid_value_mode_get(void);
-void                   hid_value_mode_set(int m);
 const hid_variant_t   *hid_variant_current(void);
 /* 在 tinyusb_driver_install() 之前调用：把 PID / 序列号 / HID 报告长度
  * 打进设备描述符与配置描述符，使每个变体在 Windows 侧是全新 devnode。 */

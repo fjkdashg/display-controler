@@ -120,14 +120,8 @@ static int index_of(uint8_t report_id)
 /* ---------------- Feature 默认值 ---------------- */
 static uint8_t s_feature[MAX_REPORTS][FEATURE_BUF_LEN];
 
-/* 【2026-11-14 值扫描·第二轮】描述符已改回 Waratah 原始布局
- * （feature rep/pow/state 与 input event 的数组 LMin=0）。
- * CDC 口发 'v' 循环切换 value_mode，重启生效。只覆盖 FEATURE 报告的
- * 4 个 selector 值；input 报告的 state/event 不变（input state=2、
- * event DataUpdated=3 —— LMin=0 下直接映射 0x0801/0x0813）。
- * 实验背景：上一轮 LMin=1 描述符 8 组合全扫——rep/pow 语义 usage 按下
- * 一律 0xC011000F，多个首 usage 按下或 conn=Attached 是 0xC0110007，
- * 全部无数据。本轮验证官方布局+官方值。 */
+/* Feature selector 默认值。当前交付值 = 1（仅 conn 按下），
+ * 可避免 Windows SetUsages 0xC0110007；其余槽位仅保留给 RTC 中历史值读取兼容。 */
 static const uint8_t s_vmodes[8][4] = {
     /* conn, reporting, power, state(feature) */
     { 1, 1, 1, 1 },   /* 0: 官方系（PC Integrated/AllEvents/D0/Ready）——注意：
@@ -262,7 +256,6 @@ bool hid_sensor_init(void)
     ESP_LOGI(TAG, "TinyUSB installed: variant %d [%s] arch=%s, %u sensors, ReportId 1..%u",
              hid_variant_get(), g_v->name, g_v->arch ? "TLC" : "V2",
              (unsigned)g_v->count, (unsigned)g_v->count);
-    ESP_LOGI(TAG, "  Send '0'..'7' on the CDC port to switch variant and reboot");
     for (int i = 0; i < g_v->count; i++) {
         ESP_LOGI(TAG, "  R%d type=%u Feature %uB / Input %uB", i + 1,
                  (unsigned)g_v->types[i], (unsigned)g_v->feature_len[i],
@@ -275,11 +268,6 @@ bool hid_sensor_init(void)
 bool hid_sensor_mounted(void)
 {
     return tud_mounted();
-}
-
-uint32_t hid_sensor_get_interval_ms(void)
-{
-    return s_interval_ms;
 }
 
 /* ---------------- 周期发送 ----------------

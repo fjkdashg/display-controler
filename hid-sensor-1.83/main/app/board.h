@@ -37,14 +37,6 @@
 #define PIN_TP_RST         39
 #define PIN_TP_INT         13
 
-/* 官方示例与 BSP 都未使用 IMU 的 INT1/INT2，本工程亦为轮询读取，以下仅作记录；
- * 若后续要改成中断驱动，请先对照原理图确认这两个引脚。 */
-#define PIN_IMU_INT1       11
-#define PIN_IMU_INT2       21
-
-#define PIN_BTN_BOOT       0
-#define PIN_BTN_PWR        41
-
 /* 面板可视区 240x284。
  * 官方 BSP bsp_display_new() 完全不调用 esp_lcd_panel_set_gap()，
  * 官方 Arduino 01_HelloWorld / 02_Drawing_board / 08_LVGL_QMI8658_ui 的
@@ -67,8 +59,6 @@
 #define ADDR_PCF85063      0x51
 
 /* ---- 行为参数（可调） ---- */
-#define SCREEN_TIMEOUT_MS  30000  /* 上电初始：无触摸 30 秒息屏 */
-#define WAKE_TIMEOUT_MS    600000 /* 触摸唤醒后：无触摸 10 分钟息屏 */
 #define DOUBLE_TAP_MS      400    /* 亮屏时双击窗口：两次 tap 间隔 < 400ms 即息屏 */
 #define UI_REFRESH_MS      100    /* 亮屏时 10Hz 重绘 */
 #define HID_REPORT_MS      100    /* HID input report 10Hz */
@@ -76,9 +66,3 @@
 #define QUAD_OFFSET_DEG    0.0f   /* 安装方向校准：显示器摆正时若屏上不是 Q0，填 90/180/270 */
 #define STABLE_FRAMES      6      /* 连续 N 帧同象限才切换 */
 #define EMA_ALPHA          0.12f  /* 加速度一阶低通 */
-
-/* QMI8658 在 CTRL2=0x23（±8g / 1kHz）下为 4096 LSB/g
- * （官方 SensorLib: accelScales = 8.0 / 32768.0 g per LSB）。
- * HID 侧按 ±8g 对应满量程 32767 折算，故 1g → 4095 counts（与 IMU 的 4096
- * 相差 1 count，可忽略；usb_descriptors.c 里 Logical Min/Max 写法仍待修正）。 */
-#define ACC_COUNTS_PER_G   4095.0f

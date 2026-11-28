@@ -28,11 +28,10 @@
  *
  * 描述符字节由 tools/gen_variants.py 生成（WaratahCmd 1.9.0 / HUT 1.7.0，
  * 逐变体 0 findings；TLC 变体由同一份合规字节做结构变换而来）。
- * 请勿手工编辑 main/hid_report_variants.* 。
+ * 请勿手工编辑 main/usb/hid_report_variants.* 。
  *
- * 切换方法：打开 CDC 调试口（COMx），发送单个数字 '0'..'7'，
- * 固件写入 RTC_NOINIT 后 esp_restart()，Windows 看到新 PID 会重新枚举，
- * 每个变体都是全新 devnode，不会被旧的驱动缓存污染。
+ * 交付配置固定为 V4（HID_DEFAULT_VARIANT=4）；历史调试期的 CDC 数字切换命令
+ * 已删除，冷启动直接落 V4，避免旧驱动缓存污染。
  *
  * 【esp_tinyusb 3.0.0 适配】组件的 descriptors_control.c 已强定义
  * tud_descriptor_device_cb / _configuration_cb / _string_cb，本文件不能再定义。

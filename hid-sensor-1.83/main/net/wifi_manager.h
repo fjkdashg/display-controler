@@ -14,7 +14,6 @@
 
 esp_err_t wifi_manager_init(void);
 bool wifi_manager_save_credentials(const char *ssid, const char *password);
-bool wifi_manager_has_credentials(void);
 bool wifi_manager_is_connected(void);
 bool wifi_manager_wait_connected(uint32_t timeout_ms);
 void wifi_manager_get_status(char *buf, size_t len);

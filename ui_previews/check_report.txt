@@ -1,0 +1,13 @@
+clock_synced | 通过 | 七段数码管时钟 | 绘制文本块=0 | 滚动隐藏=0
+clock_unsynced | 通过 | 七段数码管时钟 | 绘制文本块=0 | 滚动隐藏=0
+sensor_worst | 通过 | 传感器页最坏值 180°/600秒/-180.0/±9.99 | 绘制文本块=20 | 滚动隐藏=0
+menu_top | 通过 | 设置菜单滚动到顶部 | 绘制文本块=5 | 滚动隐藏=1
+menu_bottom | 通过 | 设置菜单滚动到底部 | 绘制文本块=5 | 滚动隐藏=1
+network_top | 通过 | 网络信息滚动到顶部 | 绘制文本块=10 | 滚动隐藏=7
+network_bottom | 通过 | 网络信息滚动到底部 | 绘制文本块=10 | 滚动隐藏=7
+display | 通过 | 屏幕显示 600秒选中 | 绘制文本块=15 | 滚动隐藏=0
+update_downloading | 通过 | 固件更新状态 DOWNLOADING | 绘制文本块=10 | 滚动隐藏=0
+update_available | 通过 | 固件更新状态 UPDATE_AVAILABLE | 绘制文本块=8 | 滚动隐藏=0
+update_downloaded | 通过 | 固件更新状态 DOWNLOADED | 绘制文本块=8 | 滚动隐藏=0
+update_failed | 通过 | 固件更新状态 FAILED | 绘制文本块=9 | 滚动隐藏=0
+system | 通过 | 系统页 | 绘制文本块=6 | 滚动隐藏=0
