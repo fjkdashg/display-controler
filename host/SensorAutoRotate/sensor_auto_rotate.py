@@ -63,14 +63,39 @@ CONF_DIR = os.path.join(os.environ.get("LOCALAPPDATA", "."), "SensorAutoRotate")
 CONF_FILE = os.path.join(CONF_DIR, "config.json")
 
 # ---------------------------------------------------------------------------
-# 日志
+# 日志：按"日"分文件（log-YYYYMMDD.txt），自动清理 2 天前的日志
 # ---------------------------------------------------------------------------
+LOG_KEEP_DAYS = 2          # 保留最近 2 天（今天 + 昨天）
+_last_cleanup_day = None
+
 def log_path():
+    """当前日志文件路径：log-YYYYMMDD.txt（按日分文件）"""
     os.makedirs(CONF_DIR, exist_ok=True)
-    return os.path.join(CONF_DIR, "log.txt")
+    return os.path.join(CONF_DIR, "log-%s.txt" % time.strftime("%Y%m%d"))
+
+def cleanup_old_logs():
+    """删除 2 天前的日志文件（保留今天与昨天）及旧版单文件 log.txt"""
+    keep = set()
+    now = time.time()
+    for d in range(LOG_KEEP_DAYS):
+        keep.add("log-%s.txt" % time.strftime("%Y%m%d", time.localtime(now - 86400 * d)))
+    try:
+        for name in os.listdir(CONF_DIR):
+            if name == "log.txt":
+                os.remove(os.path.join(CONF_DIR, name))   # 旧版单文件，迁移后移除
+                continue
+            if name.startswith("log-") and name.endswith(".txt") and name not in keep:
+                os.remove(os.path.join(CONF_DIR, name))
+    except OSError:
+        pass
 
 def log(msg):
+    global _last_cleanup_day
     try:
+        today = time.strftime("%Y%m%d")
+        if _last_cleanup_day != today:
+            cleanup_old_logs()
+            _last_cleanup_day = today
         p = log_path()
         if os.path.exists(p) and os.path.getsize(p) > 512 * 1024:
             os.remove(p)

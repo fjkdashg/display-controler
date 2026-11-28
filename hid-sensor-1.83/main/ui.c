@@ -533,11 +533,56 @@ static void draw_page0(const imu_sample_t *s, bool hid_mounted, int secs_to_blan
 }
 
 /* ---------------- 页面 0：时钟（默认页） ----------------
- * 时 显示在上行左对齐，分 显示在下行右对齐，尽量铺满屏幕。
- * 字形 5×7 点阵，两字符宽度 = 11×scale：
- *   时 scale=19 → 209×133，位于 (12,12)；
- *   分 scale=18 → 198×126，右对齐位于 (30,146)。
+ * 数值用 7 段数码管字形自绘（DS-DIGIT 风格）：
+ *   时：上行左对齐 x=12，右边距 ≥25% 屏宽，高 124；
+ *   分：下行左边距 =30% 屏宽（x=72），右对齐至 228，高 124；
+ *   两行行间距 12px（>10）。
  * 时间由 SNTP 同步（wifi_manager），未同步前显示 "--"。 */
+
+/* 位序：bit0=a(顶) 1=b(右上) 2=c(右下) 3=d(底) 4=e(左下) 5=f(左上) 6=g(中) */
+static void draw_7seg_digit(int x, int y, int h, char c, uint16_t color)
+{
+    int t = h / 7;
+    if (t < 2) t = 2;
+    int w = h * 55 / 100;       /* 数码管数字比点阵窄（DS-DIGIT 比例） */
+    int half = h / 2;
+    int v_len = half - t;
+    int gy = y + half - t / 2;
+    int by = y + h - t;
+
+    int bits;
+    switch (c) {
+        case '0': bits = 63;  break;   /* a b c d e f     */
+        case '1': bits = 6;   break;   /*     b c         */
+        case '2': bits = 91;  break;   /* a b   d e   g   */
+        case '3': bits = 79;  break;   /* a b c d   g     */
+        case '4': bits = 102; break;   /*   b c   f g     */
+        case '5': bits = 109; break;   /* a   c d f g     */
+        case '6': bits = 125; break;   /* a   c d e f g   */
+        case '7': bits = 7;   break;   /* a b c           */
+        case '8': bits = 127; break;   /* 全段            */
+        case '9': bits = 111; break;   /* a b c d f g     */
+        case '-': bits = 64;  break;   /*     g           */
+        default:  bits = 0;   break;
+    }
+
+    if (bits & 1)  fill_rect(x, y, w, t, color);                     /* a */
+    if (bits & 2)  fill_rect(x + w - t, y + t, t, v_len, color);     /* b */
+    if (bits & 4)  fill_rect(x + w - t, y + half, t, v_len, color);  /* c */
+    if (bits & 8)  fill_rect(x, by, w, t, color);                    /* d */
+    if (bits & 16) fill_rect(x, y + half, t, v_len, color);          /* e */
+    if (bits & 32) fill_rect(x, y + t, t, v_len, color);             /* f */
+    if (bits & 64) fill_rect(x, gy, w, t, color);                    /* g */
+}
+
+static void draw_7seg_pair(const char *s, int x, int y, int h, uint16_t color)
+{
+    int w = h * 55 / 100;
+    int gap = h * 15 / 100;
+    draw_7seg_digit(x, y, h, s[0], color);
+    draw_7seg_digit(x + w + gap, y, h, s[1], color);
+}
+
 static void draw_clock_page(void)
 {
     uint16_t *fb = lcd_fb();
@@ -558,9 +603,10 @@ static void draw_clock_page(void)
         snprintf(mm, sizeof(mm), "--");
     }
 
-    draw_text(UI_EDGE_MARGIN, 12, hh, 19, C_CLOCK_FG);
-    int mm_w = text_width(mm, 18);
-    draw_text(LCD_W - UI_EDGE_MARGIN - mm_w, 146, mm, 18, C_CLOCK_FG);
+    /* 时：上行左对齐，右边距 ≥25% 屏宽（60px） */
+    draw_7seg_pair(hh, UI_EDGE_MARGIN, 12, 124, C_CLOCK_FG);
+    /* 分：下行左边距 =30% 屏宽（x=72），右对齐至 228；行间距 12px */
+    draw_7seg_pair(mm, LCD_W * 30 / 100, LCD_H - 12 - 124, 124, C_CLOCK_FG);
 }
 
 /* ---------------- 对外绘制/事件 ---------------- */

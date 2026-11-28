@@ -12,6 +12,7 @@ idf_component_register(
         "cdc_log.c"
         "wifi_manager.c"
         "ota_update.c"
+        "screen_timeout.c"
     INCLUDE_DIRS "."
     REQUIRES
         esp_tinyusb

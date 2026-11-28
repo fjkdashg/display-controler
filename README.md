@@ -84,6 +84,17 @@ idf.py -C "hid-sensor-1.83" build
 ```
 
 固件版本由 `hid-sensor-1.83/CMakeLists.txt` 的 `project(... VERSION x.y.z)` 定义。
+
+### 版本号管理规则（主版本号.次版本号.构建序号）
+
+| 字段 | 递增条件 | 方式 |
+|------|----------|------|
+| 构建序号 | 每次成功构建自动 +1 | 自动：CMake 配置时读 `version_build.txt` 编入固件，链接成功后 `tools/bump_build.py` 把计数 +1 |
+| 次版本号 | 新增功能时 +1，构建序号归 0 | `python tools/bump_version.py minor` |
+| 主版本号 | 整体方案重大变动，**须人工确认** | `python tools/bump_version.py major --major-confirm`（缺省拒绝执行） |
+
+发新 Release 时用当前版本号打 tag（如 `v17.2.3`），OTA 按 tag 判断是否更新。
+
 发布新版本时：
 
 1. 更新版本号并编译；

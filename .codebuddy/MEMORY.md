@@ -88,3 +88,46 @@
   firmware/v17.1.4 资产、tools/（cdc_send.py、read_cdc_log.py、switch_variant.py、
   watch_rotation.ps1）为准。
 - 清理后已验证：idf.py build 与 PyInstaller 构建均通过，当前代码无对归档内容的引用。
+
+## v17.1.5 时钟默认页（2026-11-28）
+
+- 页面 0 = 时钟页（默认）：时上行左对齐（scale19 @(12,12)）、分下行右对齐
+  （scale18 右对齐 @(30,146)），底 #392f41(0x3968) 字 #f0f0f4(0xF79E)，
+  圆角安全边距保留；SNTP 对时（ntp.aliyun.com + pool.ntp.org，TZ=CST-8，
+  GOT_IP 时 esp_netif_sntp_start()），未同步显示 "--"。
+- 原传感器页变页 1；左滑链 0→1→-1，右滑反向；设置页提示改 "SWIPE RIGHT -> SENSOR"。
+- CONFIG_LWIP_SNTP_MAX_SERVERS 1→2（sdkconfig+defaults）。
+- 坑：newlib sys/types.h 有 "#define quad quad_t"，time.h 引入后污染 imu_sample_t.quad
+  → ui.c 需 #undef quad（加 time.h 的文件若用到 quad 成员都要注意）。
+
+## v17.1.6 屏幕显示设置页（2026-11-28）
+
+- 设置菜单三按钮：NETWORK INFO(64) / UPDATE(110) / DISPLAY(156) / BACK(232)。
+- DISPLAY 子页：息屏超时 30/60/120/300/600s / ALWAYS(0=长亮)，整行点选即生效，
+  NVS 命名空间 "ui" 键 "blank_s"；新模块 screen_timeout.c/h（get/set/init/get_us，
+  长亮 get_us 返回 INT64_MAX）。
+- main.c：移除写死 SCREEN_TIMEOUT_MS/WAKE_TIMEOUT_MS 策略，唤醒后同样遵循设置；
+  长亮时页 1 倒计时区显示 "BLANK: ALWAYS ON"（ui_draw secs_to_blank=-1 表示长亮）。
+
+## 版本号管理机制（2026-11-28，本项目已落地，规则全局适用）
+
+- 规则（全局，适用于本项目及未来所有项目）：格式 **主.次.构建**。
+  构建序号每次成功构建自动 +1；新增功能 → 次版本号 +1 且构建序号归 0；
+  主版本号永不自动递增，整体方案重大变动须用户明确确认后手动递增。
+- 本项目实现：`hid-sensor-1.83/version_build.txt` 计数 + CMakeLists 配置期读入
+  `project(... VERSION 17.1.${VERSION_BUILD_STR})` + `CMAKE_CONFIGURE_DEPENDS` 触发重配置
+  + POST_BUILD `tools/bump_build.py` 计数+1；`tools/bump_version.py minor|major --major-confirm`
+  管 feature/major（major 无 --major-confirm 直接拒绝，exit 2）。
+- 已实测：build1=17.1.7→counter8，build2=17.1.8→counter9；minor→17.2.0/0；major 拒绝。
+- 当前基线：VERSION 17.1、counter=9（下次构建 17.1.9）。Release tag 用当前版本号（vX.Y.Z）。
+
+## v17.2.x：SYSTEM 页 + 菜单滚动（2026-11-28，版本规则首次应用）
+
+- 版本规则生效：新增功能 minor++ → 17.2.0（SYSTEM 页）/构建 17.2.1（菜单滚动修复）。
+- SYSTEM 子页：显示固件版本 + REBOOT 按钮（esp_restart 立即重启）。
+- 菜单滚动：设置菜单为可滚动列表（BTN_H 恢复 34、间距 46，视口 64..224），
+  按住拖动实时滚动（main.c 轮询调 ui_scroll_by，仅 -1 页菜单视图响应），
+  右侧滚动条，视口外项不画/不可点，拖动>30px 抑制点按，BACK 固定底部。
+- latest Release = v17.2.1（设备 17.1.2 可 OTA 直达）。
+- 待办：设备 OTA 报 ESP_FAIL 的根因仍未定位（需复现时抓 CDC 日志；
+  17.1.2 的回退 URL 是 tag 路径，可能受 jsDelivr tag 缓存影响）。
