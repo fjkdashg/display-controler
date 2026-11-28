@@ -1,0 +1,284 @@
+/*
+ * wifi_manager.c — Wi-Fi STA 连接与凭据持久化
+ *
+ * 设计要点：
+ *   1. 凭据只通过 CDC 口一次性下发（WIFI <ssid> <password>），保存在 NVS；
+ *   2. 源码/公开 Release 固件均不包含 Wi-Fi 密码；
+ *   3. 开机自动连接，断开后由后台任务重试；
+ *   4. OTA 模块通过 wifi_manager_wait_connected() 等待网络就绪。
+ */
+#include "wifi_manager.h"
+
+#include "esp_wifi.h"
+#include "esp_event.h"
+#include "esp_netif.h"
+#include "nvs_flash.h"
+#include "esp_log.h"
+#include "esp_system.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/event_groups.h"
+#include "freertos/task.h"
+
+#include <stdio.h>
+#include <string.h>
+
+#define WIFI_CONNECTED_BIT BIT0
+#define WIFI_RETRY_BIT     BIT1
+
+#define NVS_NAMESPACE "sensorota"
+#define NVS_KEY_SSID  "ssid"
+#define NVS_KEY_PASS  "pass"
+
+static const char *TAG = "wifi";
+
+static EventGroupHandle_t s_wifi_events;
+static esp_netif_t *s_sta_netif;
+static bool s_has_credentials = false;
+static bool s_started = false;
+static char s_ssid[33];
+static char s_password[65];
+
+/* ---------------- NVS ---------------- */
+static esp_err_t nvs_init(void)
+{
+    esp_err_t err = nvs_flash_init();
+    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_LOGW(TAG, "NVS needs erase, erasing...");
+        err = nvs_flash_erase();
+        if (err != ESP_OK) {
+            return err;
+        }
+        err = nvs_flash_init();
+    }
+    return err;
+}
+
+static void load_credentials(void)
+{
+    nvs_handle_t h;
+    esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READONLY, &h);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "no saved Wi-Fi credentials (send 'WIFI <ssid> <password>' over CDC)");
+        return;
+    }
+
+    size_t ssid_len = sizeof(s_ssid);
+    size_t pass_len = sizeof(s_password);
+    esp_err_t e1 = nvs_get_str(h, NVS_KEY_SSID, s_ssid, &ssid_len);
+    esp_err_t e2 = nvs_get_str(h, NVS_KEY_PASS, s_password, &pass_len);
+    nvs_close(h);
+
+    if (e1 == ESP_OK && e2 == ESP_OK && s_ssid[0] != '\0') {
+        s_has_credentials = true;
+        ESP_LOGI(TAG, "loaded Wi-Fi credentials for SSID '%s'", s_ssid);
+    } else {
+        ESP_LOGW(TAG, "saved Wi-Fi credentials incomplete");
+    }
+}
+
+/* ---------------- Wi-Fi 事件 ---------------- */
+static void wifi_event_handler(void *arg, esp_event_base_t base,
+                               int32_t id, void *event_data)
+{
+    (void)arg;
+
+    if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
+        if (s_has_credentials) {
+            esp_wifi_connect();
+        }
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        wifi_event_sta_disconnected_t *dis = (wifi_event_sta_disconnected_t *)event_data;
+        xEventGroupClearBits(s_wifi_events, WIFI_CONNECTED_BIT);
+        xEventGroupSetBits(s_wifi_events, WIFI_RETRY_BIT);
+        ESP_LOGW(TAG, "disconnected (reason=%d), will retry", dis ? dis->reason : -1);
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+        xEventGroupClearBits(s_wifi_events, WIFI_RETRY_BIT);
+        xEventGroupSetBits(s_wifi_events, WIFI_CONNECTED_BIT);
+        ESP_LOGI(TAG, "got IP: " IPSTR, IP2STR(&event->ip_info.ip));
+    }
+}
+
+static void wifi_retry_task(void *arg)
+{
+    (void)arg;
+
+    while (1) {
+        EventBits_t bits = xEventGroupWaitBits(s_wifi_events, WIFI_RETRY_BIT,
+                                               pdFALSE, pdTRUE,
+                                               pdMS_TO_TICKS(5000));
+        if ((bits & WIFI_RETRY_BIT) && s_has_credentials &&
+            !(bits & WIFI_CONNECTED_BIT)) {
+            vTaskDelay(pdMS_TO_TICKS(1000));
+            xEventGroupClearBits(s_wifi_events, WIFI_RETRY_BIT);
+            esp_err_t err = esp_wifi_connect();
+            if (err != ESP_OK && err != ESP_ERR_WIFI_CONN) {
+                ESP_LOGW(TAG, "reconnect failed: %s", esp_err_to_name(err));
+            }
+        }
+    }
+}
+
+/* ---------------- 公共接口 ---------------- */
+esp_err_t wifi_manager_init(void)
+{
+    esp_err_t err = nvs_init();
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "nvs init failed: %s", esp_err_to_name(err));
+        return err;
+    }
+
+    load_credentials();
+
+    s_wifi_events = xEventGroupCreate();
+    if (!s_wifi_events) {
+        return ESP_ERR_NO_MEM;
+    }
+
+    err = esp_netif_init();
+    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
+        return err;
+    }
+
+    err = esp_event_loop_create_default();
+    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
+        return err;
+    }
+
+    s_sta_netif = esp_netif_create_default_wifi_sta();
+
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    err = esp_wifi_init(&cfg);
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
+                                        &wifi_event_handler, NULL, NULL);
+    esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
+                                        &wifi_event_handler, NULL, NULL);
+
+    err = esp_wifi_set_storage(WIFI_STORAGE_RAM);
+    if (err != ESP_OK) {
+        return err;
+    }
+    err = esp_wifi_set_mode(WIFI_MODE_STA);
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    if (s_has_credentials) {
+        wifi_config_t wc;
+        memset(&wc, 0, sizeof(wc));
+        strncpy((char *)wc.sta.ssid, s_ssid, sizeof(wc.sta.ssid) - 1);
+        strncpy((char *)wc.sta.password, s_password, sizeof(wc.sta.password) - 1);
+        wc.sta.threshold.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+        err = esp_wifi_set_config(WIFI_IF_STA, &wc);
+        if (err != ESP_OK) {
+            ESP_LOGE(TAG, "set wifi config failed: %s", esp_err_to_name(err));
+            return err;
+        }
+    }
+
+    err = esp_wifi_start();
+    if (err != ESP_OK) {
+        return err;
+    }
+    s_started = true;
+
+    if (s_has_credentials) {
+        esp_wifi_connect();
+    }
+
+    xTaskCreate(wifi_retry_task, "wifi_retry", 3072, NULL, 3, NULL);
+    ESP_LOGI(TAG, "Wi-Fi manager ready (credentials=%s)", s_has_credentials ? "yes" : "no");
+    return ESP_OK;
+}
+
+bool wifi_manager_save_credentials(const char *ssid, const char *password)
+{
+    if (!ssid || !password || ssid[0] == '\0' || password[0] == '\0') {
+        return false;
+    }
+
+    nvs_handle_t h;
+    esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &h);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "nvs_open failed: %s", esp_err_to_name(err));
+        return false;
+    }
+    err = nvs_set_str(h, NVS_KEY_SSID, ssid);
+    if (err == ESP_OK) {
+        err = nvs_set_str(h, NVS_KEY_PASS, password);
+    }
+    if (err == ESP_OK) {
+        err = nvs_commit(h);
+    }
+    nvs_close(h);
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "save credentials failed: %s", esp_err_to_name(err));
+        return false;
+    }
+
+    strncpy(s_ssid, ssid, sizeof(s_ssid) - 1);
+    s_ssid[sizeof(s_ssid) - 1] = '\0';
+    strncpy(s_password, password, sizeof(s_password) - 1);
+    s_password[sizeof(s_password) - 1] = '\0';
+    s_has_credentials = true;
+
+    wifi_config_t wc;
+    memset(&wc, 0, sizeof(wc));
+    strncpy((char *)wc.sta.ssid, s_ssid, sizeof(wc.sta.ssid) - 1);
+    strncpy((char *)wc.sta.password, s_password, sizeof(wc.sta.password) - 1);
+    wc.sta.threshold.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+    esp_wifi_set_config(WIFI_IF_STA, &wc);
+
+    if (!s_started) {
+        esp_wifi_start();
+        s_started = true;
+    }
+    xEventGroupClearBits(s_wifi_events, WIFI_RETRY_BIT);
+    esp_wifi_connect();
+
+    ESP_LOGI(TAG, "Wi-Fi credentials saved for SSID '%s' (password hidden)", s_ssid);
+    return true;
+}
+
+bool wifi_manager_has_credentials(void)
+{
+    return s_has_credentials;
+}
+
+bool wifi_manager_is_connected(void)
+{
+    if (!s_wifi_events) {
+        return false;
+    }
+    return (xEventGroupGetBits(s_wifi_events) & WIFI_CONNECTED_BIT) != 0;
+}
+
+bool wifi_manager_wait_connected(uint32_t timeout_ms)
+{
+    if (!s_wifi_events) {
+        return false;
+    }
+    EventBits_t bits = xEventGroupWaitBits(s_wifi_events, WIFI_CONNECTED_BIT,
+                                           pdFALSE, pdTRUE,
+                                           pdMS_TO_TICKS(timeout_ms));
+    return (bits & WIFI_CONNECTED_BIT) != 0;
+}
+
+void wifi_manager_get_status(char *buf, size_t len)
+{
+    esp_netif_ip_info_t ip_info;
+    memset(&ip_info, 0, sizeof(ip_info));
+    if (s_sta_netif) {
+        esp_netif_get_ip_info(s_sta_netif, &ip_info);
+    }
+    snprintf(buf, len, "wifi=%s ssid='%s' ip=" IPSTR,
+             wifi_manager_is_connected() ? "connected" : "disconnected",
+             s_has_credentials ? s_ssid : "(none)",
+             IP2STR(&ip_info.ip));
+}

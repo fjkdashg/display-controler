@@ -1,0 +1,1954 @@
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Guid="{9e814aad-3204-11d2-9a82-006008a86939}" />
+		<EventID>0</EventID>
+		<Version>2</Version>
+		<Level>0</Level>
+		<Task>0</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.916041700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="14572" ThreadID="8092" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="BufferSize">    8192</Data>
+		<Data Name="Version">83951626</Data>
+		<Data Name="ProviderVersion">   26300</Data>
+		<Data Name="NumberOfProcessors">      14</Data>
+		<Data Name="EndTime">134391494453016916</Data>
+		<Data Name="TimerResolution">  156250</Data>
+		<Data Name="MaxFileSize">       0</Data>
+		<Data Name="LogFileMode">0x0</Data>
+		<Data Name="BuffersWritten">       8</Data>
+		<Data Name="StartBuffers">       1</Data>
+		<Data Name="PointerSize">       8</Data>
+		<Data Name="EventsLost">       0</Data>
+		<Data Name="CPUSpeed">    4186</Data>
+		<Data Name="LoggerName">0xA</Data>
+		<Data Name="LogFileName">0x7</Data>
+		<Data Name="BootTime">134382559765000000</Data>
+		<Data Name="PerfFreq">10000000</Data>
+		<Data Name="StartTime">134391494079160417</Data>
+		<Data Name="ReservedFlags">0x1</Data>
+		<Data Name="BuffersLost">       0</Data>
+		<Data Name="SessionNameString">vprobe</Data>
+		<Data Name="LogFileNameString">F:\WorkBuddy_Project\display-auto-rotate\tools\vm_m2_010327.etl</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Opcode>Header</Opcode>
+		<Provider>MSNT_SystemTrace</Provider>
+		<EventName xmlns="http://schemas.microsoft.com/win/2004/08/events/trace">EventTrace</EventName>
+	</RenderingInfo>
+	<ExtendedTracingInfo xmlns="http://schemas.microsoft.com/win/2004/08/events/trace">
+		<EventGuid>{68fdd900-4a3e-11d1-84f4-0000f80464e3}</EventGuid>
+	</ExtendedTracingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Guid="{9e814aad-3204-11d2-9a82-006008a86939}" />
+		<EventID>0</EventID>
+		<Version>2</Version>
+		<Level>0</Level>
+		<Task>0</Task>
+		<Opcode>80</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.916041700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="14572" ThreadID="8092" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<ProcessingErrorData>
+		<ErrorCode>15005</ErrorCode>
+		<DataItemName />
+		<EventPayload>000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</EventPayload>
+	</ProcessingErrorData>
+	<RenderingInfo Culture="zh-CN">
+		<Opcode>PartitionInfoExtensionV2</Opcode>
+		<Provider>MSNT_SystemTrace</Provider>
+		<EventName xmlns="http://schemas.microsoft.com/win/2004/08/events/trace">EventTrace</EventName>
+	</RenderingInfo>
+	<ExtendedTracingInfo xmlns="http://schemas.microsoft.com/win/2004/08/events/trace">
+		<EventGuid>{68fdd900-4a3e-11d1-84f4-0000f80464e3}</EventGuid>
+	</ExtendedTracingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919733400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) &#31867;&#22411;=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919736000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   15052</Data>
+		<Data Name="ReportIntervalMs">     125</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">false</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(15052) ReportIntervalMs=(125) ReportLatency=(0) IsStreaming=(false) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919736600+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="ReportIntervalMs">      40</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(6436) ReportIntervalMs=(40) ReportLatency=(0) IsStreaming=(true) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919737800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF950103B8</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DCE58</Data>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF950103B8) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DCE58) &#31867;&#22411;=({09485f5a-759e-42c2-bd4b-a349b75c8643}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919739200+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FC328</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DB018</Data>
+		<Data Name="Type">{b84919fb-ea85-4976-8444-6f6f5c6d31db}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{4e0683df-4b10-46b8-bd00-8c3aef55fe30}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FC328) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DB018) &#31867;&#22411;=({b84919fb-ea85-4976-8444-6f6f5c6d31db}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({4e0683df-4b10-46b8-bd00-8c3aef55fe30}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.919740400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8) &#31867;&#22411;=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951536000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) &#31867;&#22411;=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951539400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   15052</Data>
+		<Data Name="ReportIntervalMs">     125</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">false</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(15052) ReportIntervalMs=(125) ReportLatency=(0) IsStreaming=(false) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951540000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="ReportIntervalMs">      40</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(6436) ReportIntervalMs=(40) ReportLatency=(0) IsStreaming=(true) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951541000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF950103B8</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DCE58</Data>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF950103B8) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DCE58) &#31867;&#22411;=({09485f5a-759e-42c2-bd4b-a349b75c8643}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951542500+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FC328</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DB018</Data>
+		<Data Name="Type">{b84919fb-ea85-4976-8444-6f6f5c6d31db}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{4e0683df-4b10-46b8-bd00-8c3aef55fe30}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FC328) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DB018) &#31867;&#22411;=({b84919fb-ea85-4976-8444-6f6f5c6d31db}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({4e0683df-4b10-46b8-bd00-8c3aef55fe30}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.951543900+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8) &#31867;&#22411;=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988451900+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="7" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) &#31867;&#22411;=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988466700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="1" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   15052</Data>
+		<Data Name="ReportIntervalMs">     125</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">false</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(15052) ReportIntervalMs=(125) ReportLatency=(0) IsStreaming=(false) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1100</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988467200+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="1" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="ReportIntervalMs">      40</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#35746;&#25143;&#26029;&#24320;: UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=(6436) ReportIntervalMs=(40) ReportLatency=(0) IsStreaming=(true) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988468300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="1" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF950103B8</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DCE58</Data>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF950103B8) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DCE58) &#31867;&#22411;=({09485f5a-759e-42c2-bd4b-a349b75c8643}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988469300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="1" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FC328</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DB018</Data>
+		<Data Name="Type">{b84919fb-ea85-4976-8444-6f6f5c6d31db}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{4e0683df-4b10-46b8-bd00-8c3aef55fe30}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FC328) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DB018) &#31867;&#22411;=({b84919fb-ea85-4976-8444-6f6f5c6d31db}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({4e0683df-4b10-46b8-bd00-8c3aef55fe30}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1036</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>119</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:27.988470100+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="24236" ProcessorID="1" KernelTime="15" UserTime="75" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="Category">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="SubType">{00000000-0000-0000-0000-000000000000}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="Name">HID Sensor Class Device</Data>
+		<Data Name="Model">ESP32-S3 Rotation Sensors</Data>
+		<Data Name="Manufacturer">Waveshare</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxRundownTask</Task>
+		<Message>[SensorsCx] &#20256;&#24863;&#22120;&#26029;&#24320;: &#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8) &#31867;&#22411;=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) &#31867;&#21035;=({00000000-0000-0000-0000-000000000000}) SubType=({00000000-0000-0000-0000-000000000000}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) &#21517;&#31216;=(HID Sensor Class Device) &#22411;&#21495;=(ESP32-S3 Rotation Sensors) &#21046;&#36896;&#21830;=(Waveshare) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1101</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.244016600+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="45" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#25214;&#21040;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1104</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.244804900+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="0" KernelTime="45" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE})&#24050;&#26631;&#35760;&#20026;&#38598;&#25104;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1105</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.244826300+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="0" KernelTime="45" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}</Data>
+		<Data Name="PowerUsage">0.000000</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE})&#24050;&#23558;&#30005;&#28304;&#20351;&#29992;&#35774;&#32622;&#20026;(0.000000) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1102</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.244838700+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="0" KernelTime="45" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#36873;&#21462;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col01#7&amp;5596b6b&amp;0&amp;0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE})&#20316;&#20026;&#40664;&#35748;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.245816000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="1" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.245892700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="7" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.245995600+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="7" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1101</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280228400+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#25214;&#21040;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1104</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280284100+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599})&#24050;&#26631;&#35760;&#20026;&#38598;&#25104;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1105</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280294000+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}</Data>
+		<Data Name="PowerUsage">0.000000</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599})&#24050;&#23558;&#30005;&#28304;&#20351;&#29992;&#35774;&#32622;&#20026;(0.000000) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1102</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280295900+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#36873;&#21462;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col02#7&amp;5596b6b&amp;0&amp;0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599})&#20316;&#20026;&#40664;&#35748;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280425700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="7" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({09485f5a-759e-42c2-bd4b-a349b75c8643}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) ProcessId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280482300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({09485f5a-759e-42c2-bd4b-a349b75c8643}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) ProcessId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.280555400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="7" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({09485f5a-759e-42c2-bd4b-a349b75c8643}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) ProcessId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1101</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301506900+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#25214;&#21040;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1104</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301567000+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#24050;&#26631;&#35760;&#20026;&#38598;&#25104;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1105</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301579100+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+		<Data Name="PowerUsage">0.000000</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#24050;&#23558;&#30005;&#28304;&#20351;&#29992;&#35774;&#32622;&#20026;(0.000000) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1102</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301580700+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#36873;&#21462;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#20316;&#20026;&#40664;&#35748;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301723700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="7" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301780800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.301853900+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="7" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1101</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322583700+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#25214;&#21040;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1104</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322636900+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#24050;&#26631;&#35760;&#20026;&#38598;&#25104;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1105</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322648700+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+		<Data Name="PowerUsage">0.000000</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#24050;&#23558;&#30005;&#28304;&#20351;&#29992;&#35774;&#32622;&#20026;(0.000000) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1102</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>200</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322650300+07:59" />
+		<Correlation ActivityID="{e31714dd-6c39-000c-242e-27e4396cdd01}" />
+		<Execution ProcessID="41428" ThreadID="41392" ProcessorID="12" KernelTime="60" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Interface">\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsDefaultDeviceSelectionTask</Task>
+		<Message>[&#20256;&#24863;&#22120;] &#24050;&#36873;&#21462;&#25509;&#21475;=(\\?\HID#VID_303A&amp;PID_1014&amp;MI_02&amp;Col04#7&amp;5596b6b&amp;0&amp;0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7})&#20316;&#20026;&#40664;&#35748;&#25509;&#21475; </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322785800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322852800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1037</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>120</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.322923800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="30" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberOpenTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1020</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>103</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:29.375220600+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="7" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="IntervalMs">      16</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSetDataIntervalTask</Task>
+		<Message>[SensorsCx] &#35774;&#32622;&#25968;&#25454;&#38388;&#38548; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) IntervalMs=(16)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1026</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>109</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:34.408525400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="3" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF950103B8</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DCE58</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxStartSensorTask</Task>
+		<Message>[SensorsCx] &#21551;&#21160;&#20256;&#24863;&#22120; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF950103B8) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DCE58)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1026</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>109</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:39.474896800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="7" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxStartSensorTask</Task>
+		<Message>[SensorsCx] &#21551;&#21160;&#20256;&#24863;&#22120; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1026</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>109</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:44.542307400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxStartSensorTask</Task>
+		<Message>[SensorsCx] &#21551;&#21160;&#20256;&#24863;&#22120; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1020</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>103</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.594374700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="IntervalMs">      40</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSetDataIntervalTask</Task>
+		<Message>[SensorsCx] &#35774;&#32622;&#25968;&#25454;&#38388;&#38548; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) IntervalMs=(40)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1039</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>122</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.594378000+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="ReportIntervalMs">      40</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStartTask</Task>
+		<Message>SensorsCx&#20256;&#24863;&#22120;&#24050;&#21551;&#21160;&#65306; Type = &#65288;{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}&#65289; UniqueId = &#65288;{b63b7e9c-eb5e-4076-b771-3ed70789e6be}&#65289; ProcessId = &#65288;{b63b7e9c-eb5e-4076-b771-3ed70789e6be}&#65289; ReportIntervalMs = &#65288;6436&#65289; ReportLatency = &#65288;40&#65289; IsStreaming = &#65288;0&#65289; Status = &#65288;true&#65289;  </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.594476300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status = (6436) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.908251200+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">    6436</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status = (6436) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1020</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>103</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.914590300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF95070B38</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DBF38</Data>
+		<Data Name="IntervalMs">     100</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSetDataIntervalTask</Task>
+		<Message>[SensorsCx] &#35774;&#32622;&#25968;&#25454;&#38388;&#38548; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF95070B38) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DBF38) IntervalMs=(100)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1039</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>122</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.914592500+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="ReportIntervalMs">     100</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStartTask</Task>
+		<Message>SensorsCx&#20256;&#24863;&#22120;&#24050;&#21551;&#21160;&#65306; Type = &#65288;{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}&#65289; UniqueId = &#65288;{b63b7e9c-eb5e-4076-b771-3ed70789e6be}&#65289; ProcessId = &#65288;{b63b7e9c-eb5e-4076-b771-3ed70789e6be}&#65289; ReportIntervalMs = &#65288;41428&#65289; ReportLatency = &#65288;100&#65289; IsStreaming = &#65288;0&#65289; Status = &#65288;true&#65289;  </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.914655700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="11592" ProcessorID="1" KernelTime="0" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status = (41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1026</EventID>
+		<Version>0</Version>
+		<Level>2</Level>
+		<Task>109</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.918915900+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="0" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="WdfDevice">0xFFFFFDAF949FB878</Data>
+		<Data Name="SENSOROBJECT">0xFFFFFDAF949DC6C8</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#38169;&#35823; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxStartSensorTask</Task>
+		<Message>[SensorsCx] &#21551;&#21160;&#20256;&#24863;&#22120; DDI &#35843;&#29992;&#22833;&#36133;&#65292;NTSTATUS=(Unknown NTSTATUS Error code: 0xc0110007) [&#35774;&#22791;=(0xFFFFFDAF949FB878) &#20256;&#24863;&#22120;=(0xFFFFFDAF949DC6C8)] </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1039</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>122</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.918918700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="0" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="ReportIntervalMs">      50</Data>
+		<Data Name="ReportLatencyMs">       0</Data>
+		<Data Name="IsStreaming">true</Data>
+		<Data Name="NtStatus">0xC0110007</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStartTask</Task>
+		<Message>SensorsCx&#20256;&#24863;&#22120;&#24050;&#21551;&#21160;&#65306; Type = &#65288;{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}&#65289; UniqueId = &#65288;{ce1e3eaf-ba30-4f60-894e-567490fe28b7}&#65289; ProcessId = &#65288;{ce1e3eaf-ba30-4f60-894e-567490fe28b7}&#65289; ReportIntervalMs = &#65288;41428&#65289; ReportLatency = &#65288;50&#65289; IsStreaming = &#65288;0&#65289; Status = &#65288;true&#65289;  </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:03:49.919019400+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="13" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId = ({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId = ({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status = (41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.095599800+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="8" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId = ({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status = (41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1040</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>123</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.096114200+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="37108" ProcessorID="8" KernelTime="15" UserTime="45" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberStopTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#20572;&#27490;: Type = ({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId = ({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId = ({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status = (41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.102000300+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="8" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}</Data>
+		<Data Name="PeristentUniqueId">{b63b7e9c-eb5e-4076-b771-3ed70789e6be}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}) UniqueId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) ProcessId=({b63b7e9c-eb5e-4076-b771-3ed70789e6be}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.102115700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="8" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.102328700+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="0" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{09485f5a-759e-42c2-bd4b-a349b75c8643}</Data>
+		<Data Name="PeristentUniqueId">{fd198779-9a5a-41b5-b4e0-8e0e16e8c599}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({09485f5a-759e-42c2-bd4b-a349b75c8643}) UniqueId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) ProcessId=({fd198779-9a5a-41b5-b4e0-8e0e16e8c599}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+		<Provider Name="Microsoft-Windows-Sensors-Core" Guid="{751c292b-23e6-58cf-1fd4-38f8512c66c2}" />
+		<EventID>1038</EventID>
+		<Version>0</Version>
+		<Level>4</Level>
+		<Task>121</Task>
+		<Opcode>0</Opcode>
+		<Keywords>0x0</Keywords>
+		<TimeCreated SystemTime="2026-11-15T01:04:05.102531200+07:59" />
+		<Correlation ActivityID="{00000000-0000-0000-0000-000000000000}" />
+		<Execution ProcessID="28272" ThreadID="36868" ProcessorID="8" KernelTime="0" UserTime="15" />
+		<Channel />
+		<Computer />
+	</System>
+	<EventData>
+		<Data Name="Type">{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}</Data>
+		<Data Name="PeristentUniqueId">{ce1e3eaf-ba30-4f60-894e-567490fe28b7}</Data>
+		<Data Name="ProcessId">   41428</Data>
+		<Data Name="NtStatus">0x0</Data>
+	</EventData>
+	<RenderingInfo Culture="zh-CN">
+		<Level>&#20449;&#24687; </Level>
+		<Opcode>&#20449;&#24687; </Opcode>
+		<Task>SensorsCxSensorSubscriberCloseTask</Task>
+		<Message>[SensorsCx]&#20256;&#24863;&#22120;&#24050;&#25171;&#24320;: Type=({cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}) UniqueId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) ProcessId=({ce1e3eaf-ba30-4f60-894e-567490fe28b7}) Status=(41428) </Message>
+	</RenderingInfo>
+</Event>
+</Events>

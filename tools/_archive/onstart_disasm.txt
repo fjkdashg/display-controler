@@ -1,0 +1,144 @@
+0x22EB0  mov      qword ptr [rsp + 8], rbx
+0x22EB5  mov      qword ptr [rsp + 0x10], rsi
+0x22EBA  mov      qword ptr [rsp + 0x18], rdi
+0x22EBF  push     r14
+0x22EC1  sub      rsp, 0x30
+0x22EC5  mov      rdi, rcx
+0x22EC8  mov      rcx, qword ptr [rip + 0x12179]
+0x22ECF  lea      rsi, [rip + 0x12172]
+0x22ED6  lea      r14, [rip + 0xa673]
+0x22EDD  cmp      rcx, rsi
+0x22EE0  je       0x22f09
+0x22EE2  test     byte ptr [rcx + 0x1c], 0x20
+0x22EE6  je       0x22f09
+0x22EE8  cmp      byte ptr [rcx + 0x19], 4
+0x22EEC  jb       0x22f09
+0x22EEE  mov      rcx, qword ptr [rcx + 0x10]
+0x22EF2  mov      edx, 0xa
+0x22EF7  mov      r9, rdi
+0x22EFA  mov      r8, r14
+0x22EFD  call     0xc2b4  ; -> WPP_SF_q
+0x22F02  mov      rcx, qword ptr [rip + 0x1213f]
+0x22F09  test     rdi, rdi
+0x22F0C  jne      0x22f3d
+0x22F0E  mov      eax, 0xc000000d
+0x22F13  mov      ebx, eax
+0x22F15  cmp      rcx, rsi
+0x22F18  je       0x22ffe
+0x22F1E  test     byte ptr [rcx + 0x1c], 1
+0x22F22  je       0x22fd5
+0x22F28  cmp      byte ptr [rcx + 0x19], 2
+0x22F2C  jb       0x22fd5
+0x22F32  lea      edx, [rdi + 0xb]
+0x22F35  xor      r9d, r9d
+0x22F38  jmp      0x22fbe
+0x22F3D  mov      rax, qword ptr [rip + 0x12eec]
+0x22F44  mov      rdx, rdi
+0x22F47  mov      r8, qword ptr [rip + 0x12142]
+0x22F4E  mov      rcx, qword ptr [rip + 0x12ee3]
+0x22F55  mov      rax, qword ptr [rax + 0x3d8]
+0x22F5C  call     0x28010
+0x22F61  test     rax, rax
+0x22F64  jne      0x22f90
+0x22F66  mov      eax, 0xc000000d
+0x22F6B  mov      ebx, eax
+0x22F6D  mov      rcx, qword ptr [rip + 0x120d4]
+0x22F74  cmp      rcx, rsi
+0x22F77  je       0x22ffe
+0x22F7D  test     byte ptr [rcx + 0x1c], 1
+0x22F81  je       0x22fd5
+0x22F83  cmp      byte ptr [rcx + 0x19], 2
+0x22F87  jb       0x22fd5
+0x22F89  mov      edx, 0xc
+0x22F8E  jmp      0x22fbb
+0x22F90  mov      rcx, rax
+0x22F93  call     0x1f598
+0x22F98  mov      ebx, eax
+0x22F9A  test     eax, eax
+0x22F9C  jns      0x22ffe
+0x22F9E  mov      rcx, qword ptr [rip + 0x120a3]
+0x22FA5  cmp      rcx, rsi
+0x22FA8  je       0x22ffe
+0x22FAA  test     byte ptr [rcx + 0x1c], 1
+0x22FAE  je       0x22fd5
+0x22FB0  cmp      byte ptr [rcx + 0x19], 2
+0x22FB4  jb       0x22fd5
+0x22FB6  mov      edx, 0xd
+0x22FBB  mov      r9, rdi
+0x22FBE  mov      rcx, qword ptr [rcx + 0x10]
+0x22FC2  mov      r8, r14
+0x22FC5  mov      dword ptr [rsp + 0x20], eax
+0x22FC9  call     0x9674  ; -> WPP_SF_qd
+0x22FCE  mov      rcx, qword ptr [rip + 0x12073]
+0x22FD5  cmp      rcx, rsi
+0x22FD8  je       0x22ffe
+0x22FDA  test     byte ptr [rcx + 0x1c], 0x20
+0x22FDE  je       0x22ffe
+0x22FE0  cmp      byte ptr [rcx + 0x19], 2
+0x22FE4  jb       0x22ffe
+0x22FE6  mov      rcx, qword ptr [rcx + 0x10]
+0x22FEA  mov      edx, 0xe
+0x22FEF  mov      r9, rdi
+0x22FF2  mov      dword ptr [rsp + 0x20], ebx
+0x22FF6  mov      r8, r14
+0x22FF9  call     0x9674  ; -> WPP_SF_qd
+0x22FFE  mov      rsi, qword ptr [rsp + 0x48]
+0x23003  mov      eax, ebx
+0x23005  mov      rbx, qword ptr [rsp + 0x40]
+0x2300A  mov      rdi, qword ptr [rsp + 0x50]
+0x2300F  add      rsp, 0x30
+0x23013  pop      r14
+0x23015  ret      
+0x23016  int3     
+0x23017  int3     
+0x23018  int3     
+0x23019  int3     
+0x2301A  int3     
+0x2301B  int3     
+0x2301C  int3     
+0x2301D  int3     
+0x2301E  int3     
+0x2301F  int3     
+0x23020  mov      qword ptr [rsp + 8], rbx
+0x23025  push     rdi
+0x23026  sub      rsp, 0x30
+0x2302A  mov      rax, qword ptr [rip + 0x12dff]
+0x23031  mov      rdi, rcx
+0x23034  mov      r8, qword ptr [rip + 0x12055]
+0x2303B  mov      rdx, rcx
+0x2303E  mov      rcx, qword ptr [rip + 0x12df3]
+0x23045  mov      rax, qword ptr [rax + 0x3d8]
+0x2304C  call     0x28010
+0x23051  xor      ebx, ebx
+0x23053  test     rax, rax
+0x23056  je       0x2309b
+0x23058  mov      rcx, rax
+0x2305B  call     0x1f9ec
+0x23060  mov      ebx, eax
+0x23062  test     eax, eax
+0x23064  jns      0x2309b
+0x23066  mov      rcx, qword ptr [rip + 0x11fdb]
+0x2306D  lea      rax, [rip + 0x11fd4]
+0x23074  cmp      rcx, rax
+0x23077  je       0x2309b
+0x23079  test     byte ptr [rcx + 0x1c], 2
+0x2307D  je       0x2309b
+0x2307F  mov      rcx, qword ptr [rcx + 0x10]
+0x23083  lea      r8, [rip + 0xa4c6]
+0x2308A  mov      edx, 0x44
+0x2308F  mov      dword ptr [rsp + 0x20], ebx
+0x23093  mov      r9, rdi
+0x23096  call     0x9674  ; -> WPP_SF_qd
+0x2309B  mov      eax, ebx
+0x2309D  mov      rbx, qword ptr [rsp + 0x40]
+0x230A2  add      rsp, 0x30
+0x230A6  pop      rdi
+0x230A7  ret      
+0x230A8  int3     
+0x230A9  int3     
+0x230AA  int3     
+0x230AB  int3     
+0x230AC  int3     
+0x230AD  int3     
+0x230AE  int3     
+0x230AF  int3     

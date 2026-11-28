@@ -1,0 +1,16 @@
+I (1070) cdclog: CDC debug log ready (open the COM port to get history)
+I (1070) cdclog: current variant = 4 (power-on default = 4); send '0'..'7' to switch, '?' for list
+I (1071) usb: variant 4 [TLC-AGID  4 devnode] arch=TLC PID=0x1014 serial=183-V4 desc=765B, 4 sensors
+I (1071) usb: descriptor patch OK: HID class desc @84, wReportLength=765B
+I (1071) hid: TinyUSB installed: variant 4 [TLC-AGID  4 devnode] arch=TLC, 4 sensors, ReportId 1..4
+I (1071) hid:   Send '0'..'7' on the CDC port to switch variant and reboot
+I (1071) hid:   R1 type=1 Feature 11B / Input 7B
+I (1071) hid:   R2 type=2 Feature 11B / Input 7B
+I (1071) hid:   R3 type=3 Feature 11B / Input 7B
+I (1071) hid:   R4 type=4 Feature 11B / Input 9B
+I (1071) hid:   Connection Type = PC Integrated(1) for all sensors
+I (1071) app: loop start
+I (1150) app: quad 0 -> 3 (angle 276.0)
+I (1412) usb: report descriptor requested (itf=0, variant=4, 765B, arch=TLC, 4 sensors)
+I (1550) hid: GET_REPORT FEATURE id=2 reqlen=11 -> 11B [01 90 01 00 00 ...]
+I (1551) hiI (26386) hid: burst #450 sent (4 reports)

@@ -1,0 +1,17 @@
+# ESP-IDF 构建产物
+hid-sensor-1.83/build/
+hid-sensor-1.83/sdkconfig.old
+
+# Python / PyInstaller 缓存
+__pycache__/
+*.py[cod]
+host/SensorAutoRotate/build/
+host/SensorAutoRotate/dist/
+
+# 项目参考大文件（项目记忆文本与 .codebuddy/ 仍完整入库）
+.workbuddy/reference/
+
+# 本地私有/凭据文件，禁止入库
+*.local.h
+wifi_credentials.local.h
+.env

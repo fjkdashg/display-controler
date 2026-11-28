@@ -1,0 +1,154 @@
+000000018000D124  mov      qword ptr [rsp + 0x10], rbx
+000000018000D129  mov      qword ptr [rsp + 0x18], rsi
+000000018000D12E  push     rbp
+000000018000D12F  push     rdi
+000000018000D130  push     r12
+000000018000D132  push     r14
+000000018000D134  push     r15
+000000018000D136  lea      rbp, [rsp - 0x37]
+000000018000D13B  sub      rsp, 0x100
+000000018000D142  mov      rax, qword ptr [rip + 0x27f97]  ; ->RVA 350E0
+000000018000D149  lea      r9, [rbp + 0x67]
+000000018000D14D  mov      qword ptr [rbp - 0x69], rax
+000000018000D151  xor      edi, edi
+000000018000D153  mov      rax, qword ptr [rip + 0x28cd6]  ; ->RVA 35E30
+000000018000D15A  xorps    xmm0, xmm0
+000000018000D15D  mov      qword ptr [rbp - 0x79], rcx
+000000018000D161  mov      r15, rdx
+000000018000D164  mov      r12, r8
+000000018000D167  mov      qword ptr [rbp + 0x67], rdi
+000000018000D16B  mov      r14, rcx
+000000018000D16E  mov      dword ptr [rsp + 0x44], edi
+000000018000D172  movdqu   xmmword ptr [rsp + 0x34], xmm0
+000000018000D178  mov      qword ptr [rbp - 0x71], rdi
+000000018000D17C  lea      r8, [rsp + 0x30]
+000000018000D181  mov      dword ptr [rsp + 0x30], 0x38
+000000018000D189  mov      rdx, rcx
+000000018000D18C  mov      rcx, qword ptr [rip + 0x28ca5]  ; ->RVA 35E38
+000000018000D193  mov      dword ptr [rsp + 0x48], 1
+000000018000D19B  mov      dword ptr [rbp - 0x7d], 1
+000000018000D1A2  mov      rax, qword ptr [rax + 0x330]
+000000018000D1A9  call     0x180028010
+000000018000D1AE  mov      ebx, eax
+000000018000D1B0  test     eax, eax
+000000018000D1B2  jns      0x18000d200
+000000018000D1B4  mov      rcx, qword ptr [rip + 0x27e8d]  ; ->RVA 35048
+000000018000D1BB  lea      rdi, [rip + 0x27e86]  ; ->RVA 35048
+000000018000D1C2  cmp      rcx, rdi
+000000018000D1C5  je       0x18000d36f
+000000018000D1CB  test     byte ptr [rcx + 0x1c], 1
+000000018000D1CF  je       0x18000d36f
+000000018000D1D5  cmp      byte ptr [rcx + 0x19], 2
+000000018000D1D9  jb       0x18000d36f
+000000018000D1DF  mov      edx, 0xa
+000000018000D1E4  mov      r9, r14
+000000018000D1E7  mov      rcx, qword ptr [rcx + 0x10]
+000000018000D1EB  lea      r8, [rip + 0x1fc36]  ; ->RVA 2CE28
+000000018000D1F2  mov      dword ptr [rsp + 0x20], eax
+000000018000D1F6  call     0x180009674
+000000018000D1FB  jmp      0x18000d36f
+000000018000D200  xor      edx, edx
+000000018000D202  lea      rcx, [rbp - 0x51]
+000000018000D206  mov      r8d, 0x80
+000000018000D20C  call     0x180002360
+000000018000D211  mov      rax, qword ptr [rip + 0x28c18]  ; ->RVA 35E30
+000000018000D218  lea      r8, [rbp - 0x59]
+000000018000D21C  mov      rdx, qword ptr [rbp + 0x67]
+000000018000D220  mov      rcx, qword ptr [rip + 0x28c11]  ; ->RVA 35E38
+000000018000D227  mov      dword ptr [rbp - 0x59], 0x88
+000000018000D22E  mov      dword ptr [rbp - 0x55], 4
+000000018000D235  mov      rax, qword ptr [rax + 0x338]
+000000018000D23C  call     0x180028010
+000000018000D241  mov      ebx, eax
+000000018000D243  test     eax, eax
+000000018000D245  jns      0x18000d29a
+000000018000D247  mov      rcx, qword ptr [rip + 0x27dfa]  ; ->RVA 35048
+000000018000D24E  lea      rdi, [rip + 0x27df3]  ; ->RVA 35048
+000000018000D255  cmp      rcx, rdi
+000000018000D258  je       0x18000d288
+000000018000D25A  test     byte ptr [rcx + 0x1c], 1
+000000018000D25E  je       0x18000d288
+000000018000D260  cmp      byte ptr [rcx + 0x19], 2
+000000018000D264  jb       0x18000d288
+000000018000D266  mov      r9, qword ptr [rbp + 0x67]
+000000018000D26A  lea      r8, [rip + 0x1fbb7]  ; ->RVA 2CE28
+000000018000D271  mov      rcx, qword ptr [rcx + 0x10]
+000000018000D275  mov      edx, 0xb
+000000018000D27A  mov      dword ptr [rsp + 0x28], eax
+000000018000D27E  mov      qword ptr [rsp + 0x20], r14
+000000018000D283  call     0x18000e5cc
+000000018000D288  mov      edx, 0x40010000
+000000018000D28D  mov      rcx, r15
+000000018000D290  call     0x1800260ec
+000000018000D295  jmp      0x18000d36f
+000000018000D29A  mov      rax, qword ptr [rip + 0x28b8f]  ; ->RVA 35E30
+000000018000D2A1  mov      r8, qword ptr [rip + 0x27e38]  ; ->RVA 350E0
+000000018000D2A8  mov      rdx, qword ptr [rbp + 0x67]
+000000018000D2AC  mov      rcx, qword ptr [rip + 0x28b85]  ; ->RVA 35E38
+000000018000D2B3  mov      rax, qword ptr [rax + 0x3d8]
+000000018000D2BA  call     0x180028010
+000000018000D2BF  mov      rsi, rax
+000000018000D2C2  xor      edx, edx
+000000018000D2C4  lea      rax, [rip + 0x1bdfd]  ; ->RVA 290C8
+000000018000D2CB  lea      rcx, [rsi + 0x28]
+000000018000D2CF  mov      qword ptr [rsi], rax
+000000018000D2D2  lea      r8d, [rdx + 0x40]
+000000018000D2D6  mov      qword ptr [rsi + 8], r15
+000000018000D2DA  mov      qword ptr [rsi + 0x10], rdi
+000000018000D2DE  mov      qword ptr [rsi + 0x18], rdi
+000000018000D2E2  mov      qword ptr [rsi + 0x20], rdi
+000000018000D2E6  mov      qword ptr [rsi + 0x68], rdi
+000000018000D2EA  mov      dword ptr [rsi + 0x70], edi
+000000018000D2ED  call     0x180002360
+000000018000D2F2  mov      rdx, r14
+000000018000D2F5  mov      rcx, rsi
+000000018000D2F8  call     0x18000df14
+000000018000D2FD  lea      rdi, [rip + 0x27d44]  ; ->RVA 35048
+000000018000D304  test     eax, eax
+000000018000D306  jns      0x18000d338
+000000018000D308  mov      rcx, qword ptr [rip + 0x27d39]  ; ->RVA 35048
+000000018000D30F  cmp      rcx, rdi
+000000018000D312  je       0x18000d338
+000000018000D314  test     byte ptr [rcx + 0x1c], 1
+000000018000D318  je       0x18000d338
+000000018000D31A  cmp      byte ptr [rcx + 0x19], 3
+000000018000D31E  jb       0x18000d338
+000000018000D320  mov      rcx, qword ptr [rcx + 0x10]
+000000018000D324  lea      r8, [rip + 0x1fafd]  ; ->RVA 2CE28
+000000018000D32B  mov      edx, 0xc
+000000018000D330  mov      r9d, eax
+000000018000D333  call     0x18000ca5c
+000000018000D338  mov      rcx, rsi
+000000018000D33B  call     0x18000de38
+000000018000D340  mov      ebx, eax
+000000018000D342  test     eax, eax
+000000018000D344  jns      0x18000d36b
+000000018000D346  mov      rcx, qword ptr [rip + 0x27cfb]  ; ->RVA 35048
+000000018000D34D  cmp      rcx, rdi
+000000018000D350  je       0x18000d36f
+000000018000D352  test     byte ptr [rcx + 0x1c], 1
+000000018000D356  je       0x18000d36f
+000000018000D358  cmp      byte ptr [rcx + 0x19], 2
+000000018000D35C  jb       0x18000d36f
+000000018000D35E  mov      edx, 0xd
+000000018000D363  mov      r9, rsi
+000000018000D366  jmp      0x18000d1e7
+000000018000D36B  mov      qword ptr [r12], rsi
+000000018000D36F  lea      r11, [rsp + 0x100]
+000000018000D377  mov      eax, ebx
+000000018000D379  mov      rbx, qword ptr [r11 + 0x38]
+000000018000D37D  mov      rsi, qword ptr [r11 + 0x40]
+000000018000D381  mov      rsp, r11
+000000018000D384  pop      r15
+000000018000D386  pop      r14
+000000018000D388  pop      r12
+000000018000D38A  pop      rdi
+000000018000D38B  pop      rbp
+000000018000D38C  ret      
+000000018000D38D  int3     
+000000018000D38E  int3     
+000000018000D38F  int3     
+000000018000D390  int3     
+000000018000D391  int3     
+000000018000D392  int3     
+000000018000D393  int3     

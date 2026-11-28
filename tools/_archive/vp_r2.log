@@ -1,0 +1,71 @@
+[cdc] ) hid:   Connection Type = PC Integrated(1) for all sensors
+I (1070) app: loop start
+I (1159) app: quad 0 -> 2 (angle 212.2)
+I (1394) usb: report descriptor requested (itf=0, variant=4, 765B, arch=TLC, 4 sensors)
+I (1523) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [95 90 01 00 00 ...]
+I (1524) hi
+=== keep 模式：直接对当前变体做 ETW+WinRT 验证 ===
+--- WinRT 测试输出 ---
+=== WinRT GetDefault() ===
+Accelerometer   : \\?\HID#VID_303A&PID_1014&MI_02&Col01#7&5596b6b&0&0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}
+Gyrometer       : \\?\HID#VID_303A&PID_1014&MI_02&Col02#7&5596b6b&0&0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}
+Inclinometer    : \\?\HID#VID_303A&PID_1014&MI_02&Col04#7&5596b6b&0&0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}
+Orientation     : \\?\HID#VID_303A&PID_1014&MI_02&Col04#7&5596b6b&0&0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}
+SimpleOrient    : \\?\SWD#SensorSwDeviceEnumerator#SDO#{CFBA3FC5-E5BD-5CA0-AAE4-4EA01F402AC0}#0000#5#{86a19291-0482-402c-bf4c-addac52b1c39}\{5298b528-05e7-466c-bb1d-3a03862756c9}
+
+=== GetCurrentReading() ===
+Accelerometer : NULL
+Gyrometer : NULL
+Inclinometer : NULL
+Orientation : NULL
+SimpleOrient    : NotRotated
+
+=== ReadingChanged ���� (15 ��) ===
+�����ѽ�������ʼ��������ת�����ӣ�...
+
+�յ� ReadingChanged �¼�: 0 ��
+���һ�ζ���: NONE
+
+��ɡ�
+
+Exception in thread Thread-5 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 0: invalid continuation byte
+Exception in thread Thread-7 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 2: invalid continuation byte
+--- ETW 事件统计 ---
+  事件 1020  0x00000000  x3
+  事件 1026  0x00000000  x4
+  事件 1036  0x00000000  x12
+  事件 1037  0x00000000  x8
+  事件 1038  0x00000000  x8
+  事件 1039  0x00000000  x3
+  事件 1040  0x00000000  x6
+  事件 1100  0x00000000  x6
+  事件 1101  0x00000000  x4
+  事件 1102  0x00000000  x4
+  事件 1104  0x00000000  x4
+  事件 1105  0x00000000  x4
+
+!!! Start/SetDataInterval 仍失败: [('1020', '0x00000000'), ('1026', '0x00000000')]

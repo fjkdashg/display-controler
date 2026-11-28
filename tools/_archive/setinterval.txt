@@ -1,0 +1,92 @@
+000000018001E0D8  mov      qword ptr [rsp + 0x18], rbx
+000000018001E0DD  push     rbp
+000000018001E0DE  push     rsi
+000000018001E0DF  push     rdi
+000000018001E0E0  sub      rsp, 0x30
+000000018001E0E4  xor      ebp, ebp
+000000018001E0E6  mov      dword ptr [rsp + 0x58], 2
+000000018001E0EE  mov      esi, edx
+000000018001E0F0  mov      rbx, rcx
+000000018001E0F3  mov      edi, ebp
+000000018001E0F5  cmp      dword ptr [rcx + 0xa4], edx
+000000018001E0FB  je       0x18001e1e2
+000000018001E101  lea      rdx, [rcx + 0x38]
+000000018001E105  lea      rcx, [rsp + 0x50]
+000000018001E10A  call     0x18001cbe0  ; ?Lock@CriticalSection@Wrappers@WRL@Microsoft@@SA?AVSyncLockCriticalSection@Details@234@PEAU_RTL_CRITICAL_SECTION@@@Z
+000000018001E10F  mov      rcx, qword ptr [rsp + 0x50]
+000000018001E114  mov      dword ptr [rbx + 0xa4], esi
+000000018001E11A  test     rcx, rcx
+000000018001E11D  je       0x18001e12b
+000000018001E11F  call     qword ptr [rip + 0xc9ea]  ; api-ms-win-core-synch-l1-1-0.dll!LeaveCriticalSection
+000000018001E126  nop      dword ptr [rax + rax]
+000000018001E12B  cmp      dword ptr [rbx + 0x560], 5
+000000018001E132  lea      rsi, [rsp + 0x58]
+000000018001E137  mov      dl, 1
+000000018001E139  mov      rcx, rbx
+000000018001E13C  cmovne   rsi, rbp
+000000018001E140  mov      r8, rsi
+000000018001E143  call     0x18001fef8  ; ?UpdateState@CSensor@@IEAAJ_NPEAW4HidPowerState@@@Z
+000000018001E148  mov      edi, eax
+000000018001E14A  test     eax, eax
+000000018001E14C  js       0x18001e1a4
+000000018001E14E  test     rsi, rsi
+000000018001E151  je       0x18001e21a
+000000018001E157  lea      r8, [rsp + 0x58]
+000000018001E15C  mov      dword ptr [rsp + 0x58], 5
+000000018001E164  xor      edx, edx
+000000018001E166  mov      rcx, rbx
+000000018001E169  call     0x18001fef8  ; ?UpdateState@CSensor@@IEAAJ_NPEAW4HidPowerState@@@Z
+000000018001E16E  test     eax, eax
+000000018001E170  jns      0x18001e21a
+000000018001E176  mov      rcx, qword ptr [rip + 0x16ecb]
+000000018001E17D  lea      rax, [rip + 0x16ec4]
+000000018001E184  cmp      rcx, rax
+000000018001E187  je       0x18001e21a
+000000018001E18D  test     byte ptr [rcx + 0x1c], 1
+000000018001E191  je       0x18001e21a
+000000018001E197  cmp      byte ptr [rcx + 0x19], 2
+000000018001E19B  jb       0x18001e21a
+000000018001E19D  mov      edx, 0xc8
+000000018001E1A2  jmp      0x18001e1c8
+000000018001E1A4  mov      rcx, qword ptr [rip + 0x16e9d]
+000000018001E1AB  lea      rax, [rip + 0x16e96]
+000000018001E1B2  cmp      rcx, rax
+000000018001E1B5  je       0x18001e21a
+000000018001E1B7  test     byte ptr [rcx + 0x1c], 1
+000000018001E1BB  je       0x18001e21a
+000000018001E1BD  cmp      byte ptr [rcx + 0x19], 2
+000000018001E1C1  jb       0x18001e21a
+000000018001E1C3  mov      edx, 0xc9
+000000018001E1C8  mov      r9, qword ptr [rbx + 0x28]
+000000018001E1CC  lea      r8, [rip + 0xf36d]
+000000018001E1D3  mov      rcx, qword ptr [rcx + 0x10]
+000000018001E1D7  mov      dword ptr [rsp + 0x20], edi
+000000018001E1DB  call     0x180009674  ; WPP_SF_qd
+000000018001E1E0  jmp      0x18001e21a
+000000018001E1E2  mov      rcx, qword ptr [rip + 0x16e5f]
+000000018001E1E9  lea      rax, [rip + 0x16e58]
+000000018001E1F0  cmp      rcx, rax
+000000018001E1F3  je       0x18001e21a
+000000018001E1F5  test     byte ptr [rcx + 0x1c], 1
+000000018001E1F9  je       0x18001e21a
+000000018001E1FB  cmp      byte ptr [rcx + 0x19], 5
+000000018001E1FF  jb       0x18001e21a
+000000018001E201  mov      r9, qword ptr [rbx + 0x28]
+000000018001E205  lea      r8, [rip + 0xf334]
+000000018001E20C  mov      rcx, qword ptr [rcx + 0x10]
+000000018001E210  mov      edx, 0xca
+000000018001E215  call     0x18000c2b4  ; WPP_SF_q
+000000018001E21A  mov      rbx, qword ptr [rsp + 0x60]
+000000018001E21F  mov      eax, edi
+000000018001E221  add      rsp, 0x30
+000000018001E225  pop      rdi
+000000018001E226  pop      rsi
+000000018001E227  pop      rbp
+000000018001E228  ret      
+000000018001E229  int3     
+000000018001E22A  int3     
+000000018001E22B  int3     
+000000018001E22C  int3     
+000000018001E22D  int3     
+000000018001E22E  int3     
+000000018001E22F  int3     

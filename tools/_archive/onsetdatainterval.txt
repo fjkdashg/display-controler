@@ -1,0 +1,217 @@
+
+===== ?OnSetDataInterval@CSensorDdi@@SAJPEAXK@Z @ RVA 0x22A40 =====
+0000000180022A40  mov      rax, rsp                                
+0000000180022A43  mov      qword ptr [rax + 8], rbx                
+0000000180022A47  mov      qword ptr [rax + 0x10], rbp             
+0000000180022A4B  mov      qword ptr [rax + 0x18], rsi             
+0000000180022A4F  mov      qword ptr [rax + 0x20], rdi             
+0000000180022A53  push     r15                                     
+0000000180022A55  sub      rsp, 0x30                               
+0000000180022A59  mov      esi, edx                                
+0000000180022A5B  mov      rdi, rcx                                
+0000000180022A5E  mov      rcx, qword ptr [rip + 0x125e3]          
+0000000180022A65  lea      rbp, [rip + 0x125dc]                    
+0000000180022A6C  lea      r15, [rip + 0xaadd]                     
+0000000180022A73  cmp      rcx, rbp                                
+0000000180022A76  je       0x180022aa2                             
+0000000180022A78  test     byte ptr [rcx + 0x1c], 0x20             
+0000000180022A7C  je       0x180022aa2                             
+0000000180022A7E  cmp      byte ptr [rcx + 0x19], 4                
+0000000180022A82  jb       0x180022aa2                             
+0000000180022A84  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022A88  mov      edx, 0x28                               
+0000000180022A8D  mov      r9, rdi                                 
+0000000180022A90  mov      dword ptr [rax - 0x18], esi             
+0000000180022A93  mov      r8, r15                                 
+0000000180022A96  call     0x180009674                               ; WPP_SF_qd
+0000000180022A9B  mov      rcx, qword ptr [rip + 0x125a6]          
+0000000180022AA2  test     rdi, rdi                                
+0000000180022AA5  jne      0x180022ad6                             
+0000000180022AA7  mov      eax, 0xc000000d                         
+0000000180022AAC  mov      ebx, eax                                
+0000000180022AAE  cmp      rcx, rbp                                
+0000000180022AB1  je       0x180022b9d                             
+0000000180022AB7  test     byte ptr [rcx + 0x1c], 1                
+0000000180022ABB  je       0x180022b70                             
+0000000180022AC1  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022AC5  jb       0x180022b70                             
+0000000180022ACB  lea      edx, [rdi + 0x29]                       
+0000000180022ACE  xor      r9d, r9d                                
+0000000180022AD1  jmp      0x180022b59                             
+0000000180022AD6  mov      rax, qword ptr [rip + 0x13353]          
+0000000180022ADD  mov      rdx, rdi                                
+0000000180022AE0  mov      r8, qword ptr [rip + 0x125a9]           
+0000000180022AE7  mov      rcx, qword ptr [rip + 0x1334a]          
+0000000180022AEE  mov      rax, qword ptr [rax + 0x3d8]            
+0000000180022AF5  call     0x180028010                               ; _guard_dispatch_icall$thunk$10345483385596137414
+0000000180022AFA  test     rax, rax                                
+0000000180022AFD  jne      0x180022b29                             
+0000000180022AFF  mov      eax, 0xc000000d                         
+0000000180022B04  mov      ebx, eax                                
+0000000180022B06  mov      rcx, qword ptr [rip + 0x1253b]          
+0000000180022B0D  cmp      rcx, rbp                                
+0000000180022B10  je       0x180022b9d                             
+0000000180022B16  test     byte ptr [rcx + 0x1c], 1                
+0000000180022B1A  je       0x180022b70                             
+0000000180022B1C  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022B20  jb       0x180022b70                             
+0000000180022B22  mov      edx, 0x2a                               
+0000000180022B27  jmp      0x180022b56                             
+0000000180022B29  mov      edx, esi                                
+0000000180022B2B  mov      rcx, rax                                
+0000000180022B2E  call     0x18001e0d8                               ; ?SetInterval@CSensor@@QEAAJK@Z
+0000000180022B33  mov      ebx, eax                                
+0000000180022B35  test     eax, eax                                
+0000000180022B37  jns      0x180022b9d                             
+0000000180022B39  mov      rcx, qword ptr [rip + 0x12508]          
+0000000180022B40  cmp      rcx, rbp                                
+0000000180022B43  je       0x180022b9d                             
+0000000180022B45  test     byte ptr [rcx + 0x1c], 1                
+0000000180022B49  je       0x180022b70                             
+0000000180022B4B  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022B4F  jb       0x180022b70                             
+0000000180022B51  mov      edx, 0x2b                               
+0000000180022B56  mov      r9, rdi                                 
+0000000180022B59  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022B5D  mov      r8, r15                                 
+0000000180022B60  mov      dword ptr [rsp + 0x20], eax             
+0000000180022B64  call     0x180009674                               ; WPP_SF_qd
+0000000180022B69  mov      rcx, qword ptr [rip + 0x124d8]          
+0000000180022B70  cmp      rcx, rbp                                
+0000000180022B73  je       0x180022b9d                             
+0000000180022B75  test     byte ptr [rcx + 0x1c], 0x20             
+0000000180022B79  je       0x180022b9d                             
+0000000180022B7B  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022B7F  jb       0x180022b9d                             
+0000000180022B81  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022B85  mov      edx, 0x2c                               
+0000000180022B8A  mov      dword ptr [rsp + 0x28], ebx             
+0000000180022B8E  mov      r9, rdi                                 
+0000000180022B91  mov      r8, r15                                 
+0000000180022B94  mov      dword ptr [rsp + 0x20], esi             
+0000000180022B98  call     0x18000b8e8                               ; WPP_SF_qdd
+0000000180022B9D  mov      rbp, qword ptr [rsp + 0x48]             
+0000000180022BA2  mov      eax, ebx                                
+0000000180022BA4  mov      rbx, qword ptr [rsp + 0x40]             
+0000000180022BA9  mov      rsi, qword ptr [rsp + 0x50]             
+0000000180022BAE  mov      rdi, qword ptr [rsp + 0x58]             
+0000000180022BB3  add      rsp, 0x30                               
+0000000180022BB7  pop      r15                                     
+0000000180022BB9  ret                                              
+0000000180022BBA  int3                                             
+0000000180022BBB  int3                                             
+0000000180022BBC  int3                                             
+0000000180022BBD  int3                                             
+0000000180022BBE  int3                                             
+0000000180022BBF  int3                                             
+0000000180022BC0  int3                                             
+0000000180022BC1  int3                                             
+0000000180022BC2  int3                                             
+0000000180022BC3  int3                                             
+0000000180022BC4  int3                                             
+0000000180022BC5  int3                                             
+0000000180022BC6  int3                                             
+0000000180022BC7  int3                                             
+0000000180022BC8  int3                                             
+0000000180022BC9  int3                                             
+0000000180022BCA  int3                                             
+0000000180022BCB  int3                                             
+0000000180022BCC  int3                                             
+0000000180022BCD  int3                                             
+0000000180022BCE  int3                                             
+0000000180022BCF  int3                                             
+0000000180022BD0  mov      rax, rsp                                
+0000000180022BD3  mov      qword ptr [rax + 8], rbx                
+0000000180022BD7  mov      qword ptr [rax + 0x10], rbp             
+0000000180022BDB  mov      qword ptr [rax + 0x18], rsi             
+0000000180022BDF  mov      qword ptr [rax + 0x20], rdi             
+0000000180022BE3  push     r15                                     
+0000000180022BE5  sub      rsp, 0x30                               
+0000000180022BE9  mov      rsi, rdx                                
+0000000180022BEC  mov      rdi, rcx                                
+0000000180022BEF  mov      rcx, qword ptr [rip + 0x12452]          
+0000000180022BF6  lea      rbp, [rip + 0x1244b]                    
+0000000180022BFD  lea      r15, [rip + 0xa94c]                     
+0000000180022C04  cmp      rcx, rbp                                
+0000000180022C07  je       0x180022c34                             
+0000000180022C09  test     byte ptr [rcx + 0x1c], 0x20             
+0000000180022C0D  je       0x180022c34                             
+0000000180022C0F  cmp      byte ptr [rcx + 0x19], 4                
+0000000180022C13  jb       0x180022c34                             
+0000000180022C15  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022C19  mov      edx, 0x32                               
+0000000180022C1E  mov      r9, rdi                                 
+0000000180022C21  mov      qword ptr [rax - 0x18], rsi             
+0000000180022C25  mov      r8, r15                                 
+0000000180022C28  call     0x1800158c4                               ; WPP_SF_qq
+0000000180022C2D  mov      rcx, qword ptr [rip + 0x12414]          
+0000000180022C34  test     rdi, rdi                                
+0000000180022C37  je       0x180022cd4                             
+0000000180022C3D  test     rsi, rsi                                
+0000000180022C40  je       0x180022cd4                             
+0000000180022C46  mov      rax, qword ptr [rip + 0x131e3]          
+0000000180022C4D  mov      rdx, rdi                                
+0000000180022C50  mov      r8, qword ptr [rip + 0x12439]           
+0000000180022C57  mov      rcx, qword ptr [rip + 0x131da]          
+0000000180022C5E  mov      rax, qword ptr [rax + 0x3d8]            
+0000000180022C65  call     0x180028010                               ; _guard_dispatch_icall$thunk$10345483385596137414
+0000000180022C6A  mov      rcx, rax                                
+0000000180022C6D  test     rax, rax                                
+0000000180022C70  jne      0x180022c9c                             
+0000000180022C72  mov      eax, 0xc000000d                         
+0000000180022C77  mov      ebx, eax                                
+0000000180022C79  mov      rcx, qword ptr [rip + 0x123c8]          
+0000000180022C80  cmp      rcx, rbp                                
+0000000180022C83  je       0x180022d39                             
+0000000180022C89  test     byte ptr [rcx + 0x1c], 1                
+0000000180022C8D  je       0x180022d0b                             
+0000000180022C8F  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022C93  jb       0x180022d0b                             
+0000000180022C95  mov      edx, 0x34                               
+0000000180022C9A  jmp      0x180022cf1                             
+0000000180022C9C  mov      rax, qword ptr [rax]                    
+0000000180022C9F  mov      rdx, rsi                                
+0000000180022CA2  mov      rax, qword ptr [rax + 0x10]             
+0000000180022CA6  call     0x180028010                               ; _guard_dispatch_icall$thunk$10345483385596137414
+0000000180022CAB  mov      ebx, eax                                
+0000000180022CAD  test     eax, eax                                
+0000000180022CAF  jns      0x180022d39                             
+0000000180022CB5  mov      rcx, qword ptr [rip + 0x1238c]          
+0000000180022CBC  cmp      rcx, rbp                                
+0000000180022CBF  je       0x180022d39                             
+0000000180022CC1  test     byte ptr [rcx + 0x1c], 1                
+0000000180022CC5  je       0x180022d0b                             
+0000000180022CC7  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022CCB  jb       0x180022d0b                             
+0000000180022CCD  mov      edx, 0x35                               
+0000000180022CD2  jmp      0x180022cf1                             
+0000000180022CD4  mov      eax, 0xc000000d                         
+0000000180022CD9  mov      ebx, eax                                
+0000000180022CDB  cmp      rcx, rbp                                
+0000000180022CDE  je       0x180022d39                             
+0000000180022CE0  test     byte ptr [rcx + 0x1c], 1                
+0000000180022CE4  je       0x180022d0b                             
+0000000180022CE6  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022CEA  jb       0x180022d0b                             
+0000000180022CEC  mov      edx, 0x33                               
+0000000180022CF1  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022CF5  mov      r9, rdi                                 
+0000000180022CF8  mov      r8, r15                                 
+0000000180022CFB  mov      dword ptr [rsp + 0x20], eax             
+0000000180022CFF  call     0x180009674                               ; WPP_SF_qd
+0000000180022D04  mov      rcx, qword ptr [rip + 0x1233d]          
+0000000180022D0B  cmp      rcx, rbp                                
+0000000180022D0E  je       0x180022d39                             
+0000000180022D10  test     byte ptr [rcx + 0x1c], 0x20             
+0000000180022D14  je       0x180022d39                             
+0000000180022D16  cmp      byte ptr [rcx + 0x19], 2                
+0000000180022D1A  jb       0x180022d39                             
+0000000180022D1C  mov      rcx, qword ptr [rcx + 0x10]             
+0000000180022D20  mov      edx, 0x36                               
+0000000180022D25  mov      dword ptr [rsp + 0x28], ebx             
+0000000180022D29  mov      r9, rdi                                 
+0000000180022D2C  mov      r8, r15                                 
+0000000180022D2F  mov      qword ptr [rsp + 0x20], rsi             
+0000000180022D34  call     0x18000e5cc                               ; WPP_SF_qqd
+0000000180022D39  mov      rbp, qword ptr [rsp + 0x48]             
+0000000180022D3E  mov      eax, ebx                                

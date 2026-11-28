@@ -1,0 +1,155 @@
+V4 descriptor: 765B
+[DBG] collection pending ['0x73']
+[DBG] collection pending ['0x309']
+[DBG] collection pending ['0x316']
+[DBG] collection pending ['0x319']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x202']
+[DBG] collection pending ['0x76']
+[DBG] collection pending ['0x309']
+[DBG] collection pending ['0x316']
+[DBG] collection pending ['0x319']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x202']
+[DBG] collection pending ['0x86']
+[DBG] collection pending ['0x309']
+[DBG] collection pending ['0x316']
+[DBG] collection pending ['0x319']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x202']
+[DBG] collection pending ['0x8a']
+[DBG] collection pending ['0x309']
+[DBG] collection pending ['0x316']
+[DBG] collection pending ['0x319']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x201']
+[DBG] collection pending ['0x202']
+===== V4 =====
+desc 765B, LC nodes=29
+LC1 [App] usage=0x0073 children=6
+  LC2 [Logical] usage=0x0309 children=0
+  LC3 [Logical] usage=0x0316 children=0
+  LC4 [Logical] usage=0x0319 children=0
+  LC5 [Logical] usage=0x0201 children=0
+  LC6 [Logical] usage=0x0201 children=0
+  LC7 [Logical] usage=0x0202 children=0
+LC8 [App] usage=0x0076 children=6
+  LC9 [Logical] usage=0x0309 children=0
+  LC10 [Logical] usage=0x0316 children=0
+  LC11 [Logical] usage=0x0319 children=0
+  LC12 [Logical] usage=0x0201 children=0
+  LC13 [Logical] usage=0x0201 children=0
+  LC14 [Logical] usage=0x0202 children=0
+LC15 [App] usage=0x0086 children=6
+  LC16 [Logical] usage=0x0309 children=0
+  LC17 [Logical] usage=0x0316 children=0
+  LC18 [Logical] usage=0x0319 children=0
+  LC19 [Logical] usage=0x0201 children=0
+  LC20 [Logical] usage=0x0201 children=0
+  LC21 [Logical] usage=0x0202 children=0
+LC22 [App] usage=0x008A children=6
+  LC23 [Logical] usage=0x0309 children=0
+  LC24 [Logical] usage=0x0316 children=0
+  LC25 [Logical] usage=0x0319 children=0
+  LC26 [Logical] usage=0x0201 children=0
+  LC27 [Logical] usage=0x0201 children=0
+  LC28 [Logical] usage=0x0202 children=0
+  -- FEATURE caps --
+    V  rid=1 LC1 usage=0x030E lmin=0 lmax=268435455 size=28 off=10
+    V  rid=1 LC1 usage=0x1452 lmin=0 lmax=65535 size=16 off=38
+    V  rid=1 LC1 usage=0x2452 lmin=-32767 lmax=32767 size=16 off=54
+    V  rid=1 LC1 usage=0x3452 lmin=-32767 lmax=32767 size=16 off=70
+    V  rid=2 LC8 usage=0x030E lmin=0 lmax=268435455 size=28 off=10
+    V  rid=2 LC8 usage=0x1456 lmin=0 lmax=65535 size=16 off=38
+    V  rid=2 LC8 usage=0x2456 lmin=-32767 lmax=32767 size=16 off=54
+    V  rid=2 LC8 usage=0x3456 lmin=-32767 lmax=32767 size=16 off=70
+    V  rid=3 LC15 usage=0x030E lmin=0 lmax=268435455 size=28 off=10
+    V  rid=3 LC15 usage=0x147E lmin=0 lmax=65535 size=16 off=38
+    V  rid=3 LC15 usage=0x247E lmin=-32767 lmax=32767 size=16 off=54
+    V  rid=3 LC15 usage=0x347E lmin=-32767 lmax=32767 size=16 off=70
+    V  rid=4 LC22 usage=0x030E lmin=0 lmax=268435455 size=28 off=10
+    V  rid=4 LC22 usage=0x1483 lmin=0 lmax=65535 size=16 off=38
+    V  rid=4 LC22 usage=0x2483 lmin=-32767 lmax=32767 size=16 off=54
+    V  rid=4 LC22 usage=0x3483 lmin=-32767 lmax=32767 size=16 off=70
+    B  rid=1 LC2 (parent usage=0x0309) U=0x0830-0x0832 lmin=1 lmax=3 size=2 off=0
+    B  rid=1 LC3 (parent usage=0x0316) U=0x0840-0x0841 lmin=1 lmax=2 size=2 off=2
+    B  rid=1 LC4 (parent usage=0x0319) U=0x0850-0x0855 lmin=1 lmax=6 size=3 off=4
+    B  rid=1 LC5 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=7
+    B  rid=1 LC6 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=1 LC7 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=2 LC9 (parent usage=0x0309) U=0x0830-0x0832 lmin=1 lmax=3 size=2 off=0
+    B  rid=2 LC10 (parent usage=0x0316) U=0x0840-0x0841 lmin=1 lmax=2 size=2 off=2
+    B  rid=2 LC11 (parent usage=0x0319) U=0x0850-0x0855 lmin=1 lmax=6 size=3 off=4
+    B  rid=2 LC12 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=7
+    B  rid=2 LC13 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=2 LC14 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=3 LC16 (parent usage=0x0309) U=0x0830-0x0832 lmin=1 lmax=3 size=2 off=0
+    B  rid=3 LC17 (parent usage=0x0316) U=0x0840-0x0841 lmin=1 lmax=2 size=2 off=2
+    B  rid=3 LC18 (parent usage=0x0319) U=0x0850-0x0855 lmin=1 lmax=6 size=3 off=4
+    B  rid=3 LC19 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=7
+    B  rid=3 LC20 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=3 LC21 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=4 LC23 (parent usage=0x0309) U=0x0830-0x0832 lmin=1 lmax=3 size=2 off=0
+    B  rid=4 LC24 (parent usage=0x0316) U=0x0840-0x0841 lmin=1 lmax=2 size=2 off=2
+    B  rid=4 LC25 (parent usage=0x0319) U=0x0850-0x0855 lmin=1 lmax=6 size=3 off=4
+    B  rid=4 LC26 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=7
+    B  rid=4 LC27 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=4 LC28 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+  -- INPUT caps --
+    V  rid=1 LC1 usage=0x0453 size=16 off=6
+    V  rid=1 LC1 usage=0x0454 size=16 off=22
+    V  rid=1 LC1 usage=0x0455 size=16 off=38
+    V  rid=1 LC1 usage=0x0451 size=1 off=54
+    V  rid=2 LC8 usage=0x0457 size=16 off=6
+    V  rid=2 LC8 usage=0x0458 size=16 off=22
+    V  rid=2 LC8 usage=0x0459 size=16 off=38
+    V  rid=3 LC15 usage=0x047F size=16 off=6
+    V  rid=3 LC15 usage=0x0480 size=16 off=22
+    V  rid=3 LC15 usage=0x0481 size=16 off=38
+    V  rid=4 LC22 usage=0x0483 size=16 off=6
+    V  rid=4 LC22 usage=0x0483 size=16 off=22
+    V  rid=4 LC22 usage=0x0483 size=16 off=38
+    V  rid=4 LC22 usage=0x0483 size=16 off=54
+    B  rid=1 LC6 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=1 LC7 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=2 LC13 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=2 LC14 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=3 LC20 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=3 LC21 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+    B  rid=4 LC27 (parent usage=0x0201) U=0x0800-0x0806 lmin=1 lmax=7 size=3 off=0
+    B  rid=4 LC28 (parent usage=0x0202) U=0x0810-0x0815 lmin=1 lmax=6 size=3 off=3
+feature button caps: [('0x830', '0x832', 1, 3, 2), ('0x840', '0x841', 1, 2, 2), ('0x850', '0x855', 1, 6, 3), ('0x800', '0x806', 1, 7, 3), ('0x800', '0x806', 1, 7, 3), ('0x810', '0x815', 1, 6, 3), ('0x830', '0x832', 1, 3, 2), ('0x840', '0x841', 1, 2, 2), ('0x850', '0x855', 1, 6, 3), ('0x800', '0x806', 1, 7, 3), ('0x800', '0x806', 1, 7, 3), ('0x810', '0x815', 1, 6, 3), ('0x830', '0x832', 1, 3, 2), ('0x840', '0x841', 1, 2, 2), ('0x850', '0x855', 1, 6, 3), ('0x800', '0x806', 1, 7, 3), ('0x800', '0x806', 1, 7, 3), ('0x810', '0x815', 1, 6, 3), ('0x830', '0x832', 1, 3, 2), ('0x840', '0x841', 1, 2, 2), ('0x850', '0x855', 1, 6, 3), ('0x800', '0x806', 1, 7, 3), ('0x800', '0x806', 1, 7, 3), ('0x810', '0x815', 1, 6, 3)]
+mode0 feature report: 01 9d 00 00 00 00 00 00 00 00 00 00
+pressed usages: [('0x830', 'LC2'), ('0x801', 'LC5'), ('0x800', 'LC6')]
+1-slot GetUsages per LC scope:
+  LC1: 3 pressed -> 0007 BUFFER_TOO_SMALL
+  LC2: 1 pressed -> ok ['0x830']
+  LC3: 0 pressed -> none
+  LC4: 0 pressed -> none
+  LC5: 1 pressed -> ok ['0x801']
+  LC6: 1 pressed -> ok ['0x800']
+  LC7: 0 pressed -> none
+  LC8: 0 pressed -> none
+  LC9: 0 pressed -> none
+  LC10: 0 pressed -> none
+  LC11: 0 pressed -> none
+  LC12: 0 pressed -> none
+  LC13: 0 pressed -> none
+  LC14: 0 pressed -> none
+  LC15: 0 pressed -> none
+  LC16: 0 pressed -> none
+  LC17: 0 pressed -> none
+  LC18: 0 pressed -> none
+  LC19: 0 pressed -> none
+  LC20: 0 pressed -> none
+  LC21: 0 pressed -> none
+  LC22: 0 pressed -> none
+  LC23: 0 pressed -> none
+  LC24: 0 pressed -> none
+  LC25: 0 pressed -> none
+  LC26: 0 pressed -> none
+  LC27: 0 pressed -> none
+  LC28: 0 pressed -> none

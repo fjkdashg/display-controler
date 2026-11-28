@@ -1,0 +1,470 @@
+0000000180016B30  mov      rax, rsp
+0000000180016B33  mov      qword ptr [rax + 0x10], rbx
+0000000180016B37  mov      qword ptr [rax + 0x18], rsi
+0000000180016B3B  mov      qword ptr [rax + 0x20], rdi
+0000000180016B3F  push     rbp
+0000000180016B40  push     r12
+0000000180016B42  push     r13
+0000000180016B44  push     r14
+0000000180016B46  push     r15
+0000000180016B48  lea      rbp, [rax - 0x2d8]
+0000000180016B4F  sub      rsp, 0x3b0
+0000000180016B56  mov      rax, qword ptr [rip + 0x1e823]  ; ->RVA 35380
+0000000180016B5D  xor      rax, rsp
+0000000180016B60  mov      qword ptr [rbp + 0x2a0], rax
+0000000180016B67  xor      eax, eax
+0000000180016B69  xor      r12d, r12d
+0000000180016B6C  mov      qword ptr [rsp + 0x30], rax
+0000000180016B71  xorps    xmm0, xmm0
+0000000180016B74  movzx    eax, word ptr [rcx + 0x20]
+0000000180016B78  mov      rbx, rcx
+0000000180016B7B  movups   xmmword ptr [rsp + 0x20], xmm0
+0000000180016B80  mov      r8d, r12d
+0000000180016B83  movzx    esi, r12w
+0000000180016B87  lea      rdx, [rax + rax*2]
+0000000180016B8B  mov      rax, qword ptr [rcx + 0x18]
+0000000180016B8F  mov      rcx, qword ptr [rax + 0x68]
+0000000180016B93  movsd    xmm0, qword ptr [rcx + rdx*8 + 0x10]
+0000000180016B99  mov      r14d, dword ptr [rcx + rdx*8]
+0000000180016B9D  movzx    ecx, r14w
+0000000180016BA1  movsd    qword ptr [rbp - 0x70], xmm0
+0000000180016BA6  call     0x180024ac0
+0000000180016BAB  lea      edx, [r12 + 0x13]
+0000000180016BB0  movsxd   r15, eax
+0000000180016BB3  lea      r9, [rip - 0x16bba]  ; ->RVA 0
+0000000180016BBA  mov      r13d, 0xfc
+0000000180016BC0  lea      edi, [rdx - 8]
+0000000180016BC3  test     r8d, r8d
+0000000180016BC6  js       0x180016f87
+0000000180016BCC  movzx    ecx, si
+0000000180016BCF  cmp      ecx, 5
+0000000180016BD2  ja       0x180016e30
+0000000180016BD8  je       0x180016df7
+0000000180016BDE  test     ecx, ecx
+0000000180016BE0  je       0x180016da0
+0000000180016BE6  sub      ecx, 1
+0000000180016BE9  je       0x180016d49
+0000000180016BEF  sub      ecx, 1
+0000000180016BF2  je       0x180016c71
+0000000180016BF4  sub      ecx, 1
+0000000180016BF7  je       0x180016c38
+0000000180016BF9  cmp      ecx, 1
+0000000180016BFC  jne      0x180016f7b
+0000000180016C02  mov      rcx, qword ptr [rbx + 0x18]
+0000000180016C06  lea      rdx, [rsp + 0x20]
+0000000180016C0B  add      rcx, 0x74
+0000000180016C0F  call     0x18001bc18
+0000000180016C14  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016C19  lea      r8, [rbp - 0x60]
+0000000180016C1D  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016C23  lea      rdx, [rip + 0x155d6]  ; ->RVA 2C200
+0000000180016C2A  movaps   xmmword ptr [rbp - 0x60], xmm0
+0000000180016C2E  movsd    qword ptr [rbp - 0x50], xmm1
+0000000180016C33  jmp      0x180016f64
+0000000180016C38  mov      rcx, qword ptr [r9 + r15*8 + 0x29c20]
+0000000180016C40  lea      rdx, [rsp + 0x20]
+0000000180016C45  call     0x18001bc18
+0000000180016C4A  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016C4F  lea      r8, [rsp + 0x40]
+0000000180016C54  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016C5A  lea      rdx, [rip + 0x15247]  ; ->RVA 2BEA8
+0000000180016C61  movaps   xmmword ptr [rsp + 0x40], xmm0
+0000000180016C66  movsd    qword ptr [rsp + 0x50], xmm1
+0000000180016C6C  jmp      0x180016f64
+0000000180016C71  mov      rdi, qword ptr [rbx + 0x18]
+0000000180016C75  mov      eax, 1
+0000000180016C7A  cmp      ax, word ptr [rdi + 0x28]
+0000000180016C7E  jne      0x180016d04
+0000000180016C84  xor      edx, edx
+0000000180016C86  lea      rcx, [rbp + 0xa0]
+0000000180016C8D  mov      r8d, 0x1f8
+0000000180016C93  call     0x180002360
+0000000180016C98  lea      r8, [rdi + 0x65c]
+0000000180016C9F  mov      rdx, r13
+0000000180016CA2  lea      rcx, [rbp + 0xa0]
+0000000180016CA9  call     qword ptr [rip + 0x13f68]  ; api-ms-win-crt-private-l1-1-0.dll!_o_wcscpy_s
+0000000180016CB0  nop      dword ptr [rax + rax]
+0000000180016CB5  test     eax, eax
+0000000180016CB7  jne      0x180016cd6
+0000000180016CB9  lea      r8, [rip + 0x163a4]  ; ->RVA 2D064
+0000000180016CC0  mov      rdx, r13
+0000000180016CC3  lea      rcx, [rbp + 0xa0]
+0000000180016CCA  call     qword ptr [rip + 0x13f3f]  ; api-ms-win-crt-private-l1-1-0.dll!_o_wcscat_s
+0000000180016CD1  nop      dword ptr [rax + rax]
+0000000180016CD6  lea      r8, [rip - 0x16cdd]  ; ->RVA 0
+0000000180016CDD  mov      rdx, r13
+0000000180016CE0  mov      r8, qword ptr [r8 + r15*8 + 0x29cf0]
+0000000180016CE8  lea      rcx, [rbp + 0xa0]
+0000000180016CEF  call     qword ptr [rip + 0x13f1a]  ; api-ms-win-crt-private-l1-1-0.dll!_o_wcscat_s
+0000000180016CF6  nop      dword ptr [rax + rax]
+0000000180016CFB  lea      rcx, [rbp + 0xa0]
+0000000180016D02  jmp      0x180016d0b
+0000000180016D04  lea      rcx, [rdi + 0x65c]
+0000000180016D0B  lea      rdx, [rsp + 0x20]
+0000000180016D10  call     0x18001bc18
+0000000180016D15  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016D1A  lea      r8, [rsp + 0x40]
+0000000180016D1F  mov      rcx, rbx
+0000000180016D22  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016D28  lea      rdx, [rip + 0x14c71]  ; ->RVA 2B9A0
+0000000180016D2F  movaps   xmmword ptr [rsp + 0x40], xmm0
+0000000180016D34  movsd    qword ptr [rsp + 0x50], xmm1
+0000000180016D3A  call     0x18001717c
+0000000180016D3F  mov      edi, 0xb
+0000000180016D44  jmp      0x180016f6c
+0000000180016D49  movzx    edx, r14w
+0000000180016D4D  lea      rcx, [rbp + 0x60]
+0000000180016D51  call     0x1800249dc
+0000000180016D56  lea      rdx, [rsp + 0x20]
+0000000180016D5B  lea      rcx, [rbp + 0x80]
+0000000180016D62  movups   xmm1, xmmword ptr [rax]
+0000000180016D65  movdqu   xmmword ptr [rbp + 0x80], xmm1
+0000000180016D6D  call     qword ptr [rip + 0x13b44]  ; PROPSYS.dll!InitPropVariantFromCLSID
+0000000180016D74  nop      dword ptr [rax + rax]
+0000000180016D79  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016D7E  lea      r8, [rsp + 0x60]
+0000000180016D83  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016D89  lea      rdx, [rip + 0x15248]  ; ->RVA 2BFD8
+0000000180016D90  movaps   xmmword ptr [rsp + 0x60], xmm0
+0000000180016D95  movsd    qword ptr [rsp + 0x70], xmm1
+0000000180016D9B  jmp      0x180016f64
+0000000180016DA0  movzx    edx, r14w
+0000000180016DA4  lea      rcx, [rbp + 0x70]
+0000000180016DA8  call     0x180024c18
+0000000180016DAD  lea      rdx, [rsp + 0x20]
+0000000180016DB2  lea      rcx, [rbp + 0x90]
+0000000180016DB9  movups   xmm1, xmmword ptr [rax]
+0000000180016DBC  movdqu   xmmword ptr [rbp + 0x90], xmm1
+0000000180016DC4  call     qword ptr [rip + 0x13aed]  ; PROPSYS.dll!InitPropVariantFromCLSID
+0000000180016DCB  nop      dword ptr [rax + rax]
+0000000180016DD0  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016DD5  lea      r8, [rsp + 0x60]
+0000000180016DDA  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016DE0  lea      rdx, [rip + 0x15631]  ; ->RVA 2C418
+0000000180016DE7  movaps   xmmword ptr [rsp + 0x60], xmm0
+0000000180016DEC  movsd    qword ptr [rsp + 0x70], xmm1
+0000000180016DF2  jmp      0x180016f64
+0000000180016DF7  mov      rcx, qword ptr [rbx + 0x18]
+0000000180016DFB  lea      rdx, [rsp + 0x20]
+0000000180016E00  add      rcx, 0x26c
+0000000180016E07  call     0x18001bc18
+0000000180016E0C  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016E11  lea      r8, [rbp - 0x40]
+0000000180016E15  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016E1B  lea      rdx, [rip + 0x1530e]  ; ->RVA 2C130
+0000000180016E22  movaps   xmmword ptr [rbp - 0x40], xmm0
+0000000180016E26  movsd    qword ptr [rbp - 0x30], xmm1
+0000000180016E2B  jmp      0x180016f64
+0000000180016E30  sub      ecx, 6
+0000000180016E33  je       0x180016f2d
+0000000180016E39  sub      ecx, 1
+0000000180016E3C  je       0x180016eeb
+0000000180016E42  sub      ecx, 1
+0000000180016E45  je       0x180016eb5
+0000000180016E47  sub      ecx, 1
+0000000180016E4A  je       0x180016e86
+0000000180016E4C  cmp      ecx, 1
+0000000180016E4F  jne      0x180016f7b
+0000000180016E55  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016E5B  lea      r8, [rbp - 0x20]
+0000000180016E5F  mov      word ptr [rsp + 0x20], dx
+0000000180016E64  lea      rdx, [rip + 0x15b5d]  ; ->RVA 2C9C8
+0000000180016E6B  mov      dword ptr [rsp + 0x28], 2
+0000000180016E73  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016E78  movsd    qword ptr [rbp - 0x10], xmm1
+0000000180016E7D  movaps   xmmword ptr [rbp - 0x20], xmm0
+0000000180016E81  jmp      0x180016f64
+0000000180016E86  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016E8C  lea      r8, [rbp]
+0000000180016E90  mov      word ptr [rsp + 0x20], di
+0000000180016E95  lea      rdx, [rip + 0x15afc]  ; ->RVA 2C998
+0000000180016E9C  mov      word ptr [rsp + 0x28], r12w
+0000000180016EA2  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016EA7  movsd    qword ptr [rbp + 0x10], xmm1
+0000000180016EAC  movaps   xmmword ptr [rbp], xmm0
+0000000180016EB0  jmp      0x180016f64
+0000000180016EB5  mov      rcx, qword ptr [rbx + 0x18]
+0000000180016EB9  lea      rdx, [rsp + 0x20]
+0000000180016EBE  add      rcx, 0x464
+0000000180016EC5  call     0x18001bc18
+0000000180016ECA  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016ECF  lea      r8, [rbp + 0x20]
+0000000180016ED3  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016ED9  lea      rdx, [rip + 0x15aa0]  ; ->RVA 2C980
+0000000180016EE0  movaps   xmmword ptr [rbp + 0x20], xmm0
+0000000180016EE4  movsd    qword ptr [rbp + 0x30], xmm1
+0000000180016EE9  jmp      0x180016f64
+0000000180016EEB  mov      rcx, qword ptr [rbx + 0xc8]
+0000000180016EF2  call     qword ptr [rip + 0x13a27]  ; SensorsUtilsV2.dll!CollectionsListGetMarshalledSize
+0000000180016EF9  nop      dword ptr [rax + rax]
+0000000180016EFE  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016F04  lea      r8, [rbp + 0x40]
+0000000180016F08  mov      ecx, 0x13
+0000000180016F0D  mov      dword ptr [rsp + 0x28], eax
+0000000180016F11  mov      word ptr [rsp + 0x20], cx
+0000000180016F16  lea      rdx, [rip + 0x15383]  ; ->RVA 2C2A0
+0000000180016F1D  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016F22  movsd    qword ptr [rbp + 0x50], xmm1
+0000000180016F27  movaps   xmmword ptr [rbp + 0x40], xmm0
+0000000180016F2B  jmp      0x180016f64
+0000000180016F2D  lea      rcx, [rbx + 0x564]
+0000000180016F34  lea      rdx, [rsp + 0x20]
+0000000180016F39  call     qword ptr [rip + 0x13978]  ; PROPSYS.dll!InitPropVariantFromCLSID
+0000000180016F40  nop      dword ptr [rax + rax]
+0000000180016F45  movups   xmm0, xmmword ptr [rsp + 0x20]
+0000000180016F4A  lea      r8, [rbp - 0x80]
+0000000180016F4E  movsd    xmm1, qword ptr [rsp + 0x30]
+0000000180016F54  lea      rdx, [rip + 0x158cd]  ; ->RVA 2C828
+0000000180016F5B  movaps   xmmword ptr [rbp - 0x80], xmm0
+0000000180016F5F  movsd    qword ptr [rbp - 0x70], xmm1
+0000000180016F64  mov      rcx, rbx
+0000000180016F67  call     0x18001717c
+0000000180016F6C  mov      r8d, eax
+0000000180016F6F  lea      r9, [rip - 0x16f76]  ; ->RVA 0
+0000000180016F76  mov      edx, 0x13
+0000000180016F7B  inc      si
+0000000180016F7E  cmp      si, di
+0000000180016F81  jb       0x180016bc3
+0000000180016F87  mov      eax, r8d
+0000000180016F8A  mov      rcx, qword ptr [rbp + 0x2a0]
+0000000180016F91  xor      rcx, rsp
+0000000180016F94  call     0x180001660
+0000000180016F99  lea      r11, [rsp + 0x3b0]
+0000000180016FA1  mov      rbx, qword ptr [r11 + 0x38]
+0000000180016FA5  mov      rsi, qword ptr [r11 + 0x40]
+0000000180016FA9  mov      rdi, qword ptr [r11 + 0x48]
+0000000180016FAD  mov      rsp, r11
+0000000180016FB0  pop      r15
+0000000180016FB2  pop      r14
+0000000180016FB4  pop      r13
+0000000180016FB6  pop      r12
+0000000180016FB8  pop      rbp
+0000000180016FB9  ret      
+0000000180016FBA  int3     
+0000000180016FBB  int3     
+0000000180016FBC  int3     
+0000000180016FBD  int3     
+0000000180016FBE  int3     
+0000000180016FBF  int3     
+0000000180016FC0  int3     
+0000000180016FC1  int3     
+0000000180016FC2  int3     
+0000000180016FC3  int3     
+0000000180016FC4  int3     
+0000000180016FC5  int3     
+0000000180016FC6  int3     
+0000000180016FC7  int3     
+0000000180016FC8  int3     
+0000000180016FC9  int3     
+0000000180016FCA  int3     
+0000000180016FCB  int3     
+0000000180016FCC  int3     
+0000000180016FCD  int3     
+0000000180016FCE  int3     
+0000000180016FCF  int3     
+0000000180016FD0  mov      qword ptr [rsp + 8], rbx
+0000000180016FD5  push     rdi
+0000000180016FD6  sub      rsp, 0x40
+0000000180016FDA  lea      rax, [rip + 0x15ad7]  ; ->RVA 2CAB8
+0000000180016FE1  mov      rdi, rcx
+0000000180016FE4  mov      qword ptr [rsp + 0x30], rax
+0000000180016FE9  lea      rdx, [rsp + 0x30]
+0000000180016FEE  mov      eax, 0x40
+0000000180016FF3  mov      word ptr [rsp + 0x38], ax
+0000000180016FF8  mov      rax, qword ptr [rcx]
+0000000180016FFB  mov      rax, qword ptr [rax + 0xb0]
+0000000180017002  call     0x180028010  ; (ILT thunk)
+0000000180017007  mov      ebx, eax
+0000000180017009  test     eax, eax
+000000018001700B  jns      0x180017043
+000000018001700D  mov      rcx, qword ptr [rip + 0x1e034]  ; ->RVA 35048
+0000000180017014  lea      rax, [rip + 0x1e02d]  ; ->RVA 35048
+000000018001701B  cmp      rcx, rax
+000000018001701E  je       0x180017043
+0000000180017020  test     byte ptr [rcx + 0x1c], 2
+0000000180017024  je       0x180017043
+0000000180017026  mov      r9, qword ptr [rdi + 0x28]
+000000018001702A  lea      r8, [rip + 0x1650f]  ; ->RVA 2D540
+0000000180017031  mov      rcx, qword ptr [rcx + 0x10]
+0000000180017035  mov      edx, 0x3b
+000000018001703A  mov      dword ptr [rsp + 0x20], ebx
+000000018001703E  call     0x180009674
+0000000180017043  mov      eax, ebx
+0000000180017045  mov      rbx, qword ptr [rsp + 0x50]
+000000018001704A  add      rsp, 0x40
+000000018001704E  pop      rdi
+000000018001704F  ret      
+0000000180017050  int3     
+0000000180017051  int3     
+0000000180017052  int3     
+0000000180017053  int3     
+0000000180017054  int3     
+0000000180017055  int3     
+0000000180017056  int3     
+0000000180017057  int3     
+0000000180017058  mov      r11, rsp
+000000018001705B  mov      qword ptr [r11 + 8], rbx
+000000018001705F  mov      qword ptr [r11 + 0x10], rbp
+0000000180017063  mov      qword ptr [r11 + 0x18], rsi
+0000000180017067  push     rdi
+0000000180017068  sub      rsp, 0x70
+000000018001706C  mov      r8, qword ptr [rcx + 0xc0]
+0000000180017073  xorps    xmm0, xmm0
+0000000180017076  movups   xmmword ptr [rsp + 0x30], xmm0
+000000018001707B  xor      eax, eax
+000000018001707D  mov      rsi, rdx
+0000000180017080  mov      qword ptr [r11 - 0x38], rax
+0000000180017084  mov      rdi, rcx
+0000000180017087  movzx    eax, word ptr [rdx + 8]
+000000018001708B  lea      rdx, [r11 - 0x28]
+000000018001708F  movsd    xmm1, qword ptr [rsp + 0x40]
+0000000180017095  mov      rcx, qword ptr [rsi]
+0000000180017098  mov      word ptr [rsp + 0x30], ax
+000000018001709D  movups   xmm0, xmmword ptr [rsp + 0x30]
+00000001800170A2  movsd    qword ptr [rsp + 0x60], xmm1
+00000001800170A8  movaps   xmmword ptr [rsp + 0x50], xmm0
+00000001800170AD  call     0x1800269c0
+00000001800170B2  mov      ebp, eax
+00000001800170B4  test     eax, eax
+00000001800170B6  js       0x18001715a
+00000001800170BC  mov      rcx, qword ptr [rsi]
+00000001800170BF  call     0x18001c9c0
+00000001800170C4  test     al, al
+00000001800170C6  je       0x180017115
+00000001800170C8  mov      rbx, qword ptr [rip + 0x1df79]  ; ->RVA 35048
+00000001800170CF  lea      rdx, [rip + 0x1df72]  ; ->RVA 35048
+00000001800170D6  cmp      rbx, rdx
+00000001800170D9  je       0x18001710d
+00000001800170DB  test     byte ptr [rbx + 0x1c], 1
+00000001800170DF  je       0x18001710d
+00000001800170E1  cmp      byte ptr [rbx + 0x19], 5
+00000001800170E5  jb       0x18001710d
+00000001800170E7  mov      rcx, qword ptr [rsi]
+00000001800170EA  call     0x180024550
+00000001800170EF  mov      r9, qword ptr [rdi + 0x28]
+00000001800170F3  lea      r8, [rip + 0x16446]  ; ->RVA 2D540
+00000001800170FA  mov      rcx, qword ptr [rbx + 0x10]
+00000001800170FE  mov      edx, 0xa5
+0000000180017103  mov      qword ptr [rsp + 0x20], rax
+0000000180017108  call     0x18000b948
+000000018001710D  inc      dword ptr [rdi + 0xb0]
+0000000180017113  jmp      0x18001715a
+0000000180017115  mov      rbx, qword ptr [rip + 0x1df2c]  ; ->RVA 35048
+000000018001711C  lea      rdx, [rip + 0x1df25]  ; ->RVA 35048
+0000000180017123  cmp      rbx, rdx
+0000000180017126  je       0x18001715a
+0000000180017128  test     byte ptr [rbx + 0x1c], 1
+000000018001712C  je       0x18001715a
+000000018001712E  cmp      byte ptr [rbx + 0x19], 5
+0000000180017132  jb       0x18001715a
+0000000180017134  mov      rcx, qword ptr [rsi]
+0000000180017137  call     0x180024550
+000000018001713C  mov      r9, qword ptr [rdi + 0x28]
+0000000180017140  lea      r8, [rip + 0x163f9]  ; ->RVA 2D540
+0000000180017147  mov      rcx, qword ptr [rbx + 0x10]
+000000018001714B  mov      edx, 0xa6
+0000000180017150  mov      qword ptr [rsp + 0x20], rax
+0000000180017155  call     0x18000b948
+000000018001715A  lea      r11, [rsp + 0x70]
+000000018001715F  mov      eax, ebp
+0000000180017161  mov      rbx, qword ptr [r11 + 0x10]
+0000000180017165  mov      rbp, qword ptr [r11 + 0x18]
+0000000180017169  mov      rsi, qword ptr [r11 + 0x20]
+000000018001716D  mov      rsp, r11
+0000000180017170  pop      rdi
+0000000180017171  ret      
+0000000180017172  int3     
+0000000180017173  int3     
+0000000180017174  int3     
+0000000180017175  int3     
+0000000180017176  int3     
+0000000180017177  int3     
+0000000180017178  int3     
+0000000180017179  int3     
+000000018001717A  int3     
+000000018001717B  int3     
+000000018001717C  mov      rax, rsp
+000000018001717F  mov      qword ptr [rax + 8], rbx
+0000000180017183  mov      qword ptr [rax + 0x10], rbp
+0000000180017187  mov      qword ptr [rax + 0x18], rsi
+000000018001718B  push     rdi
+000000018001718C  sub      rsp, 0x50
+0000000180017190  movaps   xmm0, xmmword ptr [r8]
+0000000180017194  mov      rsi, rdx
+0000000180017197  movsd    xmm1, qword ptr [r8 + 0x10]
+000000018001719D  lea      rdx, [rax - 0x28]
+00000001800171A1  mov      r8, qword ptr [rcx + 0xc0]
+00000001800171A8  mov      rdi, rcx
+00000001800171AB  mov      rcx, rsi
+00000001800171AE  movaps   xmmword ptr [rax - 0x28], xmm0
+00000001800171B2  movsd    qword ptr [rax - 0x18], xmm1
+00000001800171B7  call     0x1800269c0
+00000001800171BC  mov      ebp, eax
+00000001800171BE  test     eax, eax
+00000001800171C0  js       0x180017264
+00000001800171C6  mov      rcx, rsi
+00000001800171C9  call     0x18001c9c0
+00000001800171CE  test     al, al
+00000001800171D0  je       0x18001721f
+00000001800171D2  mov      rbx, qword ptr [rip + 0x1de6f]  ; ->RVA 35048
+00000001800171D9  lea      rcx, [rip + 0x1de68]  ; ->RVA 35048
+00000001800171E0  cmp      rbx, rcx
+00000001800171E3  je       0x180017217
+00000001800171E5  test     byte ptr [rbx + 0x1c], 1
+00000001800171E9  je       0x180017217
+00000001800171EB  cmp      byte ptr [rbx + 0x19], 5
+00000001800171EF  jb       0x180017217
+00000001800171F1  mov      rcx, rsi
+00000001800171F4  call     0x180024550
+00000001800171F9  mov      r9, qword ptr [rdi + 0x28]
+00000001800171FD  lea      r8, [rip + 0x1633c]  ; ->RVA 2D540
+0000000180017204  mov      rcx, qword ptr [rbx + 0x10]
+0000000180017208  mov      edx, 0xa7
+000000018001720D  mov      qword ptr [rsp + 0x20], rax
+0000000180017212  call     0x18000b948
+0000000180017217  inc      dword ptr [rdi + 0xb0]
+000000018001721D  jmp      0x180017264
+000000018001721F  mov      rbx, qword ptr [rip + 0x1de22]  ; ->RVA 35048
+0000000180017226  lea      rcx, [rip + 0x1de1b]  ; ->RVA 35048
+000000018001722D  cmp      rbx, rcx
+0000000180017230  je       0x180017264
+0000000180017232  test     byte ptr [rbx + 0x1c], 1
+0000000180017236  je       0x180017264
+0000000180017238  cmp      byte ptr [rbx + 0x19], 5
+000000018001723C  jb       0x180017264
+000000018001723E  mov      rcx, rsi
+0000000180017241  call     0x180024550
+0000000180017246  mov      r9, qword ptr [rdi + 0x28]
+000000018001724A  lea      r8, [rip + 0x162ef]  ; ->RVA 2D540
+0000000180017251  mov      rcx, qword ptr [rbx + 0x10]
+0000000180017255  mov      edx, 0xa8
+000000018001725A  mov      qword ptr [rsp + 0x20], rax
+000000018001725F  call     0x18000b948
+0000000180017264  mov      rbx, qword ptr [rsp + 0x60]
+0000000180017269  mov      eax, ebp
+000000018001726B  mov      rbp, qword ptr [rsp + 0x68]
+0000000180017270  mov      rsi, qword ptr [rsp + 0x70]
+0000000180017275  add      rsp, 0x50
+0000000180017279  pop      rdi
+000000018001727A  ret      
+000000018001727B  int3     
+000000018001727C  int3     
+000000018001727D  int3     
+000000018001727E  int3     
+000000018001727F  int3     
+0000000180017280  int3     
+0000000180017281  int3     
+0000000180017282  int3     
+0000000180017283  int3     
+0000000180017284  int3     
+0000000180017285  int3     
+0000000180017286  int3     
+0000000180017287  int3     
+0000000180017288  int3     
+0000000180017289  int3     
+000000018001728A  int3     
+000000018001728B  int3     
+000000018001728C  int3     
+000000018001728D  int3     
+000000018001728E  int3     
+000000018001728F  int3     

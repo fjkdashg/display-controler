@@ -1,0 +1,70 @@
+000000018001A060  adc      byte ptr [rbp + r9*4 + 5], cl           
+000000018001A065  xlatb                                            
+000000018001A066  xor      al, 1                                   
+000000018001A068  add      byte ptr [rcx + 0xf282444], cl          
+000000018001A06E  mov      bh, 0x47                                
+000000018001A070  and      byte ptr [rsi - 0x77], ah               
+000000018001A073  and      al, 0x20                                
+000000018001A076  call     0x18000b7ac                               ; WPP_SF_qHd
+000000018001A07B  mov      r10, qword ptr [rip + 0x1afc6]          
+000000018001A082  lea      r12, [rip + 0x1afbf]                    
+000000018001A089  test     ebx, ebx                                
+000000018001A08B  jns      0x18001a80a                             
+000000018001A091  jmp      0x18001a7e1                             
+000000018001A096  movzx    eax, word ptr [r12]                     
+000000018001A09B  add      word ptr [rdi + 0x57c], ax              
+000000018001A0A2  mov      rax, qword ptr [r14]                    
+000000018001A0A5  mov      r8, qword ptr [rdi + 0x28]              
+000000018001A0A9  mov      cl, byte ptr [rax + 2]                  
+000000018001A0AC  mov      rax, qword ptr [rdi + 0x18]             
+000000018001A0B0  mov      byte ptr [rdi + 0x498], cl              
+000000018001A0B6  lea      rcx, [rdi + 0x4a0]                      
+000000018001A0BD  mov      dword ptr [rdi + 0x49c], esi            
+000000018001A0C3  movups   xmm2, xmmword ptr [rax + 0x28]          
+000000018001A0C7  pextrw   eax, xmm2, 4                            
+000000018001A0CC  movzx    edx, ax                                 
+000000018001A0CF  mov      word ptr [rdi + 0x4a8], ax              
+000000018001A0D6  call     0x180026a2c                               ; ?AllocateBuffer@@YAJPEAPEAX_KPEAX@Z
+000000018001A0DB  mov      ebx, eax                                
+000000018001A0DD  test     eax, eax                                
+000000018001A0DF  js       0x18001a7d3                             
+000000018001A0E5  movzx    eax, word ptr [rdi + 0x20]              
+000000018001A0E9  mov      rcx, qword ptr [rdi + 0x18]             
+000000018001A0ED  lea      rdx, [rax + rax*2]                      
+000000018001A0F1  mov      rax, qword ptr [rcx + 0x68]             
+000000018001A0F5  mov      rcx, rdi                                
+000000018001A0F8  mov      rbx, qword ptr [rax + rdx*8]            
+000000018001A0FC  movsd    xmm0, qword ptr [rax + rdx*8 + 0x10]    
+000000018001A102  movzx    eax, word ptr [r12]                     
+000000018001A107  shr      rbx, 0x30                               
+000000018001A10B  add      ebx, eax                                
+000000018001A10D  movsd    qword ptr [rbp - 0x39], xmm0            
+000000018001A112  mov      rax, qword ptr [rdi]                    
+000000018001A115  mov      rax, qword ptr [rax + 0xf8]             
+000000018001A11C  call     0x180028010                               ; _guard_dispatch_icall$thunk$10345483385596137414
+000000018001A121  mov      r8, qword ptr [rdi + 0x28]              
+000000018001A125  lea      ecx, [rbx + 0xb]                        
+000000018001A128  add      ecx, eax                                
+000000018001A12A  lea      rsi, [rdi + 0xc0]                       
+000000018001A131  cmp      dword ptr [rdi + 8], 5                  
+000000018001A135  lea      eax, [rcx + 2]                          
+000000018001A138  cmovne   eax, ecx                                
+000000018001A13B  mov      rcx, rsi                                
+000000018001A13E  lea      r15d, [rax + rax*2]                     
+000000018001A142  shl      r15d, 4                                 
+000000018001A146  add      r15d, 8                                 
+000000018001A14A  mov      edx, r15d                               
+000000018001A14D  mov      r13d, r15d                              
+000000018001A150  call     0x180026a2c                               ; ?AllocateBuffer@@YAJPEAPEAX_KPEAX@Z
+000000018001A155  mov      ebx, eax                                
+000000018001A157  test     eax, eax                                
+000000018001A159  js       0x18001a7d3                             
+000000018001A15F  mov      rbx, qword ptr [rsi]                    
+000000018001A162  mov      r8d, r13d                               
+000000018001A165  mov      rcx, rbx                                
+000000018001A168  xor      edx, edx                                
+000000018001A16A  call     0x180002360                               ; memset
+000000018001A16F  and      dword ptr [rbx + 4], 0                  
+000000018001A173  mov      rcx, rdi                                
+000000018001A176  mov      dword ptr [rbx], r15d                   
+000000018001A179  mov      rax, qword ptr [rdi + 0xc8]             

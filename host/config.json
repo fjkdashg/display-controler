@@ -1,0 +1,12 @@
+{
+  "_说明": "port=auto 时自动挑选第一个 USB 串口；装好后建议改成固定的 COM 口号（如 COM7）",
+  "port": "auto",
+  "baud": 115200,
+  "device": null,
+  "enabled": true,
+  "confirm_ms": 400,
+  "cooldown_ms": 1500,
+  "sync_on_start": true,
+  "reconnect_delay_s": 3,
+  "log_file": "logs/service.log"
+}

@@ -1,0 +1,132 @@
+000000018001F598  mov      rax, rsp
+000000018001F59B  mov      qword ptr [rax + 0x10], rbx
+000000018001F59F  mov      qword ptr [rax + 0x18], rbp
+000000018001F5A3  mov      qword ptr [rax + 0x20], rsi
+000000018001F5A7  push     r14
+000000018001F5A9  sub      rsp, 0x30
+000000018001F5AD  mov      dl, byte ptr [rcx + 0x630]
+000000018001F5B3  lea      r8, [rax + 8]
+000000018001F5B7  mov      rbx, rcx
+000000018001F5BA  mov      dword ptr [rax + 8], 1
+000000018001F5C1  mov      byte ptr [rcx + 0x88], 1
+000000018001F5C8  call     0x18001fef8  ; ?UpdateState@CSensor@@IEAAJ_NPEAW4HidPowerState@@@Z
+000000018001F5CD  cmp      byte ptr [rbx + 0x550], 0
+000000018001F5D4  mov      r14d, eax
+000000018001F5D7  je       0x18001f73d
+000000018001F5DD  mov      rcx, qword ptr [rip + 0x15a64]
+000000018001F5E4  lea      rsi, [rip + 0x15a5d]
+000000018001F5EB  lea      rbp, [rip + 0xdf4e]
+000000018001F5F2  cmp      rcx, rsi
+000000018001F5F5  je       0x18001f61f
+000000018001F5F7  test     byte ptr [rcx + 0x1c], 1
+000000018001F5FB  je       0x18001f61f
+000000018001F5FD  cmp      byte ptr [rcx + 0x19], 4
+000000018001F601  jb       0x18001f61f
+000000018001F603  mov      r9, qword ptr [rbx + 0x28]
+000000018001F607  mov      edx, 0xbc
+000000018001F60C  mov      rcx, qword ptr [rcx + 0x10]
+000000018001F610  mov      r8, rbp
+000000018001F613  call     0x18000c2b4  ; WPP_SF_q
+000000018001F618  mov      rcx, qword ptr [rip + 0x15a29]
+000000018001F61F  cmp      byte ptr [rbx + 0x574], 0
+000000018001F626  je       0x18001f725
+000000018001F62C  cmp      rcx, rsi
+000000018001F62F  je       0x18001f659
+000000018001F631  test     byte ptr [rcx + 0x1c], 1
+000000018001F635  je       0x18001f659
+000000018001F637  cmp      byte ptr [rcx + 0x19], 4
+000000018001F63B  jb       0x18001f659
+000000018001F63D  mov      r9, qword ptr [rbx + 0x28]
+000000018001F641  mov      edx, 0xbd
+000000018001F646  mov      rcx, qword ptr [rcx + 0x10]
+000000018001F64A  mov      r8, rbp
+000000018001F64D  call     0x18000c2b4  ; WPP_SF_q
+000000018001F652  mov      rcx, qword ptr [rip + 0x159ef]
+000000018001F659  cmp      byte ptr [rbx + 0x551], 0
+000000018001F660  jne      0x18001f70d
+000000018001F666  cmp      rcx, rsi
+000000018001F669  je       0x18001f68c
+000000018001F66B  test     byte ptr [rcx + 0x1c], 1
+000000018001F66F  je       0x18001f68c
+000000018001F671  cmp      byte ptr [rcx + 0x19], 4
+000000018001F675  jb       0x18001f68c
+000000018001F677  mov      r9, qword ptr [rbx + 0x28]
+000000018001F67B  mov      edx, 0xbe
+000000018001F680  mov      rcx, qword ptr [rcx + 0x10]
+000000018001F684  mov      r8, rbp
+000000018001F687  call     0x18000c2b4  ; WPP_SF_q
+000000018001F68C  mov      rcx, qword ptr [rbx + 0x18]
+000000018001F690  call     0x18000e0e0  ; ?RequestToArmForWake@CHidManager@@QEAAJXZ
+000000018001F695  mov      r14d, eax
+000000018001F698  test     eax, eax
+000000018001F69A  js       0x18001f6d4
+000000018001F69C  mov      byte ptr [rbx + 0x551], 1
+000000018001F6A3  mov      rcx, qword ptr [rip + 0x1599e]
+000000018001F6AA  cmp      rcx, rsi
+000000018001F6AD  je       0x18001f775
+000000018001F6B3  test     byte ptr [rcx + 0x1c], 1
+000000018001F6B7  je       0x18001f775
+000000018001F6BD  cmp      byte ptr [rcx + 0x19], 4
+000000018001F6C1  jb       0x18001f775
+000000018001F6C7  mov      edx, 0xbf
+000000018001F6CC  mov      r8, rbp
+000000018001F6CF  jmp      0x18001f768
+000000018001F6D4  mov      rcx, qword ptr [rip + 0x1596d]
+000000018001F6DB  cmp      rcx, rsi
+000000018001F6DE  je       0x18001f775
+000000018001F6E4  test     byte ptr [rcx + 0x1c], 2
+000000018001F6E8  je       0x18001f775
+000000018001F6EE  mov      r9, qword ptr [rbx + 0x28]
+000000018001F6F2  mov      edx, 0xc0
+000000018001F6F7  mov      rcx, qword ptr [rcx + 0x10]
+000000018001F6FB  mov      r8, rbp
+000000018001F6FE  mov      dword ptr [rsp + 0x28], eax
+000000018001F702  mov      dword ptr [rsp + 0x20], eax
+000000018001F706  call     0x18000b8e8  ; WPP_SF_qdd
+000000018001F70B  jmp      0x18001f775
+000000018001F70D  cmp      rcx, rsi
+000000018001F710  je       0x18001f775
+000000018001F712  test     byte ptr [rcx + 0x1c], 1
+000000018001F716  je       0x18001f775
+000000018001F718  cmp      byte ptr [rcx + 0x19], 4
+000000018001F71C  jb       0x18001f775
+000000018001F71E  mov      edx, 0xc1
+000000018001F723  jmp      0x18001f6cc
+000000018001F725  cmp      rcx, rsi
+000000018001F728  je       0x18001f775
+000000018001F72A  test     byte ptr [rcx + 0x1c], 1
+000000018001F72E  je       0x18001f775
+000000018001F730  cmp      byte ptr [rcx + 0x19], 4
+000000018001F734  jb       0x18001f775
+000000018001F736  mov      edx, 0xc2
+000000018001F73B  jmp      0x18001f6cc
+000000018001F73D  mov      rcx, qword ptr [rip + 0x15904]
+000000018001F744  lea      rsi, [rip + 0x158fd]
+000000018001F74B  cmp      rcx, rsi
+000000018001F74E  je       0x18001f775
+000000018001F750  test     byte ptr [rcx + 0x1c], 1
+000000018001F754  je       0x18001f775
+000000018001F756  cmp      byte ptr [rcx + 0x19], 4
+000000018001F75A  jb       0x18001f775
+000000018001F75C  mov      edx, 0xc3
+000000018001F761  lea      r8, [rip + 0xddd8]
+000000018001F768  mov      r9, qword ptr [rbx + 0x28]
+000000018001F76C  mov      rcx, qword ptr [rcx + 0x10]
+000000018001F770  call     0x18000c2b4  ; WPP_SF_q
+000000018001F775  mov      rbx, qword ptr [rsp + 0x48]
+000000018001F77A  mov      eax, r14d
+000000018001F77D  mov      rbp, qword ptr [rsp + 0x50]
+000000018001F782  mov      rsi, qword ptr [rsp + 0x58]
+000000018001F787  add      rsp, 0x30
+000000018001F78B  pop      r14
+000000018001F78D  ret      
+000000018001F78E  int3     
+000000018001F78F  int3     
+000000018001F790  int3     
+000000018001F791  int3     
+000000018001F792  int3     
+000000018001F793  int3     
+000000018001F794  int3     
+000000018001F795  int3     
+000000018001F796  int3     
+000000018001F797  int3     

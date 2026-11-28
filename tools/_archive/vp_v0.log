@@ -1,0 +1,71 @@
+[cdc] rch=V2, 1 sensors)
+I (1439) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [95 90 01 00 00 ...]
+I (4310) app: quad 1 -> 0 (angle 18.0)
+I (6619) hid: burst #50 sent (1 reports)
+I (8244) app: quad 0 -> 3 (angle 270.9)
+I (10067) app: quad 3 -> 1 (angle 71.1)
+I I (22968) hid: burst #200 sent (1 reports)
+
+=== keep 模式：直接对当前变体做 ETW+WinRT 验证 ===
+--- WinRT 测试输出 ---
+=== WinRT GetDefault() ===
+Accelerometer   : NULL
+Gyrometer       : NULL
+Inclinometer    : \\?\HID#VID_303A&PID_1010&MI_02#7&15858658&0&0000#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{41C00C76-4A90-4967-9082-D1E6598A1324}
+Orientation     : \\?\HID#VID_303A&PID_1010&MI_02#7&15858658&0&0000#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{41C00C76-4A90-4967-9082-D1E6598A1324}
+SimpleOrient    : NULL
+
+=== GetCurrentReading() ===
+Accelerometer : no device
+Gyrometer : no device
+Inclinometer : NULL
+Orientation : NULL
+
+=== ReadingChanged ���� (15 ��) ===
+�����ѽ�������ʼ��������ת�����ӣ�...
+
+�յ� ReadingChanged �¼�: 0 ��
+���һ�ζ���: NONE
+
+��ɡ�
+
+Exception in thread Thread-5 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 0: invalid continuation byte
+Exception in thread Thread-7 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ander\.workbuddy\binaries\python\versions\3.13.12\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 2: invalid continuation byte
+--- ETW 事件统计 ---
+  事件 1020  0x00000000  x1
+  事件 1026  0x00000000  x2
+  事件 1036  0x00000000  x3
+  事件 1037  0x00000000  x4
+  事件 1038  0x00000000  x4
+  事件 1039  0x00000000  x1
+  事件 1040  0x00000000  x2
+  事件 1101  0x00000000  x2
+  事件 1102  0x00000000  x2
+  事件 1104  0x00000000  x2
+  事件 1105  0x00000000  x2
+
+!!! Start/SetDataInterval 仍失败: [('1020', '0x00000000'), ('1026', '0x00000000')]

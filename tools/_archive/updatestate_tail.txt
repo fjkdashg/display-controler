@@ -1,0 +1,139 @@
+0000000180020510  inc      bx
+0000000180020513  cmp      bx, word ptr [rdi + 0x46c]
+000000018002051A  jb       0x180020466
+0000000180020520  xor      r13d, r13d
+0000000180020523  lea      rbx, [rdi + 0x4b0]
+000000018002052A  mov      rcx, rbx
+000000018002052D  call     0x18001b3f0  ; ?GetStartPosition@?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEBAPEAU__POSITION@@XZ
+0000000180020532  mov      qword ptr [rsp + 0x70], rax
+0000000180020537  test     rax, rax
+000000018002053A  je       0x1800205b5
+000000018002053C  lea      rdx, [rsp + 0x70]
+0000000180020541  mov      rcx, rbx
+0000000180020544  call     0x18001b0b8  ; ?GetNext@?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAAPEAVCPair@12@AEAPEAU__POSITION@@@Z
+0000000180020549  movzx    r15d, word ptr [rax]
+000000018002054D  xor      edx, edx
+000000018002054F  lea      r8d, [rdx + 0x48]
+0000000180020553  lea      rcx, [rbp - 0x50]
+0000000180020557  call     0x180002360  ; memset
+000000018002055C  mov      dword ptr [rsp + 0x64], r13d
+0000000180020561  mov      rax, qword ptr [rdi]
+0000000180020564  lea      rcx, [rsp + 0x64]
+0000000180020569  mov      qword ptr [rsp + 0x20], rcx
+000000018002056E  lea      r9, [rbp - 0x50]
+0000000180020572  mov      r8, r12
+0000000180020575  movzx    edx, r15w
+0000000180020579  mov      rcx, rdi
+000000018002057C  mov      rax, qword ptr [rax + 0xa8]
+0000000180020583  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+0000000180020588  test     eax, eax
+000000018002058A  js       0x1800205ae
+000000018002058C  mov      rax, qword ptr [rdi]
+000000018002058F  lea      r9, [rdi + 0x498]
+0000000180020596  mov      r8d, dword ptr [rsp + 0x64]
+000000018002059B  movzx    edx, r15w
+000000018002059F  mov      rcx, rdi
+00000001800205A2  mov      rax, qword ptr [rax + 0xd0]
+00000001800205A9  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+00000001800205AE  cmp      qword ptr [rsp + 0x70], r13
+00000001800205B3  jne      0x18002053c
+00000001800205B5  lea      rdx, [rdi + 0x498]
+00000001800205BC  mov      rcx, qword ptr [rdi + 0x18]
+00000001800205C0  call     0x18000e360  ; ?SetFeatureReport@CHidManager@@QEAAJAEBUHID_REPORT@@@Z
+00000001800205C5  mov      esi, eax
+00000001800205C7  test     eax, eax
+00000001800205C9  jns      0x180020611
+00000001800205CB  mov      eax, 1
+00000001800205D0  test     byte ptr [rip + 0x157ea], al
+00000001800205D6  je       0x180020257
+00000001800205DC  mov      r8b, byte ptr [rdi + 0x498]
+00000001800205E3  mov      rcx, qword ptr [rdi + 0x18]
+00000001800205E7  movzx    eax, word ptr [rdi + 0x20]
+00000001800205EB  lea      rdx, [rax + rax*2]
+00000001800205EF  mov      rax, qword ptr [rcx + 0x68]
+00000001800205F3  movups   xmm1, xmmword ptr [rax + rdx*8]
+00000001800205F7  mov      dword ptr [rsp + 0x28], esi
+00000001800205FB  mov      byte ptr [rsp + 0x20], r8b
+0000000180020600  movd     r9d, xmm1
+0000000180020605  lea      rdx, [rip + 0xb88c]
+000000018002060C  jmp      0x18002024a
+0000000180020611  lea      rdx, [rdi + 0x498]
+0000000180020618  mov      rcx, qword ptr [rdi + 0x18]
+000000018002061C  call     0x18000da9c  ; ?GetFeatureReport@CHidManager@@QEAAJAEAUHID_REPORT@@@Z
+0000000180020621  mov      esi, eax
+0000000180020623  mov      dword ptr [rsp + 0x70], eax
+0000000180020627  test     eax, eax
+0000000180020629  jns      0x18002066a
+000000018002062B  mov      eax, 1
+0000000180020630  test     byte ptr [rip + 0x1578a], al
+0000000180020636  je       0x180020257
+000000018002063C  mov      r8b, byte ptr [rdi + 0x498]
+0000000180020643  mov      rcx, qword ptr [rdi + 0x18]
+0000000180020647  movzx    eax, word ptr [rdi + 0x20]
+000000018002064B  lea      rdx, [rax + rax*2]
+000000018002064F  mov      rax, qword ptr [rcx + 0x68]
+0000000180020653  movups   xmm1, xmmword ptr [rax + rdx*8]
+0000000180020657  mov      dword ptr [rsp + 0x28], esi
+000000018002065B  mov      byte ptr [rsp + 0x20], r8b
+0000000180020660  movd     r9d, xmm1
+0000000180020665  jmp      0x180020243
+000000018002066A  movzx    r15d, r13w
+000000018002066E  cmp      r13w, word ptr [rdi + 0x46c]
+0000000180020676  jae      0x180020776
+000000018002067C  movzx    eax, r15w
+0000000180020680  lea      rcx, [rax + rax*8]
+0000000180020684  mov      rax, qword ptr [rdi + 0x478]
+000000018002068B  movzx    ebx, word ptr [rax + rcx*8 + 0x38]
+0000000180020690  xor      edx, edx
+0000000180020692  mov      dword ptr [rsp + 0x64], edx
+0000000180020696  lea      r9, [rdi + 0x498]
+000000018002069D  lea      r8, [rsp + 0x64]
+00000001800206A2  movzx    edx, bx
+00000001800206A5  mov      rcx, rdi
+00000001800206A8  call     0x18001b440  ; ?GetUsageValue@CSensor@@IEBAJGPEAKAEBUHID_REPORT@@@Z
+00000001800206AD  mov      esi, eax
+00000001800206AF  mov      dword ptr [rsp + 0x70], eax
+00000001800206B3  test     eax, eax
+00000001800206B5  js       0x180020257
+00000001800206BB  mov      eax, 0x30e
+00000001800206C0  cmp      ax, bx
+00000001800206C3  jne      0x180020707
+00000001800206C5  mov      eax, dword ptr [rsp + 0x64]
+00000001800206C9  mov      ecx, dword ptr [rsp + 0x78]
+00000001800206CD  cmp      ecx, eax
+00000001800206CF  je       0x180020758
+00000001800206D5  mov      rbx, qword ptr [rip + 0x1496c]
+00000001800206DC  lea      rdx, [rip + 0x14965]
+00000001800206E3  cmp      rbx, rdx
+00000001800206E6  je       0x18002075f
+00000001800206E8  mov      edx, 1
+00000001800206ED  test     byte ptr [rbx + 0x1c], dl
+00000001800206F0  je       0x18002075f
+00000001800206F2  cmp      byte ptr [rbx + 0x19], 3
+00000001800206F6  jb       0x18002075f
+00000001800206F8  mov      edx, 0x57
+00000001800206FD  mov      dword ptr [rsp + 0x28], eax
+0000000180020701  mov      dword ptr [rsp + 0x20], ecx
+0000000180020705  jmp      0x18002074b
+0000000180020707  mov      eax, 0x31b
+000000018002070C  cmp      ax, bx
+000000018002070F  jne      0x180020758
+0000000180020711  mov      eax, dword ptr [rsp + 0x64]
+0000000180020715  cmp      r14d, eax
+0000000180020718  je       0x180020758
+000000018002071A  mov      rbx, qword ptr [rip + 0x14927]
+0000000180020721  lea      rcx, [rip + 0x14920]
+0000000180020728  cmp      rbx, rcx
+000000018002072B  je       0x18002075f
+000000018002072D  mov      edx, 1
+0000000180020732  test     byte ptr [rbx + 0x1c], dl
+0000000180020735  je       0x18002075f
+0000000180020737  cmp      byte ptr [rbx + 0x19], 3
+000000018002073B  jb       0x18002075f
+000000018002073D  mov      edx, 0x58
+0000000180020742  mov      dword ptr [rsp + 0x28], eax
+0000000180020746  mov      dword ptr [rsp + 0x20], r14d
+000000018002074B  mov      r9, qword ptr [rdi + 0x28]
+000000018002074F  mov      rcx, qword ptr [rbx + 0x10]
+0000000180020753  call     0x180021114  ; WPP_SF_qDD
+0000000180020758  mov      rbx, qword ptr [rip + 0x148e9]

@@ -1,0 +1,237 @@
+0000000180015B24  push     rbx                                     
+0000000180015B26  sub      rsp, 0x50                               
+0000000180015B2A  movss    xmm4, dword ptr [rip + 0x1aad2]         
+0000000180015B32  lea      rax, [rip + 0x13f8f]                    
+0000000180015B39  movss    xmm5, dword ptr [rip + 0x1aacb]         
+0000000180015B41  mov      rbx, rcx                                
+0000000180015B44  movss    xmm3, dword ptr [rip + 0x1aab4]         
+0000000180015B4C  movaps   xmm2, xmm4                              
+0000000180015B4F  mov      qword ptr [rcx], rax                    
+0000000180015B52  movzx    eax, word ptr [rsp + 0x80]              
+0000000180015B5A  mov      word ptr [rcx + 0x20], ax               
+0000000180015B5E  mov      rax, qword ptr [rsp + 0x88]             
+0000000180015B66  mov      qword ptr [rcx + 0x18], r9              
+0000000180015B6A  xor      r9d, r9d                                
+0000000180015B6D  mov      qword ptr [rcx + 0x28], rax             
+0000000180015B71  mov      dword ptr [rcx + 8], edx                
+0000000180015B74  mov      qword ptr [rcx + 0x10], r8              
+0000000180015B78  mov      qword ptr [rcx + 0x30], r9              
+0000000180015B7C  lea      eax, [r9 + 0xa]                         
+0000000180015B80  mov      word ptr [rcx + 0x88], r9w              
+0000000180015B88  mov      dword ptr [rcx + 0x8c], r9d             
+0000000180015B8F  mov      qword ptr [rcx + 0x90], r9              
+0000000180015B96  mov      byte ptr [rcx + 0x98], r9b              
+0000000180015B9D  mov      dword ptr [rcx + 0x9c], r9d             
+0000000180015BA4  mov      byte ptr [rcx + 0xa0], r9b              
+0000000180015BAB  mov      qword ptr [rcx + 0xa4], r9              
+0000000180015BB2  mov      qword ptr [rcx + 0xac], r9              
+0000000180015BB9  mov      qword ptr [rcx + 0xb8], r9              
+0000000180015BC0  mov      qword ptr [rcx + 0xc0], r9              
+0000000180015BC7  mov      qword ptr [rcx + 0xc8], r9              
+0000000180015BCE  mov      qword ptr [rcx + 0xd0], r9              
+0000000180015BD5  mov      dword ptr [rcx + 0x100], eax            
+0000000180015BDB  mov      qword ptr [rcx + 0xd8], r9              
+0000000180015BE2  mov      qword ptr [rcx + 0xe0], r9              
+0000000180015BE9  mov      qword ptr [rcx + 0xe8], r9              
+0000000180015BF0  mov      qword ptr [rcx + 0xf0], r9              
+0000000180015BF7  mov      qword ptr [rcx + 0xf8], r9              
+0000000180015BFE  mov      qword ptr [rcx + 0x108], r9             
+0000000180015C05  mov      qword ptr [rcx + 0x110], r9             
+0000000180015C0C  mov      qword ptr [rcx + 0x118], r9             
+0000000180015C13  mov      qword ptr [rcx + 0x120], r9             
+0000000180015C1A  mov      qword ptr [rcx + 0x128], r9             
+0000000180015C21  mov      dword ptr [rcx + 0x130], eax            
+0000000180015C27  mov      qword ptr [rcx + 0x138], r9             
+0000000180015C2E  mov      qword ptr [rcx + 0x140], r9             
+0000000180015C35  mov      qword ptr [rcx + 0x148], r9             
+0000000180015C3C  mov      qword ptr [rcx + 0x150], r9             
+0000000180015C43  mov      qword ptr [rcx + 0x158], r9             
+0000000180015C4A  mov      dword ptr [rcx + 0x160], eax            
+0000000180015C50  mov      byte ptr [rcx + 0x468], r9b             
+0000000180015C57  mov      dword ptr [rcx + 0x46a], r9d            
+0000000180015C5E  mov      qword ptr [rcx + 0x470], r9             
+0000000180015C65  mov      qword ptr [rcx + 0x478], r9             
+0000000180015C6C  add      rcx, 0x4b0                              
+0000000180015C73  movss    dword ptr [rsp + 0x20], xmm5            
+0000000180015C79  call     0x180015944                               ; ??0?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAA@IMMMI@Z
+0000000180015C7E  movaps   xmm2, xmm4                              
+0000000180015C81  movss    dword ptr [rsp + 0x20], xmm5            
+0000000180015C87  lea      rcx, [rbx + 0x4f8]                      
+0000000180015C8E  call     0x180015944                               ; ??0?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAA@IMMMI@Z
+0000000180015C93  mov      qword ptr [rbx + 0x540], r9             
+0000000180015C9A  lea      rcx, [rbx + 0x580]                      
+0000000180015CA1  mov      qword ptr [rbx + 0x548], r9             
+0000000180015CA8  movaps   xmm2, xmm4                              
+0000000180015CAB  mov      word ptr [rbx + 0x550], r9w             
+0000000180015CB3  mov      byte ptr [rbx + 0x552], r9b             
+0000000180015CBA  mov      qword ptr [rbx + 0x554], r9             
+0000000180015CC1  mov      dword ptr [rbx + 0x55c], r9d            
+0000000180015CC8  mov      dword ptr [rbx + 0x560], 5              
+0000000180015CD2  movups   xmm0, xmmword ptr [rip + 0x1632f]       
+0000000180015CD9  mov      byte ptr [rbx + 0x574], r9b             
+0000000180015CE0  movss    dword ptr [rsp + 0x20], xmm5            
+0000000180015CE6  movdqu   xmmword ptr [rbx + 0x564], xmm0         
+0000000180015CEE  mov      dword ptr [rbx + 0x578], r9d            
+0000000180015CF5  call     0x180015944                               ; ??0?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAA@IMMMI@Z
+0000000180015CFA  xor      eax, eax                                
+0000000180015CFC  mov      qword ptr [rbx + 0x608], r9             
+0000000180015D03  mov      qword ptr [rsp + 0x40], rax             
+0000000180015D08  xorps    xmm4, xmm4                              
+0000000180015D0B  movsd    xmm0, qword ptr [rsp + 0x40]            
+0000000180015D11  movups   xmmword ptr [rbx + 0x5f0], xmm4         
+0000000180015D18  mov      qword ptr [rbx + 0x610], r9             
+0000000180015D1F  movsd    qword ptr [rbx + 0x600], xmm0           
+0000000180015D27  mov      qword ptr [rbx + 0x618], r9             
+0000000180015D2E  lea      rcx, [rbx + 0x38]                       
+0000000180015D32  mov      qword ptr [rbx + 0x620], r9             
+0000000180015D39  xorps    xmm0, xmm0                              
+0000000180015D3C  mov      byte ptr [rbx + 0x628], r9b             
+0000000180015D43  mov      dword ptr [rbx + 0x62c], r9d            
+0000000180015D4A  mov      word ptr [rbx + 0x630], r9w             
+0000000180015D52  mov      qword ptr [rbx + 0x638], r9             
+0000000180015D59  mov      qword ptr [rbx + 0x640], r9             
+0000000180015D60  mov      dword ptr [rbx + 0x648], r9d            
+0000000180015D67  mov      qword ptr [rbx + 0x64c], r9             
+0000000180015D6E  mov      byte ptr [rbx + 0x654], r9b             
+0000000180015D75  mov      qword ptr [rbx + 0x658], r9             
+0000000180015D7C  movups   xmmword ptr [rbx + 0x480], xmm0         
+0000000180015D83  mov      qword ptr [rbx + 0x490], rax            
+0000000180015D8A  movups   xmmword ptr [rbx + 0x498], xmm0         
+0000000180015D91  mov      qword ptr [rbx + 0x4a8], rax            
+0000000180015D98  call     qword ptr [rip + 0x14d11]               
+0000000180015D9F  nop      dword ptr [rax + rax]                   
+0000000180015DA4  lea      rcx, [rbx + 0x60]                       
+0000000180015DA8  call     qword ptr [rip + 0x14d01]               
+0000000180015DAF  nop      dword ptr [rax + rax]                   
+0000000180015DB4  lea      rcx, [rbx + 0x5c8]                      
+0000000180015DBB  call     qword ptr [rip + 0x14cee]               
+0000000180015DC2  nop      dword ptr [rax + rax]                   
+0000000180015DC7  mov      rax, rbx                                
+0000000180015DCA  add      rsp, 0x50                               
+0000000180015DCE  pop      rbx                                     
+0000000180015DCF  ret                                              
+0000000180015DD0  int3                                             
+0000000180015DD1  int3                                             
+0000000180015DD2  int3                                             
+0000000180015DD3  int3                                             
+0000000180015DD4  int3                                             
+0000000180015DD5  int3                                             
+0000000180015DD6  int3                                             
+0000000180015DD7  int3                                             
+0000000180015DD8  push     rbx                                     
+0000000180015DDA  sub      rsp, 0x20                               
+0000000180015DDE  mov      rbx, rcx                                
+0000000180015DE1  mov      rcx, qword ptr [rcx + 0x18]             
+0000000180015DE5  test     rcx, rcx                                
+0000000180015DE8  je       0x180015e09                             
+0000000180015DEA  mov      rdx, qword ptr [rbx + 0x28]             
+0000000180015DEE  sub      rdx, rcx                                
+0000000180015DF1  and      rdx, 0xfffffffffffffff8                 
+0000000180015DF5  call     0x18000d05c                               ; ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+0000000180015DFA  and      qword ptr [rbx + 0x18], 0               
+0000000180015DFF  and      qword ptr [rbx + 0x20], 0               
+0000000180015E04  and      qword ptr [rbx + 0x28], 0               
+0000000180015E09  mov      rdx, qword ptr [rbx + 8]                
+0000000180015E0D  call     0x180010478                               ; ??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@@std@@@?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@SAXAEAV?$allocator@U?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@@1@PEAU01@@Z
+0000000180015E12  mov      rcx, qword ptr [rbx + 8]                
+0000000180015E16  mov      edx, 0x20                               
+0000000180015E1B  add      rsp, 0x20                               
+0000000180015E1F  pop      rbx                                     
+0000000180015E20  jmp      0x18000d05c                               ; ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+0000000180015E25  int3                                             
+0000000180015E26  int3                                             
+0000000180015E27  int3                                             
+0000000180015E28  int3                                             
+0000000180015E29  int3                                             
+0000000180015E2A  int3                                             
+0000000180015E2B  int3                                             
+0000000180015E2C  push     rbx                                     
+0000000180015E2E  sub      rsp, 0x20                               
+0000000180015E32  mov      rbx, rcx                                
+0000000180015E35  mov      rcx, qword ptr [rcx]                    
+0000000180015E38  test     rcx, rcx                                
+0000000180015E3B  je       0x180015e5b                             
+0000000180015E3D  mov      rdx, qword ptr [rbx + 0x10]             
+0000000180015E41  sub      rdx, rcx                                
+0000000180015E44  and      rdx, 0xfffffffffffffff8                 
+0000000180015E48  call     0x18000d05c                               ; ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+0000000180015E4D  and      qword ptr [rbx], 0                      
+0000000180015E51  and      qword ptr [rbx + 8], 0                  
+0000000180015E56  and      qword ptr [rbx + 0x10], 0               
+0000000180015E5B  add      rsp, 0x20                               
+0000000180015E5F  pop      rbx                                     
+0000000180015E60  ret                                              
+0000000180015E61  int3                                             
+0000000180015E62  int3                                             
+0000000180015E63  int3                                             
+0000000180015E64  int3                                             
+0000000180015E65  int3                                             
+0000000180015E66  int3                                             
+0000000180015E67  int3                                             
+0000000180015E68  push     rbx                                     
+0000000180015E6A  sub      rsp, 0x20                               
+0000000180015E6E  mov      rdx, qword ptr [rcx]                    
+0000000180015E71  mov      rbx, rcx                                
+0000000180015E74  call     0x180010478                               ; ??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@@std@@@?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@SAXAEAV?$allocator@U?$_List_node@U?$pair@$$CBGPEAX@std@@PEAX@std@@@1@PEAU01@@Z
+0000000180015E79  mov      rcx, qword ptr [rbx]                    
+0000000180015E7C  mov      edx, 0x20                               
+0000000180015E81  add      rsp, 0x20                               
+0000000180015E85  pop      rbx                                     
+0000000180015E86  jmp      0x18000d05c                               ; ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+0000000180015E8B  int3                                             
+0000000180015E8C  int3                                             
+0000000180015E8D  int3                                             
+0000000180015E8E  int3                                             
+0000000180015E8F  int3                                             
+0000000180015E90  int3                                             
+0000000180015E91  int3                                             
+0000000180015E92  int3                                             
+0000000180015E93  int3                                             
+0000000180015E94  push     rbx                                     
+0000000180015E96  sub      rsp, 0x20                               
+0000000180015E9A  lea      rax, [rip + 0x138df]                    
+0000000180015EA1  mov      rbx, rcx                                
+0000000180015EA4  mov      qword ptr [rcx], rax                    
+0000000180015EA7  add      rcx, 0x660                              
+0000000180015EAE  call     0x18001d590                               ; ?RemoveAll@?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAAXXZ
+0000000180015EB3  mov      rcx, rbx                                
+0000000180015EB6  add      rsp, 0x20                               
+0000000180015EBA  pop      rbx                                     
+0000000180015EBB  jmp      0x180015f30                               ; ??1CSensor@@UEAA@XZ
+0000000180015EC0  int3                                             
+0000000180015EC1  int3                                             
+0000000180015EC2  int3                                             
+0000000180015EC3  int3                                             
+0000000180015EC4  int3                                             
+0000000180015EC5  int3                                             
+0000000180015EC6  int3                                             
+0000000180015EC7  int3                                             
+0000000180015EC8  push     rbx                                     
+0000000180015ECA  sub      rsp, 0x20                               
+0000000180015ECE  lea      rax, [rip + 0x13563]                    
+0000000180015ED5  mov      rbx, rcx                                
+0000000180015ED8  mov      qword ptr [rcx], rax                    
+0000000180015EDB  add      rcx, 0x660                              
+0000000180015EE2  call     0x18001d590                               ; ?RemoveAll@?$CAtlMap@GGV?$CElementTraits@G@ATL@@V12@@ATL@@QEAAXXZ
+0000000180015EE7  mov      rcx, rbx                                
+0000000180015EEA  add      rsp, 0x20                               
+0000000180015EEE  pop      rbx                                     
+0000000180015EEF  jmp      0x180015f30                               ; ??1CSensor@@UEAA@XZ
+0000000180015EF4  int3                                             
+0000000180015EF5  int3                                             
+0000000180015EF6  int3                                             
+0000000180015EF7  int3                                             
+0000000180015EF8  int3                                             
+0000000180015EF9  int3                                             
+0000000180015EFA  int3                                             
+0000000180015EFB  int3                                             
+0000000180015EFC  push     rbx                                     
+0000000180015EFE  sub      rsp, 0x20                               
+0000000180015F02  lea      rax, [rip + 0x132e7]                    
+0000000180015F09  mov      rbx, rcx                                
+0000000180015F0C  mov      qword ptr [rcx], rax                    
+0000000180015F0F  add      rcx, 0x668                              
+0000000180015F16  call     0x180015dd8                               ; ??1?$_Hash@V?$_Umap_traits@GPEAXV?$_Uhash_compare@GU?$hash@G@std@@U?$equal_to@G@2@@std@@V?$allocator@U?$pair@$$CBGPEAX@std@@@2@$0A@@std@@@std@@QEAA@XZ
+0000000180015F1B  mov      rcx, rbx                                
+0000000180015F1E  add      rsp, 0x20                               
+0000000180015F22  pop      rbx                                     

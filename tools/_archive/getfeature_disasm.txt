@@ -1,0 +1,89 @@
+000000018000DA9C  mov      qword ptr [rsp + 0x18], rbx             
+000000018000DAA1  mov      qword ptr [rsp + 0x20], rbp             
+000000018000DAA6  push     rsi                                     
+000000018000DAA7  push     rdi                                     
+000000018000DAA8  push     r14                                     
+000000018000DAAA  sub      rsp, 0x60                               
+000000018000DAAE  mov      rax, qword ptr [rip + 0x278cb]          
+000000018000DAB5  xor      rax, rsp                                
+000000018000DAB8  mov      qword ptr [rsp + 0x50], rax             
+000000018000DABD  mov      rsi, rdx                                
+000000018000DAC0  mov      rbp, rcx                                
+000000018000DAC3  movzx    eax, word ptr [rdx + 0x10]              
+000000018000DAC7  mov      dword ptr [rsp + 0x20], eax             
+000000018000DACB  mov      r9, qword ptr [rdx + 8]                 
+000000018000DACF  mov      r8, qword ptr [rcx + 0x20]              
+000000018000DAD3  mov      dl, byte ptr [rdx]                      
+000000018000DAD5  mov      ecx, 2                                  
+000000018000DADA  call     qword ptr [rip + 0x1cd6f]               
+000000018000DAE1  nop      dword ptr [rax + rax]                   
+000000018000DAE6  mov      edi, eax                                
+000000018000DAE8  xor      r14d, r14d                              
+000000018000DAEB  test     eax, eax                                
+000000018000DAED  jns      0x18000db36                             
+000000018000DAEF  lea      rbx, [rip + 0x27552]                    
+000000018000DAF6  mov      rcx, qword ptr [rip + 0x2754b]          
+000000018000DAFD  cmp      rcx, rbx                                
+000000018000DB00  je       0x18000dc3f                             
+000000018000DB06  test     byte ptr [rcx + 0x1c], 1                
+000000018000DB0A  je       0x18000dc3f                             
+000000018000DB10  cmp      byte ptr [rcx + 0x19], 2                
+000000018000DB14  jb       0x18000dc3f                             
+000000018000DB1A  lea      edx, [r14 + 0x2d]                       
+000000018000DB1E  mov      r9d, eax                                
+000000018000DB21  lea      r8, [rip + 0x1f300]                     
+000000018000DB28  mov      rcx, qword ptr [rcx + 0x10]             
+000000018000DB2C  call     0x18000ca5c                               ; WPP_SF_d
+000000018000DB31  jmp      0x18000dc3f                             
+000000018000DB36  lea      rbx, [rip + 0x2750b]                    
+000000018000DB3D  mov      rcx, qword ptr [rip + 0x27504]          
+000000018000DB44  cmp      rcx, rbx                                
+000000018000DB47  je       0x18000db6f                             
+000000018000DB49  test     byte ptr [rcx + 0x1c], 1                
+000000018000DB4D  je       0x18000db6f                             
+000000018000DB4F  cmp      byte ptr [rcx + 0x19], 4                
+000000018000DB53  jb       0x18000db6f                             
+000000018000DB55  movzx    r9d, word ptr [rsi + 0x10]              
+000000018000DB5A  mov      edx, 0x2e                               
+000000018000DB5F  lea      r8, [rip + 0x1f2c2]                     
+000000018000DB66  mov      rcx, qword ptr [rcx + 0x10]             
+000000018000DB6A  call     0x18000ca5c                               ; WPP_SF_d
+000000018000DB6F  movzx    eax, word ptr [rsi + 0x10]              
+000000018000DB73  mov      dword ptr [rsp + 0x28], eax             
+000000018000DB77  mov      rax, qword ptr [rsi + 8]                
+000000018000DB7B  mov      qword ptr [rsp + 0x20], rax             
+000000018000DB80  xor      r9d, r9d                                
+000000018000DB83  xor      r8d, r8d                                
+000000018000DB86  mov      edx, 0xb0192                            
+000000018000DB8B  mov      rcx, qword ptr [rbp + 0x10]             
+000000018000DB8F  call     0x180015434                               ; ?SendIoctl@CRequest@@QEAAJKPEAXK0K@Z
+000000018000DB94  mov      edi, eax                                
+000000018000DB96  test     eax, eax                                
+000000018000DB98  jns      0x18000dbc8                             
+000000018000DB9A  mov      rcx, qword ptr [rip + 0x274a7]          
+000000018000DBA1  cmp      rcx, rbx                                
+000000018000DBA4  je       0x18000dc3f                             
+000000018000DBAA  test     byte ptr [rcx + 0x1c], 1                
+000000018000DBAE  je       0x18000dc3f                             
+000000018000DBB4  cmp      byte ptr [rcx + 0x19], 2                
+000000018000DBB8  jb       0x18000dc3f                             
+000000018000DBBE  mov      edx, 0x2f                               
+000000018000DBC3  jmp      0x18000db1e                             
+000000018000DBC8  xorps    xmm0, xmm0                              
+000000018000DBCB  movups   xmmword ptr [rsp + 0x30], xmm0          
+000000018000DBD0  movdqa   xmm1, xmmword ptr [rip + 0x22a78]       
+000000018000DBD8  movdqu   xmmword ptr [rsp + 0x40], xmm1          
+000000018000DBDE  mov      word ptr [rsp + 0x30], r14w             
+000000018000DBE4  movzx    edx, word ptr [rsi + 0x10]              
+000000018000DBE8  lea      r8, [rsp + 0x30]                        
+000000018000DBED  mov      rcx, qword ptr [rsi + 8]                
+000000018000DBF1  call     0x180026d24                               ; ?StringifyBytes@@YAXPEAD_KAEAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+000000018000DBF6  mov      rcx, qword ptr [rip + 0x2744b]          
+000000018000DBFD  cmp      rcx, rbx                                
+000000018000DC00  je       0x18000dc35                             
+000000018000DC02  test     byte ptr [rcx + 0x1c], 1                
+000000018000DC06  je       0x18000dc35                             
+000000018000DC08  cmp      byte ptr [rcx + 0x19], 4                
+000000018000DC0C  jb       0x18000dc35                             
+000000018000DC0E  lea      r9, [rsp + 0x30]                        
+000000018000DC13  cmp      qword ptr [rsp + 0x48], 7               

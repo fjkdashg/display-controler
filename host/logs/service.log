@@ -1,0 +1,23 @@
+2026-11-10 13:59:50,564 INFO 启动，配置={'port': 'auto', 'baud': 115200, 'device': None, 'enabled': True, 'confirm_ms': 400, 'cooldown_ms': 1500, 'sync_on_start': True, 'reconnect_delay_s': 3, 'log_file': 'logs/service.log', '_说明': 'port=auto 时自动挑选第一个 USB 串口；装好后建议改成固定的 COM 口号（如 COM7）'} dry_run=True
+2026-11-10 13:59:52,250 INFO 姿态 90° → 目标 90°（当前 0°，2560x1600）
+2026-11-10 13:59:52,251 INFO [dry-run] 跳过实际旋转
+2026-11-10 13:59:53,768 INFO 屏幕已是 0°，无需动作
+2026-11-10 13:59:54,783 INFO 姿态 180° → 目标 180°（当前 0°，2560x1600）
+2026-11-10 13:59:54,783 INFO [dry-run] 跳过实际旋转
+2026-11-10 13:59:55,796 INFO 冷却中，忽略 270°
+2026-11-10 14:00:20,194 INFO 启动，配置={'port': 'auto', 'baud': 115200, 'device': None, 'enabled': True, 'confirm_ms': 400, 'cooldown_ms': 1500, 'sync_on_start': True, 'reconnect_delay_s': 3, 'log_file': 'logs/service.log', '_说明': 'port=auto 时自动挑选第一个 USB 串口；装好后建议改成固定的 COM 口号（如 COM7）'} dry_run=True
+2026-11-10 14:00:21,866 INFO 姿态 90° → 目标 90°（当前 0°，2560x1600）
+2026-11-10 14:00:21,866 INFO [dry-run] 跳过实际旋转
+2026-11-10 14:00:23,382 INFO 屏幕已是 0°，无需动作
+2026-11-10 14:00:24,395 INFO 姿态 180° → 目标 180°（当前 0°，2560x1600）
+2026-11-10 14:00:24,395 INFO [dry-run] 跳过实际旋转
+2026-11-10 14:00:25,406 INFO 冷却中，270° 挂起，冷却结束后执行
+2026-11-10 14:00:36,344 INFO 启动，配置={'port': 'auto', 'baud': 115200, 'device': None, 'enabled': True, 'confirm_ms': 400, 'cooldown_ms': 1500, 'sync_on_start': True, 'reconnect_delay_s': 3, 'log_file': 'logs/service.log', '_说明': 'port=auto 时自动挑选第一个 USB 串口；装好后建议改成固定的 COM 口号（如 COM7）'} dry_run=True
+2026-11-10 14:00:38,028 INFO 姿态 90° → 目标 90°（当前 0°，2560x1600）
+2026-11-10 14:00:38,029 INFO [dry-run] 跳过实际旋转
+2026-11-10 14:00:39,548 INFO 屏幕已是 0°，无需动作
+2026-11-10 14:00:40,560 INFO 姿态 180° → 目标 180°（当前 0°，2560x1600）
+2026-11-10 14:00:40,560 INFO [dry-run] 跳过实际旋转
+2026-11-10 14:00:41,572 INFO 冷却中，270° 挂起，冷却结束后执行
+2026-11-10 14:00:42,081 INFO 姿态 270° → 目标 270°（当前 0°，2560x1600）
+2026-11-10 14:00:42,082 INFO [dry-run] 跳过实际旋转

@@ -1,0 +1,280 @@
+0000000180017700  mov      qword ptr [rsp + 8], rbx
+0000000180017705  push     rbp
+0000000180017706  push     rsi
+0000000180017707  push     rdi
+0000000180017708  push     r12
+000000018001770A  push     r13
+000000018001770C  push     r14
+000000018001770E  push     r15
+0000000180017710  lea      rbp, [rsp - 0x27]
+0000000180017715  sub      rsp, 0x90
+000000018001771C  movzx    esi, dx
+000000018001771F  movzx    r14d, dx
+0000000180017723  mov      rbx, rcx
+0000000180017726  lea      rdx, [rbp - 0x19]
+000000018001772A  mov      eax, 0xf000
+000000018001772F  xor      r13d, r13d
+0000000180017732  movzx    ecx, si
+0000000180017735  mov      edi, r13d
+0000000180017738  and      r14w, ax
+000000018001773C  call     0x180024700  ; ?GetPropertyKeyFromUsage@@YAJGPEAUPROPERTYKEY_INFO@@@Z
+0000000180017741  lea      r12, [rip + 0x1d900]
+0000000180017748  mov      r15b, 2
+000000018001774B  test     eax, eax
+000000018001774D  js       0x180017afd
+0000000180017753  lea      eax, [r13 + 0xd]
+0000000180017757  cmp      ax, word ptr [rbp - 0x11]
+000000018001775B  jne      0x180017a42
+0000000180017761  mov      eax, 0xfff
+0000000180017766  mov      word ptr [rbp + 0x77], r13w
+000000018001776B  movzx    r15d, si
+000000018001776F  mov      byte ptr [rbp + 0x6f], r13b
+0000000180017773  and      r15w, ax
+0000000180017777  lea      r8, [rbp + 0x6f]
+000000018001777B  movzx    ecx, r15w
+000000018001777F  lea      rdx, [rbp + 0x77]
+0000000180017783  call     0x18002541c  ; ?IsBulkDataFieldUsage@@YA_NGPEAGPEAE@Z
+0000000180017788  test     al, al
+000000018001778A  je       0x18001788e
+0000000180017790  mov      r12b, byte ptr [rbp + 0x6f]
+0000000180017794  mov      r15b, r13b
+0000000180017797  test     r12b, r12b
+000000018001779A  je       0x18001791e
+00000001800177A0  movzx    ecx, r15b
+00000001800177A4  lea      rdx, [rbp - 9]
+00000001800177A8  add      cx, word ptr [rbp + 0x77]
+00000001800177AC  movzx    r8d, r14w
+00000001800177B0  call     0x1800245a8  ; ?GetPerDataFieldKeyFromUsage@@YAJGPEAUPROPERTYKEY_INFO@@G@Z
+00000001800177B5  mov      edi, eax
+00000001800177B7  test     eax, eax
+00000001800177B9  js       0x180017836
+00000001800177BB  mov      rcx, qword ptr [rbx]
+00000001800177BE  mov      rdx, qword ptr [rbp - 9]
+00000001800177C2  mov      rax, qword ptr [rcx + 0xc8]
+00000001800177C9  mov      rcx, rbx
+00000001800177CC  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+00000001800177D1  test     al, al
+00000001800177D3  je       0x1800177f5
+00000001800177D5  mov      rax, qword ptr [rbx]
+00000001800177D8  lea      r8, [rbp - 0x19]
+00000001800177DC  mov      rdx, qword ptr [rbp - 9]
+00000001800177E0  mov      rcx, rbx
+00000001800177E3  mov      rax, qword ptr [rax + 0xc0]
+00000001800177EA  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+00000001800177EF  mov      edi, eax
+00000001800177F1  test     eax, eax
+00000001800177F3  js       0x180017802
+00000001800177F5  inc      r15b
+00000001800177F8  cmp      r15b, r12b
+00000001800177FB  jb       0x1800177a0
+00000001800177FD  jmp      0x180017e5a
+0000000180017802  mov      r10, qword ptr [rip + 0x1d83f]
+0000000180017809  lea      r14, [rip + 0x1d838]
+0000000180017810  cmp      r10, r14
+0000000180017813  je       0x18001791e
+0000000180017819  test     byte ptr [r10 + 0x1c], 1
+000000018001781E  je       0x1800178f0
+0000000180017824  cmp      byte ptr [r10 + 0x19], 3
+0000000180017829  jb       0x1800178f0
+000000018001782F  mov      edx, 0x7d
+0000000180017834  jmp      0x180017868
+0000000180017836  mov      r10, qword ptr [rip + 0x1d80b]
+000000018001783D  lea      r14, [rip + 0x1d804]
+0000000180017844  cmp      r10, r14
+0000000180017847  je       0x18001791e
+000000018001784D  test     byte ptr [r10 + 0x1c], 1
+0000000180017852  je       0x1800178f0
+0000000180017858  cmp      byte ptr [r10 + 0x19], 3
+000000018001785D  jb       0x1800178f0
+0000000180017863  mov      edx, 0x7c
+0000000180017868  mov      r9, qword ptr [rbx + 0x28]
+000000018001786C  lea      r8, [rip + 0x15ccd]
+0000000180017873  mov      rcx, qword ptr [r10 + 0x10]
+0000000180017877  mov      dword ptr [rsp + 0x28], eax
+000000018001787B  mov      word ptr [rsp + 0x20], si
+0000000180017880  call     0x18000b7ac  ; WPP_SF_qHd
+0000000180017885  mov      r10, qword ptr [rip + 0x1d7bc]
+000000018001788C  jmp      0x1800178f0
+000000018001788E  movzx    r8d, r14w
+0000000180017892  lea      rdx, [rbp - 9]
+0000000180017896  call     0x1800245a8  ; ?GetPerDataFieldKeyFromUsage@@YAJGPEAUPROPERTYKEY_INFO@@G@Z
+000000018001789B  mov      edi, eax
+000000018001789D  test     eax, eax
+000000018001789F  jns      0x18001793c
+00000001800178A5  mov      r10, qword ptr [rip + 0x1d79c]
+00000001800178AC  cmp      r10, r12
+00000001800178AF  je       0x1800178e9
+00000001800178B1  test     byte ptr [r10 + 0x1c], 1
+00000001800178B6  je       0x1800178e9
+00000001800178B8  cmp      byte ptr [r10 + 0x19], 3
+00000001800178BD  jb       0x1800178e9
+00000001800178BF  mov      r9, qword ptr [rbx + 0x28]
+00000001800178C3  lea      r8, [rip + 0x15c76]
+00000001800178CA  mov      rcx, qword ptr [r10 + 0x10]
+00000001800178CE  mov      edx, 0x7e
+00000001800178D3  mov      dword ptr [rsp + 0x28], eax
+00000001800178D7  mov      word ptr [rsp + 0x20], r15w
+00000001800178DD  call     0x18000b7ac  ; WPP_SF_qHd
+00000001800178E2  mov      r10, qword ptr [rip + 0x1d75f]
+00000001800178E9  lea      r14, [rip + 0x1d758]
+00000001800178F0  cmp      r10, r14
+00000001800178F3  je       0x18001791e
+00000001800178F5  test     byte ptr [r10 + 0x1c], 2
+00000001800178FA  je       0x18001791e
+00000001800178FC  mov      r9, qword ptr [rbx + 0x28]
+0000000180017900  lea      r8, [rip + 0x15c39]
+0000000180017907  mov      rcx, qword ptr [r10 + 0x10]
+000000018001790B  mov      edx, 0x87
+0000000180017910  mov      dword ptr [rsp + 0x28], edi
+0000000180017914  mov      word ptr [rsp + 0x20], si
+0000000180017919  call     0x18000b7ac  ; WPP_SF_qHd
+000000018001791E  mov      rbx, qword ptr [rsp + 0xd0]
+0000000180017926  mov      eax, edi
+0000000180017928  add      rsp, 0x90
+000000018001792F  pop      r15
+0000000180017931  pop      r14
+0000000180017933  pop      r13
+0000000180017935  pop      r12
+0000000180017937  pop      rdi
+0000000180017938  pop      rsi
+0000000180017939  pop      rbp
+000000018001793A  ret      
+000000018001793B  int3     
+000000018001793C  mov      rax, qword ptr [rbx]
+000000018001793F  lea      r8, [rbp - 0x19]
+0000000180017943  mov      rdx, qword ptr [rbp - 9]
+0000000180017947  mov      rcx, rbx
+000000018001794A  mov      rax, qword ptr [rax + 0xc0]
+0000000180017951  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+0000000180017956  mov      edi, eax
+0000000180017958  test     eax, eax
+000000018001795A  jns      0x1800179c0
+000000018001795C  mov      r10, qword ptr [rip + 0x1d6e5]
+0000000180017963  cmp      r10, r12
+0000000180017966  je       0x1800178e9
+0000000180017968  test     byte ptr [r10 + 0x1c], 1
+000000018001796D  je       0x1800178e9
+0000000180017973  cmp      byte ptr [r10 + 0x19], 3
+0000000180017978  jb       0x1800178e9
+000000018001797E  mov      rcx, qword ptr [rbp - 9]
+0000000180017982  lea      r8, [rip + 0x15bb7]
+0000000180017989  mov      r9, qword ptr [rbx + 0x28]
+000000018001798D  mov      edx, 0x7f
+0000000180017992  mov      dword ptr [rsp + 0x40], eax
+0000000180017996  mov      eax, dword ptr [rcx + 0x10]
+0000000180017999  mov      dword ptr [rsp + 0x38], eax
+000000018001799D  mov      qword ptr [rsp + 0x30], rcx
+00000001800179A2  mov      rcx, qword ptr [rbp - 0x19]
+00000001800179A6  mov      eax, dword ptr [rcx + 0x10]
+00000001800179A9  mov      dword ptr [rsp + 0x28], eax
+00000001800179AD  mov      qword ptr [rsp + 0x20], rcx
+00000001800179B2  mov      rcx, qword ptr [r10 + 0x10]
+00000001800179B6  call     0x180014640  ; WPP_SF_q_guid_d_guid_dd
+00000001800179BB  jmp      0x1800178e2
+00000001800179C0  mov      rax, qword ptr [rbx]
+00000001800179C3  mov      rcx, rbx
+00000001800179C6  mov      rdx, qword ptr [rbp - 9]
+00000001800179CA  mov      rax, qword ptr [rax + 0xc8]
+00000001800179D1  call     0x180028010  ; _guard_dispatch_icall$thunk$10345483385596137414
+00000001800179D6  test     al, al
+00000001800179D8  jne      0x18001791e
+00000001800179DE  mov      rcx, qword ptr [rip + 0x1d663]
+00000001800179E5  cmp      rcx, r12
+00000001800179E8  je       0x18001791e
+00000001800179EE  test     byte ptr [rcx + 0x1c], 1
+00000001800179F2  je       0x18001791e
+00000001800179F8  cmp      byte ptr [rcx + 0x19], 3
+00000001800179FC  jb       0x18001791e
+0000000180017A02  mov      r9, qword ptr [rbp - 9]
+0000000180017A06  lea      r8, [rip + 0x15b33]
+0000000180017A0D  mov      rcx, qword ptr [rcx + 0x10]
+0000000180017A11  mov      edx, 0x80
+0000000180017A16  mov      eax, dword ptr [r9 + 0x10]
+0000000180017A1A  mov      dword ptr [rsp + 0x38], eax
+0000000180017A1E  mov      qword ptr [rsp + 0x30], r9
+0000000180017A23  mov      r9, qword ptr [rbp - 0x19]
+0000000180017A27  mov      eax, dword ptr [r9 + 0x10]
+0000000180017A2B  mov      dword ptr [rsp + 0x28], eax
+0000000180017A2F  mov      qword ptr [rsp + 0x20], r9
+0000000180017A34  mov      r9, qword ptr [rbx + 0x28]
+0000000180017A38  call     0x1800145b8  ; WPP_SF_q_guid_d_guid_d
+0000000180017A3D  jmp      0x18001791e
+0000000180017A42  mov      rdx, qword ptr [rbp - 0x19]
+0000000180017A46  lea      r8, [rbp - 9]
+0000000180017A4A  mov      rcx, qword ptr [rbx + 0xc0]
+0000000180017A51  call     0x180026afc  ; ?GetCollectionValue@@YAJQEAUSENSOR_COLLECTION_LIST@@PEBU_tagpropertykey@@PEAUtagPROPVARIANT@@@Z
+0000000180017A56  mov      edi, eax
+0000000180017A58  cmp      eax, 0xc0000225
+0000000180017A5D  jne      0x180017e5a
+0000000180017A63  lea      rdx, [rbp - 0x19]
+0000000180017A67  mov      rcx, rbx
+0000000180017A6A  call     0x180017058  ; ?AddProperty@CSensor@@IEAAJAEBUPROPERTYKEY_INFO@@@Z
+0000000180017A6F  mov      edi, eax
+0000000180017A71  test     eax, eax
+0000000180017A73  jns      0x180017acc
+0000000180017A75  mov      r10, qword ptr [rip + 0x1d5cc]
+0000000180017A7C  cmp      r10, r12
+0000000180017A7F  je       0x1800178e9
+0000000180017A85  test     byte ptr [r10 + 0x1c], 1
+0000000180017A8A  je       0x1800178e9
+0000000180017A90  cmp      byte ptr [r10 + 0x19], r15b
+0000000180017A94  jb       0x1800178e9
+0000000180017A9A  mov      rcx, qword ptr [rbp - 0x19]
+0000000180017A9E  lea      r8, [rip + 0x15a9b]
+0000000180017AA5  mov      r9, qword ptr [rbx + 0x28]
+0000000180017AA9  mov      edx, 0x81
+0000000180017AAE  mov      dword ptr [rsp + 0x30], eax
+0000000180017AB2  mov      eax, dword ptr [rcx + 0x10]
+0000000180017AB5  mov      dword ptr [rsp + 0x28], eax
+0000000180017AB9  mov      qword ptr [rsp + 0x20], rcx
+0000000180017ABE  mov      rcx, qword ptr [r10 + 0x10]
+0000000180017AC2  call     0x18000bdf4  ; WPP_SF_q_guid_dd
+0000000180017AC7  jmp      0x1800178e2
+0000000180017ACC  test     byte ptr [rip + 0x1e2ed], r15b
+0000000180017AD3  je       0x18001791e
+0000000180017AD9  movzx    eax, word ptr [rbx + 0x20]
+0000000180017ADD  lea      rdx, [rax + rax*2]
+0000000180017AE1  mov      rax, qword ptr [rbx + 0x18]
+0000000180017AE5  mov      rcx, qword ptr [rax + 0x68]
+0000000180017AE9  movups   xmm1, xmmword ptr [rcx + rdx*8]
+0000000180017AED  mov      rcx, qword ptr [rbp - 0x19]
+0000000180017AF1  lea      rdx, [rip + 0x141f8]
+0000000180017AF8  jmp      0x180017eca
+0000000180017AFD  mov      eax, 0x30e
+0000000180017B02  cmp      ax, si
+0000000180017B05  jne      0x180017b83
+0000000180017B07  mov      rcx, qword ptr [rip + 0x1d53a]
+0000000180017B0E  cmp      rcx, r12
+0000000180017B11  je       0x180017b38
+0000000180017B13  test     byte ptr [rcx + 0x1c], 1
+0000000180017B17  je       0x180017b38
+0000000180017B19  cmp      byte ptr [rcx + 0x19], 5
+0000000180017B1D  jb       0x180017b38
+0000000180017B1F  mov      r9, qword ptr [rbx + 0x28]
+0000000180017B23  lea      r8, [rip + 0x15a16]
+0000000180017B2A  mov      rcx, qword ptr [rcx + 0x10]
+0000000180017B2E  mov      edx, 0x82
+0000000180017B33  call     0x18000c2b4  ; WPP_SF_q
+0000000180017B38  mov      byte ptr [rbx + 0x548], 1
+0000000180017B3F  test     byte ptr [rip + 0x1e27a], r15b
+0000000180017B46  je       0x18001791e
+0000000180017B4C  movzx    eax, word ptr [rbx + 0x20]
+0000000180017B50  lea      rdx, [rax + rax*2]
+0000000180017B54  mov      rax, qword ptr [rbx + 0x18]
+0000000180017B58  mov      rcx, qword ptr [rax + 0x68]
+0000000180017B5C  mov      r9d, dword ptr [rcx + rdx*8]
+0000000180017B60  lea      rdx, [rip + 0x14221]
+0000000180017B67  mov      r8, qword ptr [rbx + 0x10]
+0000000180017B6B  mov      al, byte ptr [rbx + 0x498]
+0000000180017B71  mov      byte ptr [rsp + 0x20], al
+0000000180017B75  mov      r8, qword ptr [r8 + 0x10]
+0000000180017B79  call     0x1800094c8  ; McTemplateU0phu_EventWriteTransfer
+0000000180017B7E  jmp      0x18001791e
+0000000180017B83  mov      eax, 0x31b
+0000000180017B88  cmp      ax, si
+0000000180017B8B  jne      0x180017bf2
+0000000180017B8D  mov      rcx, qword ptr [rip + 0x1d4b4]
+0000000180017B94  cmp      rcx, r12
+0000000180017B97  je       0x180017bbe
+0000000180017B99  test     byte ptr [rcx + 0x1c], 1
+0000000180017B9D  je       0x180017bbe

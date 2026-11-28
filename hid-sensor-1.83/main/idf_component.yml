@@ -1,0 +1,7 @@
+## ESP-IDF 6.1 使用 espressif/esp_tinyusb 3.0.0
+## 该组件自带上游 TinyUSB 源码 + ESP32-S3 PHY/任务/描述符移植层，
+## 提供 tinyusb.h / tinyusb_driver_install() / tud_* 全家桶。
+## 锁定 3.0.0：本地组件缓存已有离线副本，且 3.0.0 专门适配 IDF 6.x 的
+## esp_hw_support / esp_blockdev 组件拆分（2.4.0 及更早不兼容 6.1）。
+dependencies:
+  espressif/esp_tinyusb: "3.0.0"

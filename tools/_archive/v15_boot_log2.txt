@@ -1,0 +1,15 @@
+11 -> 11B [01 A0 00 00 00 ...]
+I (1591) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1591) hid: SET_REPORT type=3 id=1 len=11 data=[01 A0 00 00 00 00 C0 FF 5F 00 20 ]
+I (1591) hid: feature id=1 interval now 40 ms
+I (1591) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1591) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1592) hid: SET_REPORT type=3 id=1 len=11 data=[01 A0 00 00 00 00 C0 FF 5F 00 20 ]
+I (1592) hid: feature id=1 interval now 40 ms
+I (1592) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1593) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1593) hid: SET_REPORT type=3 id=1 len=11 data=[01 A0 00 00 00 00 C0 FF 5F 00 20 ]
+I (1593) hid: feature id=1 interval now 40 ms
+I (1593) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1593) hid: GET_REPORT FEATURE id=1 reqlen=11 -> 11B [01 A0 00 00 00 ...]
+I (1594) hid: SET_REPORT type=3 id=1 len=11 data=[01 A0 00 00 00 00 I (26630) hid: burst #450 sent (4 reports)

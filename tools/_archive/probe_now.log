@@ -1,0 +1,20 @@
+ETW 采集中 12s + WinRT 订阅 ...
+ETW: 0xC011000F x0 | 0xC0110007 x14 | C011 系合计 x0 | Start失败文本 x0 | SetInterval失败文本 x0
+---- WinRT 输出 ----
+=== WinRT GetDefault() ===
+Accelerometer   : \\?\HID#VID_303A&PID_1014&MI_02&Col01#7&5596b6b&0&0000#{c2fb0f5f-e2d2-4c78-bcd0-352a9582819d}\{B63B7E9C-EB5E-4076-B771-3ED70789E6BE}
+Gyrometer       : \\?\HID#VID_303A&PID_1014&MI_02&Col02#7&5596b6b&0&0001#{09485f5a-759e-42c2-bd4b-a349b75c8643}\{FD198779-9A5A-41B5-B4E0-8E0E16E8C599}
+Inclinometer    : \\?\HID#VID_303A&PID_1014&MI_02&Col04#7&5596b6b&0&0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}
+Orientation     : \\?\HID#VID_303A&PID_1014&MI_02&Col04#7&5596b6b&0&0003#{cdb5d8f7-3cfd-41c8-8542-cce622cf5d6e}\{CE1E3EAF-BA30-4F60-894E-567490FE28B7}
+SimpleOrient    : \\?\SWD#SensorSwDeviceEnumerator#SDO#{CFBA3FC5-E5BD-5CA0-AAE4-4EA01F402AC0}#0000#5#{86a19291-0482-402c-bf4c-addac52b1c39}\{5298b528-05e7-466c-bb1d-3a03862756c9}
+=== GetCurrentReading() ===
+Accelerometer : NULL
+Gyrometer : NULL
+Inclinometer : NULL
+Orientation : NULL
+SimpleOrient    : NotRotated
+=== ReadingChanged 订阅 (12 秒) ===
+订阅已建立，开始监听（请转动板子）...
+收到 ReadingChanged 事件: 0 次
+最后一次读数: NONE
+完成。

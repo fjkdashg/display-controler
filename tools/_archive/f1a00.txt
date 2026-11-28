@@ -1,0 +1,99 @@
+0000000180019F70  mov      rax, rsp                                
+0000000180019F73  mov      qword ptr [rax + 0x10], rbx             
+0000000180019F77  mov      qword ptr [rax + 0x18], rsi             
+0000000180019F7B  mov      qword ptr [rax + 0x20], rdi             
+0000000180019F7F  push     rbp                                     
+0000000180019F80  push     r12                                     
+0000000180019F82  push     r13                                     
+0000000180019F84  push     r14                                     
+0000000180019F86  push     r15                                     
+0000000180019F88  lea      rbp, [rax - 0x5f]                       
+0000000180019F8C  sub      rsp, 0xe0                               
+0000000180019F93  mov      rax, qword ptr [rip + 0x1b3e6]          
+0000000180019F9A  xor      rax, rsp                                
+0000000180019F9D  mov      qword ptr [rbp + 0x27], rax             
+0000000180019FA1  mov      r8, qword ptr [rcx + 0x28]              
+0000000180019FA5  lea      r12, [rcx + 0x46c]                      
+0000000180019FAC  xor      eax, eax                                
+0000000180019FAE  lea      r14, [rcx + 0x478]                      
+0000000180019FB5  mov      qword ptr [rbp - 0x51], rax             
+0000000180019FB9  xorps    xmm0, xmm0                              
+0000000180019FBC  mov      rax, qword ptr [rcx + 0x18]             
+0000000180019FC0  mov      rdi, rcx                                
+0000000180019FC3  movups   xmmword ptr [rbp - 0x61], xmm0          
+0000000180019FC7  mov      rcx, r14                                
+0000000180019FCA  movups   xmm1, xmmword ptr [rax + 0x58]          
+0000000180019FCE  pextrw   eax, xmm1, 6                            
+0000000180019FD3  mov      word ptr [r12], ax                      
+0000000180019FD8  movzx    eax, ax                                 
+0000000180019FDB  lea      rdx, [rax + rax*8]                      
+0000000180019FDF  shl      rdx, 3                                  
+0000000180019FE3  call     0x180026a2c                               ; ?AllocateBuffer@@YAJPEAPEAX_KPEAX@Z
+0000000180019FE8  lea      r15, [rip + 0x1b059]                    
+0000000180019FEF  mov      ebx, eax                                
+0000000180019FF1  mov      esi, 2                                  
+0000000180019FF6  test     eax, eax                                
+0000000180019FF8  js       0x18001a7d3                             
+0000000180019FFE  mov      rax, qword ptr [rdi + 0x18]             
+000000018001A002  xor      r9d, r9d                                
+000000018001A005  movzx    r8d, word ptr [rdi + 0x20]              
+000000018001A00A  xor      edx, edx                                
+000000018001A00C  mov      rcx, qword ptr [rax + 0x20]             
+000000018001A010  mov      rax, qword ptr [r14]                    
+000000018001A013  mov      qword ptr [rsp + 0x30], rcx             
+000000018001A018  mov      ecx, esi                                
+000000018001A01A  mov      qword ptr [rsp + 0x28], r12             
+000000018001A01F  mov      qword ptr [rsp + 0x20], rax             
+000000018001A024  call     qword ptr [rip + 0x1083d]               
+000000018001A02B  nop      dword ptr [rax + rax]                   
+000000018001A030  mov      ebx, eax                                
+000000018001A032  cmp      eax, 0x110000                           
+000000018001A037  je       0x18001a096                             
+000000018001A039  mov      r10, qword ptr [rip + 0x1b008]          
+000000018001A040  cmp      r10, r15                                
+000000018001A043  je       0x18001a082                             
+000000018001A045  mov      esi, 1                                  
+000000018001A04A  test     byte ptr [r10 + 0x1c], sil              
+000000018001A04E  je       0x18001a082                             
+000000018001A050  cmp      byte ptr [r10 + 0x19], 2                
+000000018001A055  jb       0x18001a082                             
+000000018001A057  mov      r9, qword ptr [rdi + 0x28]              
+000000018001A05B  lea      edx, [rsi + 0x2e]                       
+000000018001A05E  mov      rcx, qword ptr [r10 + 0x10]             
+000000018001A062  lea      r8, [rip + 0x134d7]                     
+000000018001A069  mov      dword ptr [rsp + 0x28], eax             
+000000018001A06D  movzx    eax, word ptr [rdi + 0x20]              
+000000018001A071  mov      word ptr [rsp + 0x20], ax               
+000000018001A076  call     0x18000b7ac                               ; WPP_SF_qHd
+000000018001A07B  mov      r10, qword ptr [rip + 0x1afc6]          
+000000018001A082  lea      r12, [rip + 0x1afbf]                    
+000000018001A089  test     ebx, ebx                                
+000000018001A08B  jns      0x18001a80a                             
+000000018001A091  jmp      0x18001a7e1                             
+000000018001A096  movzx    eax, word ptr [r12]                     
+000000018001A09B  add      word ptr [rdi + 0x57c], ax              
+000000018001A0A2  mov      rax, qword ptr [r14]                    
+000000018001A0A5  mov      r8, qword ptr [rdi + 0x28]              
+000000018001A0A9  mov      cl, byte ptr [rax + 2]                  
+000000018001A0AC  mov      rax, qword ptr [rdi + 0x18]             
+000000018001A0B0  mov      byte ptr [rdi + 0x498], cl              
+000000018001A0B6  lea      rcx, [rdi + 0x4a0]                      
+000000018001A0BD  mov      dword ptr [rdi + 0x49c], esi            
+000000018001A0C3  movups   xmm2, xmmword ptr [rax + 0x28]          
+000000018001A0C7  pextrw   eax, xmm2, 4                            
+000000018001A0CC  movzx    edx, ax                                 
+000000018001A0CF  mov      word ptr [rdi + 0x4a8], ax              
+000000018001A0D6  call     0x180026a2c                               ; ?AllocateBuffer@@YAJPEAPEAX_KPEAX@Z
+000000018001A0DB  mov      ebx, eax                                
+000000018001A0DD  test     eax, eax                                
+000000018001A0DF  js       0x18001a7d3                             
+000000018001A0E5  movzx    eax, word ptr [rdi + 0x20]              
+000000018001A0E9  mov      rcx, qword ptr [rdi + 0x18]             
+000000018001A0ED  lea      rdx, [rax + rax*2]                      
+000000018001A0F1  mov      rax, qword ptr [rcx + 0x68]             
+000000018001A0F5  mov      rcx, rdi                                
+000000018001A0F8  mov      rbx, qword ptr [rax + rdx*8]            
+000000018001A0FC  movsd    xmm0, qword ptr [rax + rdx*8 + 0x10]    
+000000018001A102  movzx    eax, word ptr [r12]                     
+000000018001A107  shr      rbx, 0x30                               
+000000018001A10B  add      ebx, eax                                

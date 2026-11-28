@@ -1,0 +1,33 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "power_axp2101.c"
+        "imu_qmi8658.c"
+        "touch_cst816.c"
+        "lcd_st7789.c"
+        "ui.c"
+        "usb_descriptors.c"
+        "hid_sensor.c"
+        "hid_report_variants.c"
+        "cdc_log.c"
+        "wifi_manager.c"
+        "ota_update.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        esp_tinyusb
+        esp_driver_i2c
+        esp_driver_spi
+        esp_driver_ledc
+        esp_driver_gpio
+        esp_lcd
+        esp_timer
+        esp_wifi
+        esp_netif
+        esp_event
+        nvs_flash
+        esp_http_client
+        esp_https_ota
+        esp-tls
+        esp_app_format
+        bootloader_support
+)

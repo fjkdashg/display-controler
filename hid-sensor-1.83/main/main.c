@@ -1,0 +1,173 @@
+/*
+ * main.c — 应用主循环
+ *
+ * 三条并行的事：
+ *   1) 读 QMI8658（加速度 + 角速度）-> 解算象限 -> 通过 USB HID 传感器集合
+ *      同时向 Windows 报 5 路数据（加速度计/陀螺仪/倾角计/设备方向/简易方向）
+ *   2) 屏幕显示当前读数（10Hz 重绘）
+ *   3) 息屏状态机：上电亮屏 30 秒无触摸息屏；触摸唤醒后改为 10 分钟；
+ *      亮屏状态下双击屏幕立即息屏
+ *
+ * 【v14】上报节奏由 hid_sensor_pump() 内部按 Feature 的 Report Interval 管理：
+ * 每个 interval 生成 5 份 Input report，主循环每 10ms 转发一份（端点不阻塞）。
+ */
+#include "board.h"
+#include "power_axp2101.h"
+#include "imu_qmi8658.h"
+#include "touch_cst816.h"
+#include "lcd_st7789.h"
+#include "hid_sensor.h"
+#include "ui.h"
+#include "wifi_manager.h"
+#include "ota_update.h"
+
+#include "driver/i2c_master.h"
+#include "esp_timer.h"
+#include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+static const char *TAG = "app";
+
+/* 全板共用一条 I2C 总线（IMU / 触摸 / PMIC / RTC 都在上面） */
+i2c_master_bus_handle_t g_i2c_bus = NULL;
+
+static void i2c_bus_init(void)
+{
+    i2c_master_bus_config_t cfg = {
+        .clk_source                   = I2C_CLK_SRC_DEFAULT,
+        .i2c_port                     = I2C_NUM_0,
+        .scl_io_num                   = PIN_I2C_SCL,
+        .sda_io_num                   = PIN_I2C_SDA,
+        .glitch_ignore_cnt            = 7,
+        .flags.enable_internal_pullup = true,
+    };
+    ESP_ERROR_CHECK(i2c_new_master_bus(&cfg, &g_i2c_bus));
+}
+
+void app_main(void)
+{
+    ESP_LOGI(TAG, "boot: ESP32-S3-Touch-LCD-1.83 / HID orientation sensor");
+
+    i2c_bus_init();
+
+    /* 电源：尽力而为，失败也继续（默认上电状态通常可用） */
+    board_power_init();
+
+    if (!imu_init()) {
+        ESP_LOGE(TAG, "IMU init failed — 屏仍会亮，但不会有数据");
+    }
+    if (!touch_init()) {
+        ESP_LOGW(TAG, "touch init failed — 息屏后可能无法唤醒，请检查 TP_RST/TP_INT");
+    }
+
+    if (!lcd_init()) {
+        ESP_LOGE(TAG, "LCD init failed");
+    }
+    lcd_backlight(100);   /* 上电即亮屏 */
+
+    if (!hid_sensor_init()) {
+        ESP_LOGE(TAG, "HID init failed — Windows 不会看到传感器");
+    }
+
+    /* Wi-Fi + OTA：凭据来自 NVS（CDC 口一次性配置），源码不含密码 */
+    esp_err_t wifi_err = wifi_manager_init();
+    if (wifi_err != ESP_OK) {
+        ESP_LOGE(TAG, "Wi-Fi init failed: %s", esp_err_to_name(wifi_err));
+    }
+    esp_err_t ota_err = ota_update_init();
+    if (ota_err != ESP_OK) {
+        ESP_LOGE(TAG, "OTA init failed: %s", esp_err_to_name(ota_err));
+    }
+
+    imu_sample_t s = { 0 };
+    touch_point_t tp;
+
+    int64_t last_touch_us = esp_timer_get_time();
+    int64_t last_ui_us    = 0;
+    int64_t last_imu_us   = 0;
+
+    bool screen_on = true;
+    bool force_redraw = true;
+
+    /* 息屏状态机：初始 30s；触摸唤醒后升到 10min；亮屏双击立即息屏 */
+    int64_t screen_timeout_us = (int64_t)SCREEN_TIMEOUT_MS * 1000;
+    int64_t last_tap_us   = 0;   /* 上一次 tap（新按下沿）时间 */
+    bool    prev_pressed  = false;
+
+    ESP_LOGI(TAG, "loop start");
+
+    while (1) {
+        int64_t now = esp_timer_get_time();
+
+        /* ---- 1. 触摸 / 双击 / 息屏状态机 ---- */
+        bool pressed = touch_poll(&tp);
+        if (pressed) {
+            last_touch_us = now;
+            if (!screen_on) {
+                /* 手动唤醒：本次会话息屏延时升到 10 分钟；
+                 * 唤醒这次触摸不参与双击判定 */
+                screen_on = true;
+                screen_timeout_us = (int64_t)WAKE_TIMEOUT_MS * 1000;
+                last_tap_us = 0;
+                lcd_backlight(100);
+                force_redraw = true;
+                ESP_LOGI(TAG, "wake by touch (%u,%u), timeout -> %d min",
+                         tp.x, tp.y, (int)(WAKE_TIMEOUT_MS / 60000));
+            }
+            if (!prev_pressed) {
+                /* 新按下沿 = 一次 tap；窗口内第二次 tap = 双击 -> 立即息屏 */
+                if (now - last_tap_us < (int64_t)DOUBLE_TAP_MS * 1000) {
+                    screen_on = false;
+                    lcd_backlight(0);
+                    last_tap_us = 0;
+                    ESP_LOGI(TAG, "blank: double-tap");
+                } else {
+                    last_tap_us = now;
+                }
+            }
+        } else if (prev_pressed) {
+            /* 抬起：不算 tap 边界，窗口保留给下一次按下 */
+        }
+        prev_pressed = pressed;
+
+        /* ---- 2. 息屏判定（延时随状态机变化） ---- */
+        if (screen_on && (now - last_touch_us) > screen_timeout_us) {
+            screen_on = false;
+            lcd_backlight(0);
+            ESP_LOGI(TAG, "blank: %lld s no touch",
+                     (long long)(screen_timeout_us / 1000000));
+        }
+
+        /* ---- 3. 采样（100Hz 读，10Hz 处理） ---- */
+        if (now - last_imu_us >= 10000) {
+            last_imu_us = now;
+            imu_sample_t tmp;
+            if (imu_read(&tmp)) {
+                if (tmp.quad != s.quad) {
+                    ESP_LOGI(TAG, "quad %d -> %d (angle %.1f)", s.quad, tmp.quad, (double)tmp.roll);
+                }
+                s = tmp;
+            }
+        }
+
+        /* ---- 4. HID 上报（5 路轮转，节奏由 hid_sensor.c 管理） ---- */
+        hid_sensor_pump(&s);
+
+        /* ---- 5. UI ---- */
+        if (screen_on) {
+            int64_t elapsed_ms = (now - last_touch_us) / 1000;
+            int64_t timeout_ms = screen_timeout_us / 1000;
+            int secs_left = (int)((timeout_ms - elapsed_ms + 999) / 1000);
+            if (secs_left < 0) secs_left = 0;
+
+            if (force_redraw || (now - last_ui_us) >= (int64_t)UI_REFRESH_MS * 1000) {
+                last_ui_us = now;
+                force_redraw = false;
+                ui_draw(&s, hid_sensor_mounted(), secs_left);
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+}

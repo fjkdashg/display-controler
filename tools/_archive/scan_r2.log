@@ -1,0 +1,36 @@
+当前 value_mode=0 variant=4
+
+===== value_mode 0 [conn=1 rep=2 pow=2 state=2 (M2 semantic)] =====
+  ETW: 000F=0  0007=17  start_fail=3  interval_fail=4  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 1 [conn=1 rep=1 pow=1 state=1 (prev run)] =====
+  ETW: 000F=0  0007=0  start_fail=0  interval_fail=0  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 2 [conn=1 rep=0 pow=0 state=0] =====
+  ETW: 000F=0  0007=17  start_fail=4  interval_fail=3  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 3 [conn=1 rep=2 pow=0 state=0] =====
+  ETW: 000F=0  0007=17  start_fail=4  interval_fail=3  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 4 [conn=1 rep=0 pow=2 state=0] =====
+  ETW: 000F=0  0007=0  start_fail=0  interval_fail=0  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 5 [conn=1 rep=0 pow=0 state=2] =====
+  ETW: 000F=14  0007=0  start_fail=4  interval_fail=2  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 6 [conn=2 rep=2 pow=2 state=2 (PC Attached)] =====
+  ETW: 000F=17  0007=0  start_fail=4  interval_fail=3  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+===== value_mode 7 [conn=0 rep=2 pow=2 state=2] =====
+  ETW: 000F=17  0007=0  start_fail=4  interval_fail=3  SUCCESS=0  OnSensorEnter=0  ReadingChanged=0
+
+========== 扫描汇总 ==========
+mode 000F   0007   start_fail interval_fail SUCCESS  ReadChg  结论
+0    0      17     3          4             0        0        0007 路径
+1    0      0      0          0             0        0        干净(无失败)
+2    0      17     4          3             0        0        0007 路径
+3    0      17     4          3             0        0        0007 路径
+4    0      0      0          0             0        0        干净(无失败)
+5    14     0      4          2             0        0        000F 路径
+6    17     0      4          3             0        0        000F 路径
+7    17     0      4          3             0        0        000F 路径

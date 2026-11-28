@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+r"""
+SensorAutoRotate — 传感器转屏代理（开机自启动，打包为单文件 exe）
+
+数据源：Windows HID 加速度计（ESP32-S3 板载 QMI8658，VID_303A&PID_1014）。
+不用 SimpleOrientationSensor(SDO)：实测固件加速度轴映射与板子物理姿态
+相差 90°（板子平放时重力落在 HID X 轴上），导致 SDO 恰好卡在扇区边界
+来回抖动。改为用加速度原始向量自行判定，带迟滞防抖。
+
+判定模型（双姿态标定）：
+  --calibrate 标定 0° 姿态重力向量 g0；--calibrate 90 标定 90° 姿态 g90。
+  两者叉积给出旋转轴（板子法向）。运行时取当前重力 g：
+    a = g·g0, b = g·g90（板平面内投影）
+    - hypot(a,b) < FLAT_THRESHOLD（板子接近水平/平放）：保持现状不转屏
+    - 否则 θ = atan2(b, a)，取最近 90° 扇区，距扇区中心 < EDGE_MARGIN
+      才生效（迟滞），再加 angle_offset 微调。
+  板子按"面对自己转方向盘"方式旋转时，0/90/180/270 姿态分别得到
+  θ=0/90/180/270，转向与基准全自动学习。
+
+命令行：
+  (无参数)           常驻模式：托盘图标 + 轮询加速度计，姿态稳定后自动转屏
+  --once             读取一次加速度并显示判定结果（诊断）
+  --calibrate        把当前板子姿态标定为 0°（保存到 config.json）
+  --calibrate 90     把当前板子姿态标定为 90°（顺时针转 90° 后执行）
+  --set 0|90|180|270 立即旋转主显示器（测试）
+  --remove-autorun   移除开机自启动注册表项
+
+托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / 打开日志 / 退出」。
+单实例：检测到已有进程时弹窗询问，确认后结束旧进程并由本实例接管。
+
+配置：%LOCALAPPDATA%\SensorAutoRotate\config.json
+日志：%LOCALAPPDATA%\SensorAutoRotate\log.txt
+"""
+
+import argparse
+import csv
+import ctypes
+import ctypes.wintypes as wt
+import io
+import json
+import math
+import os
+import subprocess
+import sys
+import threading
+import time
+
+# ---------------------------------------------------------------------------
+# 可调参数
+# ---------------------------------------------------------------------------
+INVERT_ANGLE = False     # 转动方向映射相反时改为 True（θ 取负）
+ANGLE_OFFSET = 0         # 角度整体偏移（0/90/180/270），按实测定
+FLAT_THRESHOLD = 0.45    # 垂直分量低于此值(g)视为平放姿态（约 27°）
+EDGE_MARGIN = 25.0       # 倾斜姿态距 90° 扇区中心超过此角度则不判定
+STABLE_POLLS = 3         # 判定结果连续稳定 N 次(每次 0.5s)才转屏
+POLL_SEC = 0.5
+G_MIN, G_MAX = 0.6, 1.5  # 合模态范围，超出视为晃动
+
+CONF_DIR = os.path.join(os.environ.get("LOCALAPPDATA", "."), "SensorAutoRotate")
+CONF_FILE = os.path.join(CONF_DIR, "config.json")
+
+# ---------------------------------------------------------------------------
+# 日志
+# ---------------------------------------------------------------------------
+def log_path():
+    os.makedirs(CONF_DIR, exist_ok=True)
+    return os.path.join(CONF_DIR, "log.txt")
+
+def log(msg):
+    try:
+        p = log_path()
+        if os.path.exists(p) and os.path.getsize(p) > 512 * 1024:
+            os.remove(p)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write("[%s] %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), msg))
+    except OSError:
+        pass
+
+def info_box(text, title="SensorAutoRotate"):
+    """独立线程弹窗：避免阻塞托盘消息循环；TOPMOST 确保可见可点"""
+    def _box():
+        ctypes.windll.user32.MessageBoxW(
+            None, text, title, 0x40 | 0x10000 | 0x40000)  # INFO|SETFOREGROUND|TOPMOST
+    threading.Thread(target=_box, daemon=True).start()
+
+def show(msg):
+    if getattr(sys, "frozen", False):
+        info_box(msg)
+    else:
+        print(msg)
+
+# ---------------------------------------------------------------------------
+# 配置读写
+# ---------------------------------------------------------------------------
+def load_config():
+    try:
+        with open(CONF_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+def save_config(cfg):
+    os.makedirs(CONF_DIR, exist_ok=True)
+    with open(CONF_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+
+# ---------------------------------------------------------------------------
+# 加速度计访问（WinRT）
+# ---------------------------------------------------------------------------
+from winrt.windows.devices.sensors import Accelerometer
+
+_accel = None
+
+def get_accel():
+    global _accel
+    if _accel is None:
+        _accel = Accelerometer.get_default()
+        if _accel is None:
+            return None
+        try:
+            _accel.report_interval = max(_accel.min_report_interval, 100)
+        except Exception:
+            pass
+    return _accel
+
+def read_g():
+    """读取归一化重力向量 (x,y,z)，单位 g；失败返回 None"""
+    s = get_accel()
+    if s is None:
+        return None
+    try:
+        r = s.get_current_reading()
+    except Exception as e:
+        log("read_g 异常: %r" % e)
+        time.sleep(2)
+        return None
+    if r is None:
+        return None
+    g = (r.acceleration_x, r.acceleration_y, r.acceleration_z)
+    mag = math.sqrt(sum(c * c for c in g))
+    if mag < 1e-6 or not (G_MIN <= mag <= G_MAX):
+        return None
+    return tuple(c / mag for c in g)
+
+# ---------------------------------------------------------------------------
+# 姿态判定
+# ---------------------------------------------------------------------------
+def _vec_unit(v):
+    mag = math.sqrt(sum(c * c for c in v))
+    return tuple(c / mag for c in v) if mag > 1e-6 else None
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0])
+
+def classify(g, cfg):
+    """g(归一化) -> 显示器 DMDO 索引 0/1/2/3；无法判定返回 None"""
+    g0 = cfg.get("g0")
+    offset = cfg.get("angle_offset", ANGLE_OFFSET)
+    g90 = cfg.get("g90")
+
+    if not g0:
+        # 未标定：无法判定，保持现状
+        return None
+
+    g0 = _vec_unit(g0)
+    if not g90:
+        # 只标定了 0°：退化模式，无法区分 90/270，仅判 0/180
+        dot = sum(x * y for x, y in zip(g, g0))
+        if abs(dot) < 0.85:
+            return None
+        return 0 if dot > 0 else 2
+
+    g90 = _vec_unit(g90)
+    a = sum(x * y for x, y in zip(g, g0))   # 板平面内沿 0° 基准的投影
+    b = sum(x * y for x, y in zip(g, g90))  # 板平面内沿 90° 基准的投影
+    mag = math.hypot(a, b)
+
+    if mag < FLAT_THRESHOLD:
+        return None  # 板子接近水平（平放/翻面放），保持现状
+
+    theta = math.degrees(math.atan2(b, a))
+    if INVERT_ANGLE:
+        theta = -theta
+    target = (round(theta / 90.0) * 90) % 360
+    err = abs((theta - target + 180.0) % 360.0 - 180.0)
+    if err > EDGE_MARGIN:
+        return None  # 在扇区边界附近，保持现状
+    return ((target + offset) % 360) // 90  # 度 -> DMDO 索引
+
+# ---------------------------------------------------------------------------
+# 显示器旋转（ChangeDisplaySettingsEx）
+# ---------------------------------------------------------------------------
+class DEVMODE(ctypes.Structure):
+    _fields_ = [
+        ("dmDeviceName", wt.WCHAR * 32),
+        ("dmSpecVersion", wt.WORD),
+        ("dmDriverVersion", wt.WORD),
+        ("dmSize", wt.WORD),
+        ("dmDriverExtra", wt.WORD),
+        ("dmFields", wt.DWORD),
+        ("dmPositionX", ctypes.c_long),
+        ("dmPositionY", ctypes.c_long),
+        ("dmDisplayOrientation", wt.DWORD),
+        ("dmDisplayFixedOutput", wt.DWORD),
+        ("dmColor", ctypes.c_short),
+        ("dmDuplex", ctypes.c_short),
+        ("dmYResolution", ctypes.c_short),
+        ("dmTTOption", ctypes.c_short),
+        ("dmCollate", ctypes.c_short),
+        ("dmFormName", wt.WCHAR * 32),
+        ("dmLogPixels", wt.WORD),
+        ("dmBitsPerPel", wt.DWORD),
+        ("dmPelsWidth", wt.DWORD),
+        ("dmPelsHeight", wt.DWORD),
+        ("dmDisplayFlags", wt.DWORD),
+        ("dmDisplayFrequency", wt.DWORD),
+        ("dmICMMethod", wt.DWORD),
+        ("dmICMIntent", wt.DWORD),
+        ("dmMediaType", wt.DWORD),
+        ("dmDitherType", wt.DWORD),
+        ("dmReserved1", wt.DWORD),
+        ("dmReserved2", wt.DWORD),
+        ("dmPanningWidth", wt.DWORD),
+        ("dmPanningHeight", wt.DWORD),
+    ]
+
+ENUM_CURRENT_SETTINGS = -1
+DM_PELSWIDTH = 0x00080000
+DM_PELSHEIGHT = 0x00100000
+DM_DISPLAYORIENTATION = 0x00000080
+CDS_UPDATEREGISTRY = 0x00000001
+
+def dmdo_name(d):
+    return {0: "0°", 1: "90°", 2: "180°", 3: "270°"}.get(d, "?" + str(d))
+
+def get_display_orientation():
+    dm = DEVMODE()
+    dm.dmSize = ctypes.sizeof(DEVMODE)
+    if ctypes.windll.user32.EnumDisplaySettingsW(None, ENUM_CURRENT_SETTINGS, ctypes.byref(dm)):
+        return dm.dmDisplayOrientation
+    return 0xFFFFFFFF
+
+def apply_rotation(target):
+    """旋转主显示器。返回 0=成功"""
+    dm = DEVMODE()
+    dm.dmSize = ctypes.sizeof(DEVMODE)
+    if not ctypes.windll.user32.EnumDisplaySettingsW(None, ENUM_CURRENT_SETTINGS, ctypes.byref(dm)):
+        log("apply_rotation: EnumDisplaySettings 失败")
+        return -1
+    cur = dm.dmDisplayOrientation
+    if cur == target:
+        return 0
+    cur_portrait = cur in (1, 3)
+    tgt_portrait = target in (1, 3)
+    if cur_portrait != tgt_portrait:
+        dm.dmPelsWidth, dm.dmPelsHeight = dm.dmPelsHeight, dm.dmPelsWidth
+    dm.dmDisplayOrientation = target
+    dm.dmFields |= DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYORIENTATION
+    r = ctypes.windll.user32.ChangeDisplaySettingsExW(None, ctypes.byref(dm), None, 0, None)
+    if r != 0:
+        log("apply_rotation: 动态应用失败 r=%d，重试 CDS_UPDATEREGISTRY" % r)
+        r = ctypes.windll.user32.ChangeDisplaySettingsExW(
+            None, ctypes.byref(dm), None, CDS_UPDATEREGISTRY, None)
+    log("apply_rotation: %s -> %s, r=%d" % (dmdo_name(cur), dmdo_name(target), r))
+    return r
+
+# ---------------------------------------------------------------------------
+# 开机自启动（HKCU Run 键，无需管理员）
+# ---------------------------------------------------------------------------
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+RUN_VALUE = "SensorAutoRotate"
+
+def exe_path():
+    if getattr(sys, "frozen", False):
+        return sys.executable
+    return os.path.abspath(__file__)
+
+def set_autorun(enable):
+    import winreg
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
+        if enable:
+            winreg.SetValueEx(k, RUN_VALUE, 0, winreg.REG_SZ, '"%s"' % exe_path())
+            log("set_autorun: 已注册 -> %s" % exe_path())
+        elif _get_autorun() is not None:
+            winreg.DeleteValue(k, RUN_VALUE)
+            log("set_autorun: 已删除")
+
+def _get_autorun():
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            return winreg.QueryValueEx(k, RUN_VALUE)[0]
+    except FileNotFoundError:
+        return None
+
+# ---------------------------------------------------------------------------
+# 各模式
+# ---------------------------------------------------------------------------
+def do_once():
+    cfg = load_config()
+    g = read_g()
+    if g is None:
+        show("加速度计读取失败（设备未连接？）")
+        return
+    ang = classify(g, cfg)
+    diag = ""
+    if cfg.get("g0") and cfg.get("g90"):
+        g0 = _vec_unit(cfg["g0"])
+        g90 = _vec_unit(cfg["g90"])
+        a = sum(x * y for x, y in zip(g, g0))
+        b = sum(x * y for x, y in zip(g, g90))
+        diag = "\n投影 a(0°)=%.2f b(90°)=%.2f  θ=%.1f°" % (
+            a, b, math.degrees(math.atan2(b, a)))
+    msg = ("重力向量  : X=%+.3f Y=%+.3f Z=%+.3f (g)%s\n"
+           "判定角度  : %s\n"
+           "显示器状态: %s\n"
+           "标定配置  : %s"
+           % (g[0], g[1], g[2], diag,
+              "保持现状" if ang is None else dmdo_name(ang),
+              dmdo_name(get_display_orientation()),
+              "双姿态已标定" if (cfg.get("g0") and cfg.get("g90"))
+              else ("仅 0° 已标定（请补做 --calibrate 90）" if cfg.get("g0")
+                    else "未标定")))
+    log("--once: %s -> %s" % (
+        "(%.2f,%.2f,%.2f)" % g, "hold" if ang is None else dmdo_name(ang)))
+    show(msg)
+
+def do_calibrate(pose):
+    """pose: 0 或 90，把当前板子姿态标定为对应基准角"""
+    g = read_g()
+    if g is None:
+        msg = "加速度计读取失败（设备未连接？）"
+        log("--calibrate: " + msg)
+    else:
+        cfg = load_config()
+        key = "g0" if pose == 0 else "g90"
+        cfg[key] = [round(c, 4) for c in g]
+        cfg.setdefault("angle_offset", ANGLE_OFFSET)
+        msg = "标定 %d° 姿态完成：重力向量 (%.3f, %.3f, %.3f)" % (
+            pose, g[0], g[1], g[2])
+        if pose == 90 and cfg.get("g0"):
+            n = _cross(_vec_unit(cfg["g0"]), _vec_unit(g))
+            nmag = math.sqrt(sum(c * c for c in n))
+            msg += "\n旋转轴模长 %.2f（≈1.0 表示两姿态夹角接近 90°）" % nmag
+            if nmag < 0.8:
+                msg += "\n⚠️ 夹角偏离 90° 较多，建议重新标定两个姿态"
+        if not cfg.get("g90") and pose == 0:
+            msg += "\n下一步：顺时针转 90° 后执行 --calibrate 90"
+        save_config(cfg)
+        msg += "\n配置已保存到 %s" % CONF_FILE
+        log("--calibrate %d: g=%s" % (pose, cfg[key]))
+    show(msg)
+
+def do_set(target):
+    r = apply_rotation(target)
+    msg = "已旋转到 %s" % dmdo_name(target) if r == 0 else "旋转失败，错误码 %d" % r
+    log("--set: " + msg)
+    show(msg)
+
+# ---------------------------------------------------------------------------
+# 单实例（互斥量 + 冲突时提示结束旧进程接管）
+# ---------------------------------------------------------------------------
+MUTEX_NAME = "SensorAutoRotateMutex"
+ERROR_ALREADY_EXISTS = 183
+
+# 独立绑定并 use_last_error=True：windll 共享的 GetLastError 会被
+# 之前的系统调用（尤其 subprocess）污染，导致误判"互斥量已存在"
+_kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+_kernel32.CreateMutexW.restype = wt.HANDLE
+_kernel32.CreateMutexW.argtypes = [wt.LPCWSTR, wt.BOOL, wt.LPCWSTR]
+
+def acquire_mutex():
+    """尝试持有互斥量。成功返回句柄，已有实例返回 None"""
+    h = _kernel32.CreateMutexW(None, False, MUTEX_NAME)
+    err = ctypes.get_last_error()
+    if h is None:
+        log("CreateMutexW 失败 err=%d" % err)
+        return None
+    if err == ERROR_ALREADY_EXISTS:
+        # 关键：必须关闭自己打开的句柄，否则这个命名互斥量对象
+        # 因被本进程引用而永不销毁，旧实例死后也无法重新获取
+        _kernel32.CloseHandle(h)
+        return None
+    return h
+
+def kill_existing():
+    """结束除本进程树之外的所有同名 exe 进程。
+    返回 (成功结束的 PID 列表, 失败的 (PID, 原因) 列表)"""
+    img = os.path.basename(sys.executable) if getattr(sys, "frozen", False) \
+        else "SensorAutoRotate.exe"
+    keep = {os.getpid(), os.getppid()}
+    killed, failed = [], []
+    try:
+        out = subprocess.run(
+            ["tasklist", "/FI", "IMAGENAME eq %s" % img, "/FO", "CSV", "/NH"],
+            capture_output=True, text=True, timeout=10).stdout
+        for row in csv.reader(io.StringIO(out)):
+            if len(row) >= 2 and row[0].lower() == img.lower():
+                pid = int(row[1])
+                if pid in keep:
+                    continue
+                r = subprocess.run(["taskkill", "/F", "/PID", str(pid)],
+                                   capture_output=True, text=True, timeout=10)
+                if r.returncode == 0:
+                    killed.append(pid)
+                    continue
+                # 回退：直接 TerminateProcess
+                try:
+                    os.kill(pid, 9)
+                    killed.append(pid)
+                except OSError as e:
+                    failed.append((pid, (r.stderr or "").strip() or repr(e)))
+    except Exception as e:
+        log("kill_existing 异常: %r" % e)
+        failed.append((0, repr(e)))
+    if killed:
+        log("kill_existing: 已结束旧进程 %s" % killed)
+        time.sleep(1.0)  # 等旧进程释放互斥量
+    if failed:
+        log("kill_existing: 结束失败 %s（可能是权限不足，"
+            "请用管理员运行一次或手动在任务管理器结束）" % failed)
+    return killed, failed
+
+def single_instance_gate():
+    """单实例闸门：冲突时弹窗询问是否结束旧进程接管。返回 True=可继续"""
+    if acquire_mutex() is not None:
+        return True
+    log("检测到已有实例在运行")
+    auto = os.environ.get("SENSORAUTOROTATE_AUTO_TAKEOVER") == "1"
+    if not auto:
+        r = ctypes.windll.user32.MessageBoxW(
+            None,
+            "检测到 SensorAutoRotate 已在运行。\n\n"
+            "是否结束原有进程，并由本次启动接管？",
+            "SensorAutoRotate 已在运行",
+            0x44)  # MB_YESNO | MB_ICONWARNING
+        if r != 6:  # IDNO
+            log("用户选择不接管，退出")
+            return False
+    killed, failed = kill_existing()
+    log("接管: 旧进程清理完成, 开始初始化")
+    # 重试获取互斥量（进程退出到内核释放可能有毫秒级延迟）
+    h = None
+    for i in range(6):
+        h = acquire_mutex()
+        log("接管: acquire#%d -> %s (err=%d)" % (i, "OK" if h else "占用", ctypes.get_last_error()))
+        if h is not None:
+            break
+        time.sleep(0.5)
+    if h is not None and not failed:
+        log("已接管：旧进程已结束 %s" % killed)
+        return True
+    # 互斥量仍被占用：再做一轮清理
+    killed2, failed2 = kill_existing()
+    failed = failed + failed2
+    for _ in range(6):
+        h = acquire_mutex()
+        if h is not None:
+            break
+        time.sleep(0.5)
+    if h is not None and not failed:
+        log("已接管：旧进程已结束 %s" % (killed + killed2))
+        return True
+    show("旧进程结束失败，无法接管。\n\n"
+         "失败详情: %s\n\n"
+         "请在任务管理器中手动结束 SensorAutoRotate.exe 后重试。" % (failed or "互斥量仍被占用"))
+    return False
+
+# ---------------------------------------------------------------------------
+# 托盘图标（pystray）
+# ---------------------------------------------------------------------------
+def _tray_image():
+    from PIL import Image, ImageDraw
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([4, 4, 60, 60], radius=12, fill=(30, 110, 220, 255))
+    d.polygon([(32, 12), (50, 34), (14, 34)], fill=(255, 255, 255, 255))
+    d.rectangle([28, 34, 36, 50], fill=(255, 255, 255, 255))
+    return img
+
+def run_tray():
+    """托盘图标 + 后台轮询线程；菜单「退出」结束全部"""
+    log("run_tray: 进入, 开始加载托盘模块")
+    import pystray
+    log("run_tray: pystray 已加载")
+
+    stop = threading.Event()
+
+    def poll_loop():
+        try:
+            daemon_loop(stop)
+        except Exception as e:
+            log("poll_loop 退出: %r" % e)
+
+    def on_status(icon, item):
+        def _work():
+            try:
+                cfg = load_config()
+                g = read_g()
+                ang = classify(g, cfg) if g is not None else None
+                info_box(
+                    "显示器: %s\n判定姿态: %s\n重力向量: %s\n标定: %s" % (
+                        dmdo_name(get_display_orientation()),
+                        "保持现状" if ang is None else dmdo_name(ang),
+                        ("(%.2f, %.2f, %.2f) g" % g) if g else "N/A",
+                        "双姿态已标定" if (cfg.get("g0") and cfg.get("g90"))
+                        else ("仅 0°" if cfg.get("g0") else "未标定")))
+            except Exception as e:
+                info_box("状态读取异常: %r" % e)
+        threading.Thread(target=_work, daemon=True).start()
+
+    def on_log(icon, item):
+        try:
+            os.startfile(log_path())
+        except OSError as e:
+            info_box("打开日志失败: %r" % e)
+
+    def on_exit(icon, item):
+        log("托盘菜单: 退出")
+        stop.set()
+        icon.stop()
+
+    menu = pystray.Menu(
+        pystray.MenuItem("显示状态", on_status, default=True),
+        pystray.MenuItem("打开日志", on_log),
+        pystray.Menu.SEPARATOR,
+        pystray.MenuItem("退出", on_exit),
+    )
+    icon = pystray.Icon("SensorAutoRotate", _tray_image(),
+                        "SensorAutoRotate 传感器转屏", menu)
+    threading.Thread(target=poll_loop, daemon=True).start()
+    icon.run()
+
+def daemon_loop(stop):
+    t0 = time.time()
+    cfg = load_config()
+    accel = get_accel()
+    t1 = time.time()
+    if accel is None:
+        log("启动失败: 加速度计未找到 (耗时 %.1fs)" % (t1 - t0))
+        return
+    applied = get_display_orientation()
+    g = read_g()
+    t2 = time.time()
+    log("常驻启动: accel=%s, 显示器=%s, %s, 初始化耗时 %.1f/%.1fs"
+        % (("(%.2f,%.2f,%.2f)" % g) if g else "N/A", dmdo_name(applied),
+           "双姿态已标定" if (cfg.get("g0") and cfg.get("g90"))
+           else ("仅 0° 已标定" if cfg.get("g0") else "未标定"),
+           t1 - t0, t2 - t1))
+    pending, stable = -2, 0
+    while not stop.is_set():
+        time.sleep(POLL_SEC)
+        try:
+            g = read_g()
+            target = classify(g, cfg) if g is not None else None
+        except Exception as e:
+            log("Poll 异常: %r" % e)
+            time.sleep(2)
+            continue
+        if target is None:
+            stable = 0
+            continue
+        if target == pending:
+            stable += 1
+        else:
+            pending, stable = target, 1
+        if stable >= STABLE_POLLS and target != applied:
+            log("姿态稳定 (g≈%.2f,%.2f,%.2f) -> 转 %s" % (g[0], g[1], g[2], dmdo_name(target)))
+            if apply_rotation(target) == 0:
+                applied = target
+
+def main():
+    if getattr(sys, "frozen", False):
+        try:
+            sys.stderr = open(os.path.join(CONF_DIR, "stderr.txt"), "a", encoding="utf-8")
+        except OSError:
+            pass
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true", help="读取一次加速度并显示判定")
+    ap.add_argument("--calibrate", nargs="?", type=int, const=0, choices=[0, 90],
+                    metavar="POSE", help="标定当前姿态为 0° 或 90° 基准")
+    ap.add_argument("--set", type=int, metavar="ANGLE", choices=[0, 90, 180, 270],
+                    help="立即旋转主显示器并退出")
+    ap.add_argument("--remove-autorun", action="store_true", help="移除开机自启动")
+    args = ap.parse_args()
+
+    if args.once:
+        do_once()
+    elif args.set is not None:
+        do_set(args.set)
+    elif args.calibrate is not None:
+        do_calibrate(args.calibrate)
+    elif args.remove_autorun:
+        set_autorun(False)
+        show("开机自启动已移除")
+    else:
+        try:
+            if not single_instance_gate():
+                sys.exit(0)
+            run_tray()
+        except Exception:
+            import traceback
+            log("主流程异常: %s" % traceback.format_exc())
+            raise
+
+if __name__ == "__main__":
+    main()
