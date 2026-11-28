@@ -618,3 +618,18 @@
   `git rm --cached -- ":(glob)**/RELEASE_NOTES_*.md"`，仅从索引移除，本地文件保留。
 - `README.md` 发布流程补充说明：发布说明仅作为 GitHub Release 资产分发，不纳入 git。
 - 后续发版仍会生成本地 `RELEASE_NOTES_vX.Y.Z.md` 并上传 Release，但不提交/推送到仓库。
+
+## 构建并发布 v17.6.36（2026-11-29，用户要求“构建，推送git和Releases”）
+
+- 执行 `idf.py clean` + `idf.py build`，确保构建序号递增；镜像版本 **v17.6.36**
+  （`version_build.txt` 现为 37，下一次构建会从 37 递增），app SHA256
+  `2214AEBCFF3ED5AFCC264FCA1924CE730EAA0808E24DBB028F8C00449A539423`。
+- 生成 `firmware/` 资产：`hid_sensor_183.bin`、`hid_sensor_183_v17.6.36_ota.bin`、
+  `hid_sensor_183_v17.6.36_full_flash.zip`、`ota-v17.6.36/` 四个拆件；
+  删除 v17.6.35 资产并在 `.gitignore` 中排除。
+- 本地生成 `RELEASE_NOTES_v17.6.36.md`（不提交 git，仅上传 Release）；
+  根目录 README、`hid-sensor-1.83/README.md`、`01-项目经验总结.md`
+  的版本说明更新到 v17.6.36。
+- 已按流程提交并推送包含 `.codebuddy/` 的项目记忆；随后创建 GitHub Release
+  v17.6.36 并上传 7 个资产（详见后续发布记录）。
+- 未触发设备 OTA；升级必须由用户本人操作。

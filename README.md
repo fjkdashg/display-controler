@@ -3,7 +3,7 @@
 ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备方向并自动旋转屏幕；
 板载 1.83 寸屏实时显示姿态，支持触摸唤醒与息屏。
 
-当前源码/发布版本 **v17.6.35**（本机上次 USB 烧录为 v17.6.34）。支持 **Wi-Fi + GitHub Releases OTA**（下载失败回退
+当前源码/发布版本 **v17.6.36**（本机上次 USB 烧录为 v17.6.34）。支持 **Wi-Fi + GitHub Releases OTA**（下载失败回退
 jsDelivr CDN），但 **OTA 更新只由用户手动触发**（屏幕「固件更新」页或 CDC `OTA` 命令），
 固件不再开机自动检查/下载。左右滑动进入设置页，可查看网络信息（SSID/IP/掩码/网关/DNS/
 信号强度）、屏幕显示、系统、固件更新，并全屏触摸上下滑动滚动菜单与网络信息页。
@@ -25,7 +25,7 @@ jsDelivr CDN），但 **OTA 更新只由用户手动触发**（屏幕「固件�
 | 路径 | 说明 |
 |---|---|
 | `hid-sensor-1.83/` | 当前主工程（ESP-IDF v6.1.0，TinyUSB HID + CDC，Wi-Fi/OTA），源码按 `app/drivers/ui/usb/net` 分模块 |
-| `firmware/` | 固件发布包归档（仓库内最新为 v17.6.35） |
+| `firmware/` | 固件发布包归档（仓库内最新为 v17.6.36） |
 | `host/SensorAutoRotate/` | Windows 端自动旋转代理源码；exe 走 Release 资产分发，不入库 |
 | `tools/` | `gen_font_cn.py`（点阵字库生成）、`ui_preview_audit.py`（全界面预览审计）与 CDC 调试工具 |
 | `ui_previews/` | 全部界面预览 PNG、拼图与 `check_report.txt` |
@@ -107,7 +107,7 @@ python tools/ui_preview_audit.py   # 生成 ui_previews/ 全部界面预览与 c
 | 次版本号 | 新增功能时 +1，构建序号归 0 | `python hid-sensor-1.83/tools/bump_version.py minor` |
 | 主版本号 | 整体方案重大变动，**须人工确认** | `python hid-sensor-1.83/tools/bump_version.py major --major-confirm`（缺省拒绝执行） |
 
-发新 Release 时用当前版本号打 tag（如 `v17.6.35`），OTA 按 tag 判断是否更新。
+发新 Release 时用当前版本号打 tag（如 `v17.6.36`），OTA 按 tag 判断是否更新。
 
 发布新版本时：
 
