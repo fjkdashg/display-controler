@@ -11,6 +11,7 @@
 #include "wifi_manager.h"
 #include "screen_timeout.h"
 #include "esp_log.h"
+#include "esp_system.h"
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -138,6 +139,7 @@ typedef enum {
     SETTINGS_NETWORK,
     SETTINGS_UPDATE,
     SETTINGS_DISPLAY,
+    SETTINGS_SYSTEM,
 } settings_view_t;
 
 static int s_page = 0;
@@ -146,11 +148,50 @@ static settings_view_t s_view = SETTINGS_MENU;
 #define BTN_X           20
 #define BTN_W           200
 #define BTN_H           34
-#define BTN_NETWORK_Y   64
-#define BTN_UPDATE_Y    110
-#define BTN_DISPLAY_Y   156
 #define BTN_ACTION_Y    178
 #define BTN_BACK_Y      232
+
+/* 设置菜单：可滚动列表。
+ * 项间距 46（按钮 34 + 12 间隙），视口为标题分隔线到 BACK 按钮之间；
+ * 超出视口的项通过触摸上下拖动滚动（ui_scroll_by），BACK 固定不滚。 */
+#define MENU_VIEW_TOP    64
+#define MENU_VIEW_BOTTOM 224
+#define MENU_ITEM_STEP   46
+static const char *const MENU_LABELS[] = {
+    "NETWORK INFO", "UPDATE", "DISPLAY", "SYSTEM",
+};
+#define MENU_ITEM_COUNT  (sizeof(MENU_LABELS) / sizeof(MENU_LABELS[0]))
+
+static int s_menu_scroll = 0;   /* 菜单滚动偏移（像素） */
+
+static int menu_max_scroll(void)
+{
+    int content = (int)MENU_ITEM_COUNT * MENU_ITEM_STEP;
+    int view = MENU_VIEW_BOTTOM - MENU_VIEW_TOP;
+    int m = content - view;
+    return m > 0 ? m : 0;
+}
+
+static int menu_item_y(int i)
+{
+    return MENU_VIEW_TOP + i * MENU_ITEM_STEP - s_menu_scroll;
+}
+
+bool ui_scroll_by(int dy)
+{
+    if (s_page != -1 || s_view != SETTINGS_MENU) {
+        return false;
+    }
+    int max = menu_max_scroll();
+    int ns = s_menu_scroll + dy;
+    if (ns < 0) ns = 0;
+    if (ns > max) ns = max;
+    if (ns == s_menu_scroll) {
+        return false;
+    }
+    s_menu_scroll = ns;
+    return true;
+}
 
 static void draw_button(int x, int y, int w, int h, const char *label, uint16_t color)
 {
@@ -228,11 +269,42 @@ static void draw_settings_top(const char *title)
 static void draw_settings_menu(void)
 {
     draw_settings_top("HW MENU");
-    draw_button(BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H, "NETWORK INFO", C_ACCENT);
-    draw_button(BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H, "UPDATE", C_ACCENT);
-    draw_button(BTN_X, BTN_DISPLAY_Y, BTN_W, BTN_H, "DISPLAY", C_ACCENT);
+
+    for (size_t i = 0; i < MENU_ITEM_COUNT; i++) {
+        int y = menu_item_y((int)i);
+        if (y + BTN_H <= MENU_VIEW_TOP || y >= MENU_VIEW_BOTTOM) {
+            continue;   /* 视口外不画 */
+        }
+        draw_button(BTN_X, y, BTN_W, BTN_H, MENU_LABELS[i], C_ACCENT);
+    }
+
+    /* 右侧滚动条：有可滚内容时显示 */
+    int max = menu_max_scroll();
+    if (max > 0) {
+        int track_h = MENU_VIEW_BOTTOM - MENU_VIEW_TOP;
+        int thumb_h = track_h * (track_h - max > 0 ? track_h - max : 8) / track_h;
+        int thumb_y = MENU_VIEW_TOP + (track_h - thumb_h) * s_menu_scroll / max;
+        fill_rect(LCD_W - 6, MENU_VIEW_TOP, 3, track_h, C_GRID);
+        fill_rect(LCD_W - 6, thumb_y, 3, thumb_h, C_ACCENT);
+    }
+
     draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
     draw_text(UI_EDGE_MARGIN, LCD_H - 14, "SWIPE RIGHT -> SENSOR", 1, C_GRID);
+}
+
+/* ---------------- 页面 -1：系统（手动重启） ---------------- */
+static void draw_system_view(void)
+{
+    char ver[32];
+    ota_update_get_local_version(ver, sizeof(ver));
+    draw_settings_top("SYSTEM");
+
+    draw_text(UI_EDGE_MARGIN, 64, "FIRMWARE", 1, C_DIM);
+    draw_text(UI_EDGE_MARGIN + 70, 64, ver, 1, C_WHITE);
+    draw_text(UI_EDGE_MARGIN, 84, "RESTART DEVICE NOW", 1, C_DIM);
+
+    draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "REBOOT", C_WARN);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
 }
 
 /* ---------------- 页面 -1：屏幕显示（息屏超时设置） ---------------- */
@@ -361,6 +433,9 @@ static void draw_settings(void)
             break;
         case SETTINGS_DISPLAY:
             draw_display_view();
+            break;
+        case SETTINGS_SYSTEM:
+            draw_system_view();
             break;
         case SETTINGS_MENU:
         default:
@@ -510,6 +585,9 @@ void ui_on_swipe(bool left)
         } else if (s_page == 1) {
             s_page = -1;
             s_view = SETTINGS_MENU;
+            if (s_menu_scroll > menu_max_scroll()) {
+                s_menu_scroll = menu_max_scroll();
+            }
         }
     } else {
         if (s_page == -1) {
@@ -530,14 +608,25 @@ void ui_on_tap(uint16_t x, uint16_t y)
 
     switch (s_view) {
         case SETTINGS_MENU:
-            if (hit_box(x, y, BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H)) {
-                s_view = SETTINGS_NETWORK;
-            } else if (hit_box(x, y, BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H)) {
-                s_view = SETTINGS_UPDATE;
-                ota_update_query_latest();
-            } else if (hit_box(x, y, BTN_X, BTN_DISPLAY_Y, BTN_W, BTN_H)) {
-                s_view = SETTINGS_DISPLAY;
-            } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
+            for (size_t i = 0; i < MENU_ITEM_COUNT; i++) {
+                int by = menu_item_y((int)i);
+                if (by < MENU_VIEW_TOP || by + BTN_H > MENU_VIEW_BOTTOM) {
+                    continue;   /* 视口外的项不可点 */
+                }
+                if (hit_box(x, y, BTN_X, by, BTN_W, BTN_H)) {
+                    switch (i) {
+                        case 0: s_view = SETTINGS_NETWORK; break;
+                        case 1:
+                            s_view = SETTINGS_UPDATE;
+                            ota_update_query_latest();
+                            break;
+                        case 2: s_view = SETTINGS_DISPLAY; break;
+                        case 3: s_view = SETTINGS_SYSTEM; break;
+                    }
+                    break;
+                }
+            }
+            if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
                 s_page = 0;
             }
             break;
@@ -562,6 +651,15 @@ void ui_on_tap(uint16_t x, uint16_t y)
             }
             break;
         }
+
+        case SETTINGS_SYSTEM:
+            if (hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
+                ESP_LOGI("ui", "reboot requested from SYSTEM page");
+                esp_restart();
+            } else if (hit_box_margin(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H, 8)) {
+                s_view = SETTINGS_MENU;
+            }
+            break;
 
         case SETTINGS_UPDATE: {
             ota_state_t state = ota_update_get_state();

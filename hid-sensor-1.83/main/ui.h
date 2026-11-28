@@ -15,7 +15,11 @@ void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank);
 void ui_on_swipe(bool left);
 void ui_on_tap(uint16_t x, uint16_t y);
 
-/* 当前页：0 = 首屏，-1 = 设置页 */
+/* 设置菜单垂直滚动（触摸拖动驱动）：dy 为本次触摸增量像素，
+ * 实际滚动后返回 true（需要重绘）。仅 -1 设置页的菜单视图响应。 */
+bool ui_scroll_by(int dy);
+
+/* 当前页：0 = 首屏（时钟），1 = 传感器，-1 = 设置页 */
 int ui_page(void);
 
 #ifdef __cplusplus

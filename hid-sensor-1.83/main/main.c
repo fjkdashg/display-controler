@@ -101,19 +101,23 @@ void app_main(void)
     int64_t press_start_us = 0;
     uint16_t press_start_x = 0;
     uint16_t press_start_y = 0;
+    uint16_t prev_poll_y   = 0;  /* 上一轮触摸 Y（设置菜单拖动滚动用） */
+    int      drag_scroll   = 0;  /* 本次按下期间累计滚动量，超阈值则不算点按 */
 
     ESP_LOGI(TAG, "loop start");
 
     while (1) {
         int64_t now = esp_timer_get_time();
 
-        /* ---- 1. 触摸 / 滑动 / 双击 / 息屏状态机 ---- */
+        /* ---- 1. 触摸 / 滑动 / 拖动滚动 / 双击 / 息屏状态机 ---- */
         bool pressed = touch_poll(&tp);
         if (pressed && !prev_pressed) {
             /* 新按下沿：记录起点，用于抬起时区分滑动与点按 */
             press_start_us = now;
             press_start_x = tp.x;
             press_start_y = tp.y;
+            prev_poll_y = tp.y;
+            drag_scroll = 0;
             press_active = true;
 
             last_touch_us = now;
@@ -127,6 +131,15 @@ void app_main(void)
             }
         } else if (pressed) {
             last_touch_us = now;
+            /* 设置菜单按住拖动：实时滚动（仅 -1 页菜单视图响应） */
+            int dy_poll = (int)tp.y - (int)prev_poll_y;
+            if (dy_poll != 0 && ui_page() == -1) {
+                if (ui_scroll_by(dy_poll)) {
+                    force_redraw = true;
+                    drag_scroll += dy_poll;   /* 只统计真实滚动量 */
+                }
+            }
+            prev_poll_y = tp.y;
         }
 
         if (!pressed && prev_pressed && press_active) {
@@ -155,7 +168,13 @@ void app_main(void)
                     last_tap_us = now;
                 }
             } else {
-                ui_on_tap(press_start_x, press_start_y);
+                /* 拖动滚动超过阈值视为滚动操作，不触发点按 */
+                int adscroll = drag_scroll >= 0 ? drag_scroll : -drag_scroll;
+                if (adscroll > 30) {
+                    ESP_LOGI(TAG, "menu scrolled by %d px, tap suppressed", drag_scroll);
+                } else {
+                    ui_on_tap(press_start_x, press_start_y);
+                }
                 last_tap_us = 0;
                 force_redraw = true;
             }
