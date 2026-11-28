@@ -92,21 +92,30 @@ void app_main(void)
 
     /* 息屏状态机：初始 30s；触摸唤醒后升到 10min；亮屏双击立即息屏 */
     int64_t screen_timeout_us = (int64_t)SCREEN_TIMEOUT_MS * 1000;
-    int64_t last_tap_us   = 0;   /* 上一次 tap（新按下沿）时间 */
+    int64_t last_tap_us   = 0;   /* 上一次 tap（抬起沿）时间 */
     bool    prev_pressed  = false;
+    bool    press_active  = false;
+    int64_t press_start_us = 0;
+    uint16_t press_start_x = 0;
+    uint16_t press_start_y = 0;
 
     ESP_LOGI(TAG, "loop start");
 
     while (1) {
         int64_t now = esp_timer_get_time();
 
-        /* ---- 1. 触摸 / 双击 / 息屏状态机 ---- */
+        /* ---- 1. 触摸 / 滑动 / 双击 / 息屏状态机 ---- */
         bool pressed = touch_poll(&tp);
-        if (pressed) {
+        if (pressed && !prev_pressed) {
+            /* 新按下沿：记录起点，用于抬起时区分滑动与点按 */
+            press_start_us = now;
+            press_start_x = tp.x;
+            press_start_y = tp.y;
+            press_active = true;
+
             last_touch_us = now;
             if (!screen_on) {
-                /* 手动唤醒：本次会话息屏延时升到 10 分钟；
-                 * 唤醒这次触摸不参与双击判定 */
+                /* 手动唤醒：本次会话息屏延时升到 10 分钟 */
                 screen_on = true;
                 screen_timeout_us = (int64_t)WAKE_TIMEOUT_MS * 1000;
                 last_tap_us = 0;
@@ -115,8 +124,27 @@ void app_main(void)
                 ESP_LOGI(TAG, "wake by touch (%u,%u), timeout -> %d min",
                          tp.x, tp.y, (int)(WAKE_TIMEOUT_MS / 60000));
             }
-            if (!prev_pressed) {
-                /* 新按下沿 = 一次 tap；窗口内第二次 tap = 双击 -> 立即息屏 */
+        } else if (pressed) {
+            last_touch_us = now;
+        }
+
+        if (!pressed && prev_pressed && press_active) {
+            /* 抬起沿：判定滑动 / 点按 */
+            int dx = (int)tp.x - (int)press_start_x;
+            int dy = (int)tp.y - (int)press_start_y;
+            int adx = dx >= 0 ? dx : -dx;
+            int ady = dy >= 0 ? dy : -dy;
+            int64_t duration_ms = (now - press_start_us) / 1000;
+            bool is_swipe = (duration_ms < 1200) && (adx >= 50) && (adx > ady * 2);
+
+            if (is_swipe) {
+                ESP_LOGI(TAG, "swipe %s (%d,%d) -> page %d",
+                         dx < 0 ? "left" : "right", dx, dy, dx < 0 ? -1 : 0);
+                ui_on_swipe(dx < 0);
+                last_tap_us = 0;
+                force_redraw = true;
+            } else if (ui_page() == 0) {
+                /* 首屏保留双击息屏；设置页点按交给 UI 处理 */
                 if (now - last_tap_us < (int64_t)DOUBLE_TAP_MS * 1000) {
                     screen_on = false;
                     lcd_backlight(0);
@@ -125,9 +153,12 @@ void app_main(void)
                 } else {
                     last_tap_us = now;
                 }
+            } else {
+                ui_on_tap(press_start_x, press_start_y);
+                last_tap_us = 0;
+                force_redraw = true;
             }
-        } else if (prev_pressed) {
-            /* 抬起：不算 tap 边界，窗口保留给下一次按下 */
+            press_active = false;
         }
         prev_pressed = pressed;
 

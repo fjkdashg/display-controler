@@ -7,6 +7,8 @@
 #include "ui.h"
 #include "lcd_st7789.h"
 #include "board.h"
+#include "ota_update.h"
+#include "wifi_manager.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -115,6 +117,160 @@ static int text_width(const char *s, int scale)
     return (int)strlen(s) * 6 * scale - scale;
 }
 
+/* ---------------- 页面模型 ----------------
+ * 页面 0    = 传感器首屏（默认）
+ * 页面 -1   = 硬件设置：菜单 / 网络信息 / 更新
+ */
+typedef enum {
+    SETTINGS_MENU = 0,
+    SETTINGS_NETWORK,
+    SETTINGS_UPDATE,
+} settings_view_t;
+
+static int s_page = 0;
+static settings_view_t s_view = SETTINGS_MENU;
+
+#define BTN_X           20
+#define BTN_W           200
+#define BTN_H           34
+#define BTN_NETWORK_Y   78
+#define BTN_UPDATE_Y    124
+#define BTN_ACTION_Y    178
+#define BTN_BACK_Y      232
+
+static void draw_button(int x, int y, int w, int h, const char *label, uint16_t color)
+{
+    fill_rect(x, y, w, h, C_BG);
+    fill_rect(x, y, w, 2, color);
+    fill_rect(x, y + h - 2, w, 2, color);
+    fill_rect(x, y, 2, h, color);
+    fill_rect(x + w - 2, y, 2, h, color);
+    int tw = text_width(label, 2);
+    draw_text(x + (w - tw) / 2, y + h / 2 - 7, label, 2, color);
+}
+
+static void draw_progress(int x, int y, int w, int h, int percent)
+{
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+    fill_rect(x, y, w, h, C_GRID);
+    int inner = w - 4;
+    int filled = (inner * percent) / 100;
+    if (filled > 0) {
+        fill_rect(x + 2, y + 2, filled, h - 4, C_OK);
+    }
+    char buf[16];
+    snprintf(buf, sizeof(buf), "%d%%", percent);
+    draw_text(x + 2, y - 14, buf, 1, C_WHITE);
+}
+
+static void draw_wrapped(int x, int y, const char *text, int max_chars,
+                         int line_h, uint16_t color)
+{
+    char line[64];
+    size_t n = 0;
+    for (; *text; text++) {
+        if (*text == '\n' || n >= (size_t)(max_chars - 1)) {
+            line[n] = '\0';
+            draw_text(x, y, line, 1, color);
+            y += line_h;
+            n = 0;
+            if (*text == '\n') continue;
+        }
+        line[n++] = *text;
+    }
+    if (n > 0) {
+        line[n] = '\0';
+        draw_text(x, y, line, 1, color);
+    }
+}
+
+static bool hit_box(uint16_t x, uint16_t y, int bx, int by, int w, int h)
+{
+    return x >= bx && x < bx + w && y >= by && y < by + h;
+}
+
+static void draw_settings_top(const char *title)
+{
+    uint16_t *fb = lcd_fb();
+    for (int i = 0; i < LCD_W * LCD_H; i++) fb[i] = C_BG;
+    draw_text(8, 6, "SETTINGS", 1, C_DIM);
+    draw_text(LCD_W - text_width("PAGE -1", 1) - 8, 6, "PAGE -1", 1, C_ACCENT);
+    fill_rect(0, 18, LCD_W, 1, C_GRID);
+    draw_text(10, 28, title, 2, C_WHITE);
+    fill_rect(0, 52, LCD_W, 1, C_GRID);
+}
+
+static void draw_settings_menu(void)
+{
+    draw_settings_top("HW MENU");
+    draw_button(BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H, "NETWORK INFO", C_ACCENT);
+    draw_button(BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H, "UPDATE", C_ACCENT);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+    draw_text(10, LCD_H - 14, "SWIPE RIGHT -> HOME", 1, C_GRID);
+}
+
+static void draw_network_info(void)
+{
+    char status[160];
+    wifi_manager_get_status(status, sizeof(status));
+    draw_settings_top("NETWORK");
+    draw_wrapped(10, 64, status, 36, 14, C_WHITE);
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+}
+
+static void draw_update_view(void)
+{
+    char local[32];
+    char latest[32];
+    char status[128];
+    ota_state_t state = ota_update_get_state();
+
+    ota_update_get_local_version(local, sizeof(local));
+    draw_settings_top("UPDATE");
+
+    draw_text(10, 62, "LOCAL", 1, C_DIM);
+    draw_text(70, 62, local, 1, C_WHITE);
+
+    draw_text(10, 80, "LATEST", 1, C_DIM);
+    if (ota_update_get_latest_version(latest, sizeof(latest))) {
+        draw_text(70, 80, latest, 1, C_ACCENT);
+    } else {
+        draw_text(70, 80, "...", 1, C_WARN);
+    }
+
+    ota_update_get_status(status, sizeof(status));
+    draw_wrapped(10, 100, status, 36, 14, C_WHITE);
+
+    if (state == OTA_STATE_DOWNLOADING) {
+        int pct = ota_update_get_progress();
+        if (pct < 0) pct = 0;
+        draw_progress(BTN_X, 156, BTN_W, 12, pct);
+    } else if (state == OTA_STATE_UPDATE_AVAILABLE) {
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "UPDATE", C_WARN);
+    } else if (state == OTA_STATE_DOWNLOADED) {
+        draw_button(BTN_X, BTN_ACTION_Y, BTN_W, BTN_H, "REBOOT", C_OK);
+    }
+
+    draw_button(BTN_X, BTN_BACK_Y, BTN_W, BTN_H, "BACK", C_DIM);
+}
+
+static void draw_settings(void)
+{
+    switch (s_view) {
+        case SETTINGS_NETWORK:
+            draw_network_info();
+            break;
+        case SETTINGS_UPDATE:
+            draw_update_view();
+            break;
+        case SETTINGS_MENU:
+        default:
+            draw_settings_menu();
+            break;
+    }
+}
+
 /* 右侧画一个"重力方向"示意：方框 + 高亮条指示哪条边朝下，随象限旋转
  * （Q0 正放指示在下、Q1 顺时针90°在右、Q2 倒立在顶、Q3 在左） */
 static void draw_orientation_badge(int x, int y, int quad, uint16_t color)
@@ -142,7 +298,7 @@ static void draw_orientation_badge(int x, int y, int quad, uint16_t color)
     }
 }
 
-void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
+static void draw_page0(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
 {
     uint16_t *fb = lcd_fb();
     for (int i = 0; i < LCD_W * LCD_H; i++) fb[i] = C_BG;
@@ -193,9 +349,74 @@ void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
     draw_text(10, 194, buf, 1, C_DIM);
     draw_text(10, 208, "TOUCH TO WAKE", 1, C_DIM);
 
-    /* 底部：象限代号，便于标定时对照 */
+    /* 底部：象限代号 + 滑动提示 */
     snprintf(buf, sizeof(buf), "Q%d / %d DEG", s->quad, deg);
     draw_text(10, LCD_H - 14, buf, 1, C_GRID);
+    draw_text(10, LCD_H - 28, "SWIPE LEFT -> SETTINGS", 1, C_GRID);
+}
 
+/* ---------------- 对外绘制/事件 ---------------- */
+void ui_draw(const imu_sample_t *s, bool hid_mounted, int secs_to_blank)
+{
+    if (s_page == 0) {
+        draw_page0(s, hid_mounted, secs_to_blank);
+    } else {
+        draw_settings();
+    }
     lcd_flush();
+}
+
+void ui_on_swipe(bool left)
+{
+    if (left) {
+        s_page = -1;
+        s_view = SETTINGS_MENU;
+    } else {
+        s_page = 0;
+    }
+}
+
+void ui_on_tap(uint16_t x, uint16_t y)
+{
+    if (s_page != -1) {
+        return;
+    }
+
+    switch (s_view) {
+        case SETTINGS_MENU:
+            if (hit_box(x, y, BTN_X, BTN_NETWORK_Y, BTN_W, BTN_H)) {
+                s_view = SETTINGS_NETWORK;
+            } else if (hit_box(x, y, BTN_X, BTN_UPDATE_Y, BTN_W, BTN_H)) {
+                s_view = SETTINGS_UPDATE;
+                ota_update_query_latest();
+            } else if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+                s_page = 0;
+            }
+            break;
+
+        case SETTINGS_NETWORK:
+            if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+                s_view = SETTINGS_MENU;
+            }
+            break;
+
+        case SETTINGS_UPDATE: {
+            ota_state_t state = ota_update_get_state();
+            if (state == OTA_STATE_UPDATE_AVAILABLE &&
+                hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
+                ota_update_start_manual();
+            } else if (state == OTA_STATE_DOWNLOADED &&
+                       hit_box(x, y, BTN_X, BTN_ACTION_Y, BTN_W, BTN_H)) {
+                ota_update_reboot();
+            } else if (hit_box(x, y, BTN_X, BTN_BACK_Y, BTN_W, BTN_H)) {
+                s_view = SETTINGS_MENU;
+            }
+            break;
+        }
+    }
+}
+
+int ui_page(void)
+{
+    return s_page;
 }

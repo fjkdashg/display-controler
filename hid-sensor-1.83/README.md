@@ -187,6 +187,18 @@ TLS 使用 mbedTLS certificate bundle 校验 GitHub 证书，未禁用证书验�
 | `VER` | 打印固件版本 |
 | `HELP` 或 `?` | 打印全部命令（含原有 `0..7`、`v`） |
 
+### 屏幕滑动菜单（v17.1.0）
+
+- 默认首屏编号为 **0**。
+- 在屏幕上**向左滑动**进入 **-1 设置页**；向右滑动返回首屏。
+- -1 设置页一级菜单：
+  - `NETWORK INFO`：显示当前 Wi-Fi 连接状态、SSID 与 IP（不显示密码）。
+  - `UPDATE`：显示本机固件版本与 GitHub Releases 最新固件版本。
+    - 版本不一致时出现 `UPDATE` 按钮，点击后下载固件并显示百分比进度条。
+    - 下载完成后出现 `REBOOT` 按钮，点击后重启进入新固件。
+- 固件开机只查询版本，不再自动下载；CDC 的 `OTA`/`u` 仍保持“检查+下载+自动重启”行为。
+- Windows 托盘菜单 `WiFi同步` 可直接把当前 PC 的 Wi-Fi 配置写入设备 NVS。
+
 ### 发布新固件
 
 1. 更新顶层 `CMakeLists.txt` 的 `project(... VERSION x.y.z)`；

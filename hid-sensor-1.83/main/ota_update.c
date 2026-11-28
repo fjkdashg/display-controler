@@ -28,6 +28,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #define OTA_API_URL  "https://api.github.com/repos/" OTA_GITHUB_OWNER "/" OTA_GITHUB_REPO "/releases/latest"
 #define OTA_UA       "display-auto-rotate-esp32/1.0"
@@ -36,7 +37,13 @@
 static const char *TAG = "ota";
 
 static volatile bool s_busy = false;
+static volatile bool s_auto_reboot = false;
+static volatile ota_state_t s_state = OTA_STATE_IDLE;
+static volatile int s_progress = -1;
+static volatile int s_download_bytes = 0;
+static volatile int s_total_bytes = 0;
 static char s_status[128] = "idle";
+static char s_latest_tag[32] = "";
 static char s_http_buf[OTA_BUF_SIZE];
 
 typedef struct {
@@ -114,6 +121,24 @@ static const char *current_version(void)
 static esp_err_t http_event_handler(esp_http_client_event_t *evt)
 {
     (void)evt;
+    return ESP_OK;
+}
+
+/* 固件下载事件：累计字节数，供设置页显示进度条 */
+static esp_err_t ota_http_event_handler(esp_http_client_event_t *evt)
+{
+    if (evt->event_id == HTTP_EVENT_ON_HEADER && evt->header_key && evt->header_value) {
+        if (strcasecmp(evt->header_key, "Content-Length") == 0) {
+            s_total_bytes = atoi(evt->header_value);
+        }
+    } else if (evt->event_id == HTTP_EVENT_ON_DATA) {
+        s_download_bytes += evt->data_len;
+        if (s_total_bytes > 0) {
+            int pct = (s_download_bytes * 100) / s_total_bytes;
+            if (pct > 100) pct = 100;
+            s_progress = pct;
+        }
+    }
     return ESP_OK;
 }
 
@@ -304,10 +329,17 @@ static bool fetch_latest_release(release_info_t *out)
 static void ota_task(void *arg)
 {
     (void)arg;
+    bool auto_reboot = s_auto_reboot;
+
+    s_state = OTA_STATE_QUERYING;
+    s_progress = 0;
+    s_download_bytes = 0;
+    s_total_bytes = 0;
 
     set_status("waiting for Wi-Fi");
     if (!wifi_manager_wait_connected(30000)) {
         ESP_LOGW(TAG, "Wi-Fi not connected, skip OTA check");
+        s_state = OTA_STATE_FAILED;
         set_status("Wi-Fi not connected");
         goto done;
     }
@@ -316,9 +348,12 @@ static void ota_task(void *arg)
     memset(&info, 0, sizeof(info));
     set_status("checking GitHub Releases");
     if (!fetch_latest_release(&info)) {
+        s_state = OTA_STATE_FAILED;
         set_status("check failed");
         goto done;
     }
+    strncpy(s_latest_tag, info.tag, sizeof(s_latest_tag) - 1);
+    s_latest_tag[sizeof(s_latest_tag) - 1] = '\0';
 
     const char *cur = current_version();
     ota_version_t remote = parse_version(info.tag);
@@ -327,16 +362,19 @@ static void ota_task(void *arg)
 
     if (version_compare(remote, now) <= 0) {
         ESP_LOGI(TAG, "firmware is up to date");
+        s_state = OTA_STATE_UP_TO_DATE;
         set_status("up-to-date (%s)", cur);
         goto done;
     }
 
+    s_state = OTA_STATE_DOWNLOADING;
+    s_progress = 0;
     set_status("downloading %s", info.tag);
     ESP_LOGI(TAG, "downloading %s", info.url);
 
     esp_http_client_config_t http_config = {
         .url = info.url,
-        .event_handler = http_event_handler,
+        .event_handler = ota_http_event_handler,
         .crt_bundle_attach = esp_crt_bundle_attach,
         .user_agent = OTA_UA,
         .timeout_ms = 20000,
@@ -347,14 +385,60 @@ static void ota_task(void *arg)
 
     esp_err_t err = esp_https_ota(&ota_config);
     if (err == ESP_OK) {
-        ESP_LOGI(TAG, "OTA OK, rebooting into %s", info.tag);
-        set_status("updated to %s, rebooting", info.tag);
-        vTaskDelay(pdMS_TO_TICKS(500));
-        esp_restart();
+        s_progress = 100;
+        s_state = OTA_STATE_DOWNLOADED;
+        set_status("downloaded %s", info.tag);
+        ESP_LOGI(TAG, "OTA download OK: %s", info.tag);
+        if (auto_reboot) {
+            ESP_LOGI(TAG, "auto rebooting into %s", info.tag);
+            vTaskDelay(pdMS_TO_TICKS(500));
+            esp_restart();
+        }
+        goto done;
     }
 
     ESP_LOGE(TAG, "OTA failed: %s", esp_err_to_name(err));
+    s_state = OTA_STATE_FAILED;
     set_status("OTA failed: %s", esp_err_to_name(err));
+
+done:
+    s_busy = false;
+    vTaskDelete(NULL);
+}
+
+/* 仅查询最新版本，不下载；设置页“更新”入口调用 */
+static void ota_query_task(void *arg)
+{
+    (void)arg;
+
+    s_state = OTA_STATE_QUERYING;
+    set_status("checking GitHub Releases");
+    if (!wifi_manager_wait_connected(10000)) {
+        s_state = OTA_STATE_FAILED;
+        set_status("Wi-Fi not connected");
+        goto done;
+    }
+
+    release_info_t info;
+    memset(&info, 0, sizeof(info));
+    if (!fetch_latest_release(&info)) {
+        s_state = OTA_STATE_FAILED;
+        set_status("check failed");
+        goto done;
+    }
+
+    strncpy(s_latest_tag, info.tag, sizeof(s_latest_tag) - 1);
+    s_latest_tag[sizeof(s_latest_tag) - 1] = '\0';
+
+    ota_version_t remote = parse_version(info.tag);
+    ota_version_t now = parse_version(current_version());
+    if (version_compare(remote, now) > 0) {
+        s_state = OTA_STATE_UPDATE_AVAILABLE;
+        set_status("update available: %s", info.tag);
+    } else {
+        s_state = OTA_STATE_UP_TO_DATE;
+        set_status("up-to-date (%s)", current_version());
+    }
 
 done:
     s_busy = false;
@@ -366,28 +450,38 @@ static void ota_auto_task(void *arg)
     (void)arg;
 
     if (wifi_manager_wait_connected(60000)) {
-        ESP_LOGI(TAG, "Wi-Fi ready, checking GitHub Releases");
-        ota_update_trigger_check();
+        ESP_LOGI(TAG, "Wi-Fi ready, querying latest release");
+        ota_update_query_latest();
     } else {
-        ESP_LOGW(TAG, "Wi-Fi not ready within 60s, skip automatic OTA check");
+        ESP_LOGW(TAG, "Wi-Fi not ready within 60s, skip release query");
+        s_state = OTA_STATE_FAILED;
         set_status("Wi-Fi not connected");
     }
     vTaskDelete(NULL);
 }
 
 /* ---------------- 公共接口 ---------------- */
-esp_err_t ota_update_init(void)
+static void start_query_task(void)
 {
-    BaseType_t ok = xTaskCreate(ota_auto_task, "ota_boot", 4096, NULL, 5, NULL);
-    return ok == pdPASS ? ESP_OK : ESP_FAIL;
+    if (s_busy) {
+        ESP_LOGW(TAG, "OTA query already running");
+        return;
+    }
+    s_busy = true;
+    BaseType_t ok = xTaskCreate(ota_query_task, "ota_query", 8192, NULL, 5, NULL);
+    if (ok != pdPASS) {
+        s_busy = false;
+        ESP_LOGE(TAG, "create OTA query task failed");
+    }
 }
 
-void ota_update_trigger_check(void)
+static void start_download_task(bool auto_reboot)
 {
     if (s_busy) {
         ESP_LOGW(TAG, "OTA already running");
         return;
     }
+    s_auto_reboot = auto_reboot;
     s_busy = true;
     BaseType_t ok = xTaskCreate(ota_task, "ota_work", 12288, NULL, 5, NULL);
     if (ok != pdPASS) {
@@ -396,13 +490,70 @@ void ota_update_trigger_check(void)
     }
 }
 
+esp_err_t ota_update_init(void)
+{
+    BaseType_t ok = xTaskCreate(ota_auto_task, "ota_boot", 4096, NULL, 5, NULL);
+    return ok == pdPASS ? ESP_OK : ESP_FAIL;
+}
+
+void ota_update_trigger_check(void)
+{
+    start_download_task(true);
+}
+
+void ota_update_query_latest(void)
+{
+    start_query_task();
+}
+
+void ota_update_start_manual(void)
+{
+    start_download_task(false);
+}
+
+void ota_update_reboot(void)
+{
+    if (s_state == OTA_STATE_DOWNLOADED) {
+        ESP_LOGI(TAG, "reboot requested by UI");
+        esp_restart();
+    } else {
+        ESP_LOGW(TAG, "reboot ignored: no downloaded firmware");
+    }
+}
+
 bool ota_update_is_busy(void)
 {
     return s_busy;
+}
+
+ota_state_t ota_update_get_state(void)
+{
+    return s_state;
+}
+
+int ota_update_get_progress(void)
+{
+    return s_progress;
 }
 
 void ota_update_get_status(char *buf, size_t len)
 {
     strncpy(buf, s_status, len - 1);
     buf[len - 1] = '\0';
+}
+
+void ota_update_get_local_version(char *buf, size_t len)
+{
+    strncpy(buf, current_version(), len - 1);
+    buf[len - 1] = '\0';
+}
+
+bool ota_update_get_latest_version(char *buf, size_t len)
+{
+    if (s_latest_tag[0] == '\0') {
+        return false;
+    }
+    strncpy(buf, s_latest_tag, len - 1);
+    buf[len - 1] = '\0';
+    return true;
 }

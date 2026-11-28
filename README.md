@@ -3,7 +3,7 @@
 ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备方向并自动旋转屏幕；
 板载 1.83 寸屏实时显示姿态，支持触摸唤醒与息屏。
 
-从 **v17.0.0** 起，固件支持 **Wi-Fi + GitHub Releases OTA**，后续更新不再需要每次 USB 烧录。
+当前固件 **v17.1.0**：支持 **Wi-Fi + GitHub Releases OTA**，并可通过屏幕左右滑动进入设置页查看网络信息、检查/下载/手动重启更新；后续更新不再需要每次 USB 烧录。
 
 ---
 
@@ -25,7 +25,7 @@ ESP32-S3-Touch-LCD-1.83 做成 **USB HID 传感器**，让 Windows 识别设备�
 
 ### 1. 首次烧录（从 v16 升级必须做一次）
 
-下载 Release 资产 `hid_sensor_183_v17.0.0_full_flash.zip`，解压后全量烧录：
+下载 Release 资产 `hid_sensor_183_v17.1.0_full_flash.zip`，解压后全量烧录：
 
 ```powershell
 python -m esptool --chip esp32s3 -p COM5 -b 460800 write-flash `
@@ -67,6 +67,7 @@ CDC 口输入 `HELP` 或 `?` 查看全部命令，`STATUS` 查看 Wi-Fi/OTA 状�
 `host/SensorAutoRotate/bin/SensorAutoRotate.exe` 是已验收的自动旋转代理，
 使用双姿态标定罗盘模型，通过 `ChangeDisplaySettingsExW` 旋转屏幕。
 源码在 `host/SensorAutoRotate/sensor_auto_rotate.py`。
+托盘菜单新增 **WiFi同步**：点击后自动读取当前 Windows Wi-Fi 配置，经 CDC 口写入固件 NVS，无需命令行。
 
 Release 中同时提供该 exe 与配网工具脚本。
 
@@ -86,7 +87,7 @@ idf.py -C "hid-sensor-1.83" build
 1. 更新版本号并编译；
 2. 把 `hid-sensor-1.83/build/hid_sensor_183.bin` 作为资产 `hid_sensor_183.bin` 上传；
 3. 另存带版本号的归档与全量烧录包；
-4. Release 标签使用 `vX.Y.Z`（如 `v17.0.0`），OTA 会按该标签判断是否需要更新。
+4. Release 标签使用 `vX.Y.Z`（如 `v17.1.0`），OTA 会按该标签判断是否需要更新。
 
 ---
 

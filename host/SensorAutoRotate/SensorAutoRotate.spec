@@ -4,6 +4,7 @@ from PyInstaller.utils.hooks import collect_submodules
 hiddenimports = []
 hiddenimports += collect_submodules('winrt')
 hiddenimports += collect_submodules('pystray')
+hiddenimports += collect_submodules('serial')
 
 
 a = Analysis(

@@ -20,3 +20,16 @@
   （需先执行 `C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1`）。
 - 发布资产：Windows 端 `SensorAutoRotate.exe` + `tools/provision_wifi.py`；固件端 `hid_sensor_183.bin`、
   `hid_sensor_183_v17.0.0_ota.bin`、`hid_sensor_183_v17.0.0_full_flash.zip`。
+
+## v17.1.0 滑动菜单与 PC WiFi同步（2026-11-28）
+
+- 固件版本升为 `17.1.0`；默认首屏 = 0，左滑进入 -1 设置页，右滑返回。
+- -1 页菜单：`NETWORK INFO`（SSID/IP，不显示密码）、`UPDATE`（本机版本/最新版本）。
+  - 版本不一致显示 `UPDATE` 按钮 → OTA 下载并显示进度百分比；
+  - 下载完成后显示 `REBOOT` 按钮 → 用户点击才重启。
+- OTA 模块新增 `ota_state_t`、异步查询任务、HTTP 下载进度回调、`ota_update_reboot()`；
+  开机改成只查询版本，不再自动下载；CDC `OTA`/`u` 仍是自动下载+重启。
+- PC 托盘菜单新增 `WiFi同步`：自动读取当前 Windows Wi-Fi 配置，经 CDC 写入设备 NVS；
+  PyInstaller spec 已加入 `serial` hiddenimports。
+- v17.1.0 资产：固件 `hid_sensor_183.bin`、`hid_sensor_183_v17.1.0_ota.bin`、
+  `hid_sensor_183_v17.1.0_full_flash.zip`；Windows `SensorAutoRotate.exe`（含 WiFi同步）。

@@ -32,6 +32,15 @@ AXP2101 0x34；PCF85063 0x51；BOOT=0 PWR=41；8MB PSRAM+16MB Flash。
   固件端 `hid_sensor_183.bin`、`hid_sensor_183_v17.0.0_ota.bin`、
   `hid_sensor_183_v17.0.0_full_flash.zip`。
 
+## 当前状态（v17.1.0 滑动菜单 + PC WiFi同步，2026-11-28）
+
+- 版本升为 17.1.0：默认首屏 0；左滑进 -1 设置页，右滑回 0。
+- -1 页菜单：`NETWORK INFO` 显示 SSID/IP（无密码）；`UPDATE` 显示本机版本/最新版本，
+  版本不同才显示 `UPDATE` 按钮，下载中显示进度百分比，完成后显示 `REBOOT` 按钮。
+- OTA 改为“开机只查询版本”，CDC `OTA`/`u` 仍自动下载+重启；新增进度回调与手动重启接口。
+- PC 托盘新增 `WiFi同步`，直接把当前 Wi-Fi 配置写入设备 NVS；exe 已重打包并恢复运行。
+- v17.1.0 固件 SHA256：`D1E95B797CA4993CBCCF7E67B1D4E1F3F1260A5B7F855E27E84A499AE0899377`。
+
 ## 历史状态（v16 固件已烧录，2026-11-17）
 
 - **固件 v16（当前交付版）**：`firmware/hid_sensor_183_v16_angle_ref_fix.bin`

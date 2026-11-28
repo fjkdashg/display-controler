@@ -12,9 +12,35 @@
 #define OTA_GITHUB_REPO  "display-controler"
 #define OTA_ASSET_NAME   "hid_sensor_183.bin"
 
+typedef enum {
+    OTA_STATE_IDLE = 0,
+    OTA_STATE_QUERYING,
+    OTA_STATE_UP_TO_DATE,
+    OTA_STATE_UPDATE_AVAILABLE,
+    OTA_STATE_DOWNLOADING,
+    OTA_STATE_DOWNLOADED,
+    OTA_STATE_FAILED,
+} ota_state_t;
+
 esp_err_t ota_update_init(void);
+
+/* CDC/自动场景：检查并下载，成功后自动重启（保持旧行为） */
 void ota_update_trigger_check(void);
+
+/* UI 场景：仅查询版本，不下载 */
+void ota_update_query_latest(void);
+
+/* UI 场景：下载新固件但不自动重启，完成后等待 REBOOT 按钮 */
+void ota_update_start_manual(void);
+
+/* 下载完成后由 UI 主动调用，重启进入新固件 */
+void ota_update_reboot(void);
+
 bool ota_update_is_busy(void);
+ota_state_t ota_update_get_state(void);
+int ota_update_get_progress(void);
 void ota_update_get_status(char *buf, size_t len);
+void ota_update_get_local_version(char *buf, size_t len);
+bool ota_update_get_latest_version(char *buf, size_t len);
 
 #endif /* OTA_UPDATE_H */

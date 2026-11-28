@@ -26,7 +26,8 @@ SensorAutoRotate — 传感器转屏代理（开机自启动，打包为单文�
   --set 0|90|180|270 立即旋转主显示器（测试）
   --remove-autorun   移除开机自启动注册表项
 
-托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / 打开日志 / 退出」。
+托盘：运行时在系统托盘显示图标；右键菜单含「显示状态 / WiFi同步 / 打开日志 / 退出」。
+「WiFi同步」读取当前 Windows Wi-Fi 凭据，经 CDC 口写入 ESP32 的 NVS 配置。
 单实例：检测到已有进程时弹窗询问，确认后结束旧进程并由本实例接管。
 
 配置：%LOCALAPPDATA%\SensorAutoRotate\config.json
@@ -41,6 +42,7 @@ import io
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -104,6 +106,88 @@ def save_config(cfg):
     os.makedirs(CONF_DIR, exist_ok=True)
     with open(CONF_FILE, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
+
+# ---------------------------------------------------------------------------
+# WiFi 同步：读取当前 PC 的 Wi-Fi 凭据，经 CDC 口写入设备 NVS 配置
+# ---------------------------------------------------------------------------
+def _netsh(args):
+    try:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        r = subprocess.run(["netsh"] + args, capture_output=True, text=True,
+                           encoding="gbk", errors="ignore", timeout=15,
+                           creationflags=flags)
+        return r.stdout or ""
+    except Exception as e:
+        log("netsh %s 失败: %r" % (" ".join(args), e))
+        return ""
+
+def current_wifi_profile():
+    """返回 (ssid, password)；读取失败时对应项为空字符串"""
+    out = _netsh(["wlan", "show", "interfaces"])
+    m = re.search(r"^\s*SSID\s*:\s*(.+)$", out, re.MULTILINE)
+    if not m:
+        return "", ""
+    ssid = m.group(1).strip()
+    if not ssid:
+        return "", ""
+    detail = _netsh(["wlan", "show", "profile", "name=%s" % ssid, "key=clear"])
+    km = re.search(r"^\s*Key Content\s*:\s*(.+)$", detail, re.MULTILINE)
+    password = km.group(1).strip() if km else ""
+    return ssid, password
+
+def find_firmware_cdc_port():
+    """按 VID_303A + PID_1014 找 ESP32 HID 复合设备里的 CDC 串口"""
+    try:
+        from serial.tools import list_ports
+    except ImportError:
+        return None
+    for p in list_ports.comports():
+        hwid = (p.hwid or "").upper()
+        if "303A" in hwid and "1014" in hwid:
+            return p.device
+    return None
+
+def sync_wifi_to_firmware():
+    """下发当前 Wi-Fi 配置。返回 (ok, 用户可见消息)，不回显密码。"""
+    ssid, password = current_wifi_profile()
+    if not ssid or not password:
+        return False, "读取当前 Wi-Fi 配置失败，请确认已连接 Wi-Fi 且可读取网络密码。"
+
+    port = find_firmware_cdc_port()
+    if not port:
+        return False, "未找到固件 CDC 串口（VID_303A/PID_1014），请确认设备已连接。"
+
+    try:
+        import serial
+    except ImportError:
+        return False, "缺少 pyserial，请重装程序或运行 python -m pip install pyserial。"
+
+    try:
+        with serial.Serial(port, 115200, timeout=0.2) as ser:
+            ser.dtr = True
+            time.sleep(0.5)
+            ser.reset_input_buffer()
+            ser.write(("WIFI %s %s\n" % (ssid, password)).encode("utf-8"))
+            ser.flush()
+
+            deadline = time.monotonic() + 4.0
+            saved = False
+            while time.monotonic() < deadline:
+                line = ser.readline()
+                if not line:
+                    continue
+                text = line.decode("utf-8", errors="replace")
+                log("wifi sync: " + text.rstrip())
+                if "credentials saved" in text.lower():
+                    saved = True
+                    break
+    except Exception as e:
+        log("WiFi同步失败: %r" % e)
+        return False, "下发失败：%r" % e
+
+    if saved:
+        return True, "WiFi 已同步到设备（SSID=%s，端口=%s）。\n密码已写入设备 NVS，未在日志中显示。" % (ssid, port)
+    return False, "已发送配置到 %s，但 4 秒内未收到设备确认。请查看 CDC 日志。" % port
 
 # ---------------------------------------------------------------------------
 # 加速度计访问（WinRT）
@@ -518,6 +602,17 @@ def run_tray():
         except OSError as e:
             info_box("打开日志失败: %r" % e)
 
+    def on_wifi_sync(icon, item):
+        def _work():
+            try:
+                ok, msg = sync_wifi_to_firmware()
+                log("托盘菜单 WiFi同步: %s" % msg)
+                info_box(msg, "WiFi同步" if ok else "WiFi同步失败")
+            except Exception as e:
+                log("WiFi同步菜单异常: %r" % e)
+                info_box("WiFi同步异常: %r" % e, "WiFi同步失败")
+        threading.Thread(target=_work, daemon=True).start()
+
     def on_exit(icon, item):
         log("托盘菜单: 退出")
         stop.set()
@@ -525,8 +620,9 @@ def run_tray():
 
     menu = pystray.Menu(
         pystray.MenuItem("显示状态", on_status, default=True),
-        pystray.MenuItem("打开日志", on_log),
+        pystray.MenuItem("WiFi同步", on_wifi_sync),
         pystray.Menu.SEPARATOR,
+        pystray.MenuItem("打开日志", on_log),
         pystray.MenuItem("退出", on_exit),
     )
     icon = pystray.Icon("SensorAutoRotate", _tray_image(),
